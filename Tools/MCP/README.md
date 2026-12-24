@@ -3,10 +3,12 @@
 Status as of 2026-12-23: harness files are configured in the repo root
 (`opencode.json`, `.mcp.json`, `.agents/mcp_config.json`, `.codex/config.toml`,
 `.kiro/settings/mcp.json`) and skills are in `.agents/skills/` (mirrored to
-`.claude/skills` and `.opencode/skills`). The Blender addon is installed;
-the Unreal MCP server is enabled in the `.uproject` but has only been
-verified headless (commandlet) so far — live GUI editor connection is a
-desktop/next-session task (see `TODO.md`).
+`.claude/skills` for Claude Code). The Blender addon is installed and was
+verified live on 2026-12-24 (Blender 5.3.1, addon socket `localhost:9876`):
+`get_addon_status`, `get_scene_info`, `look` and `execute_blender_code` all
+worked against the built Nautilus exterior. The Unreal MCP server is enabled
+in the `.uproject` but has only been verified headless (commandlet) so far —
+live GUI editor agent control is the remaining M0 task (see `TODO.md`).
 
 ## Epic's first-party Unreal MCP (UE 5.8+, experimental; local engine is 5.9.0)
 
@@ -81,6 +83,18 @@ desktop/next-session task (see `TODO.md`).
   (viewport/camera renders), asset search/import, generation services;
   FBX export is done via `bpy.ops.export_scene.fbx` in `execute_blender_code`.
   `look`/render needs GUI Blender.
+- Verified live 2026-12-24 (Blender 5.3.1): `get_addon_status` /
+  `get_scene_info` / `look` / `execute_blender_code` worked on the Nautilus
+  exterior scene (29 objects, 25 meshes before the CasingPorts addition).
+  Practical notes: `look` images can lag ~1–2 s; each
+  `execute_blender_code` snippet runs standalone — import `bpy`/`math`
+  inside it; Blender 5.3 `surface_render_method` accepts only
+  `DITHERED`/`BLENDED`; `get_scene_info` `fields` accepts `location,
+  rotation, scale, size, ground, parent, details, materials, modifiers,
+  animation, hidden, children, topology, weights, settings`.
+- Reproducible (non-MCP) path for the Nautilus asset:
+  `./Tools/nautilus.sh all` (headless Blender 5.3.1 scripts in
+  `SourceAssets/Boats/USS_Nautilus_SSN571/Blender/`).
 - Security: `BLENDER_MCP_SAFE_MODE=1` blocks file/network/subprocess code
   (use only if desired; it restricts FBX export).
 - Alternatives (metadata checked Dec 2026, not vetted end-to-end):

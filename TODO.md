@@ -1,7 +1,7 @@
 # ColdWarSubSim — AI Agent TODO / Status
 
 > Maintained by agents. Keep this file short, factual, and current.
-> Last updated: 2026-12-23 (after legacy cleanup, harness setup, first Linux headless build).
+> Last updated: 2026-12-24 (after first-pass procedural Nautilus exterior, source-asset pipeline, repo hygiene).
 
 ## Current state (verified vs. unverified)
 
@@ -17,6 +17,24 @@
 - Blender 5.3.1 installed; `mcp-for-blender` addon installed to
   `~/.config/blender/5.3/scripts/addons/blender_mcp.py`; OpenCode connects to the Blender MCP server (`connected`).
 - `git-lfs` 3.8.1 installed to `~/.local/bin/git-lfs` (not yet `git lfs install`-ed per repo; do it on desktop).
+
+**Verified on this Linux host (2026-12-24):**
+- **USS Nautilus exterior first pass** in `SourceAssets/Boats/USS_Nautilus_SSN571/`:
+  procedural headless Blender 5.3.1 build (`./Tools/nautilus.sh all` → exit 0,
+  text/PNG oracle) — 26 meshes / 25,586 tris LOD0, 26 per-part FBX in `Export/FBX/`
+  (hull FBX round-trip re-import: 98.05 × 8.40 × 9.16 m, 10,636 tris),
+  LOD1 11,493 tris / LOD2 4,581 tris (`Export/LODs/`), 13 convex `UCX_*` collision
+  proxies (`Export/Collision/Nautilus_Exterior_Collision.obj`), hero + 8 EEVEE
+  proof renders (`Renders/`), decal texture `T_Nautilus_HullNumber_571.png`
+  regenerated via `Blender/gen_textures.py`.  Not yet imported into UE 5.9 —
+  see `SourceAssets/Boats/USS_Nautilus_SSN571/README.md`.
+- Live Blender MCP used on the built scene (Blender 5.3.1, addon socket
+  localhost:9876): `get_addon_status`, `get_scene_info`, `look`,
+  `execute_blender_code` worked for validation/diagnosis.  MCP is interactive
+  only; scripts remain the source of truth.
+- Repo hygiene: `Reference/` (24 MB reference images), `*.zip`, `*.blend1`,
+  Python caches git-ignored; root `Nautilus_SSN-571_quick-claude-sonnet-5.6-model.zip`
+  deleted (original OBJ/MTL kept under `SourceAssets/.../Original/`).
 
 **NOT yet verified / needs a human:**
 - **GUI editor first-open** (`UnrealEditor ColdWarSubSim.uproject`) has not been done on a desktop with a display —
@@ -62,6 +80,14 @@
       with `-ModelContextProtocolStartServer`). Keep port 8000 loopback-only.
 - [ ] Enable the Blender addon (`Interface: MCP for Blender`) once; verify `get_scene_info` works.
 - [ ] `git lfs install` on each developer clone (binary assets `.uasset/.umap/.fbx/.blend/...` are LFS-tracked).
+- [ ] Import `SourceAssets/Boats/USS_Nautilus_SSN571/Export/FBX/*.fbx` into the UE 5.9 editor
+      (convert scene unit on, scale 1.0), verify 98.05 m length in cm, assign
+      `M_Nautilus_*` materials, test the `UCX_*` collision OBJ, and record the result in
+      `SourceAssets/Boats/USS_Nautilus_SSN571/README.md` + `Docs/13-Setup-Guide.md`.
+- [ ] **Test agent control of the Unreal Engine 5 MCP config**: launch the GUI editor with
+      Unreal MCP on port 8000 and verify from OpenCode a read-only `list_toolsets` +
+      `execute_python` call, and one harmless mutation tool call on a scratch object;
+      record the exact session/log evidence in `Tools/MCP/README.md`.
 
 ### M1 — Harbour vertical slice
 - [ ] Implement `Tools/EditorPython/GenerateProject.py` against the 5.9 `unreal` Python API:
@@ -77,6 +103,16 @@
       never edit the archive branch. Use Blender MCP or `bpy` headless scripts; keep output under `ColdWarSubSim/Content/`
       via Git LFS (or import via editor and commit LFS pointers).
 - [ ] Walkable control room greybox; Helm/Dive stations operable; dive/surface/depth-keep.
+
+### M1.5 — Nautilus exterior polish (after first UE import)
+- [ ] UV unwrap + texture pass (albedo/roughness/normal/AO) for hull, casing, sail;
+      replace flat procedural `M_Nautilus_*` materials with real textures.
+- [ ] Animation pivots/rigs: rudder, stern/bow planes, screws, masts (raise/lower)
+      with UE sockets (`Socket_*`), plus periscope/antenna raise-lower.
+- [ ] Detail pass: hull flood slots, sonar dome fairing, deck hatches/cleats,
+      sail windows/bridge details per blueprint; check against `Reference/OperationTrident/`.
+- [ ] Budget/LOD tuning in UE (`Stat` draw calls, Nanite vs LODs decision) and
+      interior compartment meshes for the walkable slice.
 
 ### M2–M4
 See `Docs/12-Roadmap.md`. Do not start M2 until M1 exit criteria pass on a desktop.
@@ -99,6 +135,10 @@ See `Docs/12-Roadmap.md`. Do not start M2 until M1 exit criteria pass on a deskt
   (`list_toolsets`, `describe_toolsets`, `describe_tools`, `call_tool`) — discover then call.
   Alternative community servers: **EngineWire** (ChiR24/Unreal_mcp, MIT, UE 5.0–5.9, token auth, port 3000),
   IvanMurzak/Unreal-MCP, aadeshrao123/Unreal-MCP.
+- **Nautilus asset pipeline**: `./Tools/nautilus.sh {textures,build,renders,export,check,all}`
+  wraps headless Blender 5.3.1 scripts in `SourceAssets/Boats/USS_Nautilus_SSN571/Blender/`;
+  see that asset's `README.md`.  Model convention: metres, +X bow, +Y port, +Z up,
+  origin midships at design waterline; FBX per part for UE (1 m → 100 cm).
 - **Blender MCP**: **ahujasid/mcp-for-blender** (v2.7.0, GPL-3.0; formerly blender-mcp). Installed addon:
   `~/.config/blender/5.3/scripts/addons/blender_mcp.py`; server command: `/usr/bin/uvx --python 3.11 mcp-for-blender`;
   addon socket: `localhost:9876` (no auth — loopback only). Enable `Interface: MCP for Blender` in Blender UI once.

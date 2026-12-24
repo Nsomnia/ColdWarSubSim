@@ -67,3 +67,9 @@ python3 /opt/unreal-engine/Engine/Extras/AgentTools/ue_log_digest.py ColdWarSubS
 - Source `.blend` files are on `archive/2015-legacy` under
   `.blend Files/USS Nautilus/`; follow `Blender/Nautilus/EXPORT-CHECKLIST.md`.
   Never edit the archive branch.
+- Current hero exterior source asset:
+  `SourceAssets/Boats/USS_Nautilus_SSN571/` (procedural, headless Blender
+  5.3.1).  Build/verify with `./Tools/nautilus.sh {all,check}`; outputs in
+  `Export/` (LOD0 blend, 26 FBX, LOD1/2, collision OBJ) and `Renders/`.
+  Reference images live in git-ignored `Reference/OperationTrident/`.
+  Verified headless only — UE 5.9 import is still a TODO.

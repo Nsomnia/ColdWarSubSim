@@ -44,7 +44,17 @@ verified/unverified state.
   naval bases, aircraft, surface ships, coastal batteries, missions).
   Keep data here, not hard-coded. Every row carries a Source/Notes column.
 - `Blender/` — Nautilus re-export pipeline from the 2015 `.blend` files
-  (those live on `archive/2015-legacy`).
+  (those live on `archive/2015-legacy`). `.agents/skills/coldwarsubsim-dev`
+  holds the workflow brief.
+- `SourceAssets/` — reproducible **source assets** (procedural Blender
+  scripts + exports, LFS binaries).  First entry:
+  `SourceAssets/Boats/USS_Nautilus_SSN571/` — first-pass exterior
+  (26 meshes, 25,586 tris LOD0, per-part FBX, LOD1/2, convex collision,
+  renders; see its `README.md`; build via `./Tools/nautilus.sh all`).
+  Verified headless in Blender 5.3.1 only — not yet imported in UE.
+- `Reference/` — local reference material (blueprints/photos, 24 MB),
+  **git-ignored**, reference-only; never commit or ship.  (Former 2015
+  `Reference Material/` folder is gone from `master`.)
 - `Tools/` — geo-data pipeline stubs, headless Editor Python generator
   (`Tools/EditorPython/GenerateProject.py`), Unreal/Blender MCP notes
   (`Tools/MCP/README.md`).
@@ -97,6 +107,13 @@ verified/unverified state.
   create in the editor, build output (`Binaries/`, `Intermediate/`,
   `Saved/`, `DerivedDataCache/` — all git-ignored), or credentials.
   Binary game assets go through Git LFS (`git lfs install` per clone).
+
+## Current asset status (2026-12-24)
+
+First-pass procedural Nautilus exterior exists under
+`SourceAssets/Boats/USS_Nautilus_SSN571/` (hero asset, 26 parts).  Pipeline:
+`./Tools/nautilus.sh {textures,build,renders,export,check,all}`.  Next for
+the asset: UE 5.9 import test + texture/UV + animation pivots (see `TODO.md`).
 
 ## First tasks (M0 verification, in order)
 

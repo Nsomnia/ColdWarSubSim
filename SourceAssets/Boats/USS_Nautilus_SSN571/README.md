@@ -72,7 +72,7 @@ SourceAssets/Boats/USS_Nautilus_SSN571/
 | Propulsion | `Shaft_Port`, `Shaft_Stbd`, `PropHub_Port`, `PropHub_Stbd`, `Screw_Port`, `Screw_Stbd` |
 | Deck gear & lights | `DeckFittings`, `DeckHardware`, `NavLight_Red`, `NavLight_Green` |
 
-## Materials (13)
+## Materials (15)
 
 `M_Nautilus_Hull`, `M_Nautilus_Deck`, `M_Nautilus_Sail`, `M_Nautilus_Steel`,
 `M_Nautilus_SteelDark`, `M_Nautilus_Bronze`, `M_Nautilus_Rubber`,

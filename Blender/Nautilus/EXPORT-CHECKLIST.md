@@ -4,7 +4,15 @@ Source files are on branch `archive/2015-legacy` under
 `.blend Files/USS Nautilus/`. Work from a desktop clone; never edit
 the archive branch.
 
-## Priority order
+## Current status (2026-12-24)
+
+A clean procedural exterior first pass already exists in
+`SourceAssets/Boats/USS_Nautilus_SSN571/` (26 parts, per-part FBX, LOD1/2,
+collision proxies, hero + proof renders; see that asset's `README.md`).  It
+supersedes the crude quick-claude OBJ.  Items below remain relevant for the
+**walkable interior compartments** and for later exterior detail passes /
+re-using 2015 measurements.  The exterior item (1) is partially covered by
+the procedural asset (needs UE 5.9 import verification + texture/rig pass).
 
 1. **Exterior hull** — `.blend Files/USS Nautilus/Exterior/Boat_Main.blend`
    (mirror modifiers applied, old meshes deleted — the 6 Mar 2015
@@ -33,8 +41,10 @@ the archive branch.
 
 ## Reference to keep open while exporting
 
-- `Reference Material/Blueprints & Drawings/SSN-571/` (plan views,
-  hull sections, layered PSD).
+- `Reference/OperationTrident/` at the repo root (plan views, hull side
+  profile, hull sections, photos — git-ignored, reference-only; formerly
+  `Reference Material/Blueprints & Drawings/SSN-571/` on the 2015 archive).
+- On `archive/2015-legacy` only if needed: `Reference Material/` (read-only).
 - Derek's in-thread Nautilus fit (masts aft-to-forward, Mk 19 plotter,
   AN/WQC-2, 3,000 psi HPA) — see `Docs/04-Ships-Submarines.md`.
 - The Submarine Force Library & Museum virtual tour

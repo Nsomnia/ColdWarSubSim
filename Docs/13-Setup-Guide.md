@@ -18,10 +18,19 @@
 
 ## 2. Install Blender
 
-- **Blender 5.3.1** installed on this host for the Nautilus re-export
-  pipeline in `Blender/README.md`.
+- **Blender 5.3.1** installed on this host for the Nautilus pipeline in
+  `Blender/README.md` and `SourceAssets/Boats/USS_Nautilus_SSN571/README.md`.
 - Install the FBX export defaults documented there; do not improvise
   scale (Blender metres → UE centimetres is the classic trap).
+- Verified headless scripts (Blender 5.3.1, 2026-12-24, exit 0):
+  ```bash
+  ./Tools/nautilus.sh all     # textures -> build -> renders -> export
+  ./Tools/nautilus.sh check   # deliverables exist; 26 FBX, 9 renders
+  ```
+  Outputs under `SourceAssets/Boats/USS_Nautilus_SSN571/Export/`: LOD0 blend
+  (26 meshes, 25,586 tris), 26 per-part FBX, LOD1 11,493 / LOD2 4,581 tris,
+  13 convex `UCX_*` collision proxies.  `gen_textures.py` needs ImageMagick 7
+  (`magick`); previews use EEVEE.  UE import is still unverified (M1 task).
 
 ## 3. Plugins (verify each 5.9 build before buying)
 
@@ -60,6 +69,11 @@ for Claude Code).
 1. The addon is installed at `~/.config/blender/5.3/scripts/addons/blender_mcp.py`.
 2. Open Blender → Preferences → Add-ons → enable **Interface: MCP for Blender**.
    The addon listens on `localhost:9876` (no auth — loopback only).
+   Verified live 2026-12-24 against Blender 5.3.1: `get_addon_status`,
+   `get_scene_info`, `look`, `execute_blender_code` all worked on the built
+   Nautilus scene.  Note Blender's `surface_render_method` only accepts
+   `DITHERED`/`BLENDED` (materials stay opaque at Alpha=1); `execute_blender_code`
+   snippets do not share imports — import `bpy`/`math` inside each snippet.
 3. The MCP server command (`/usr/bin/uvx --python 3.11 mcp-for-blender`) is
    already configured for OpenCode/Claude/Codex/Antigravity/Kiro.
 

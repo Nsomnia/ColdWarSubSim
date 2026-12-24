@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./Tools/nautilus.sh:*)",
+      "Bash(blender -b --python:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git lfs:*)",
+      "Bash(/opt/unreal-engine/Engine/Build/BatchFiles/Linux/Build.sh:*)",
+      "Bash(/opt/unreal-engine/Engine/Binaries/Linux/UnrealEditor-Cmd:*)",
+      "Bash(python3 /opt/unreal-engine/Engine/Extras/AgentTools/ue_log_digest.py:*)"
+    ]
+  }
+}
