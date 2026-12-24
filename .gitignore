@@ -17,7 +17,9 @@ ColdWarSubSim/*.xcworkspace
 .vs/
 .idea/
 # Local third-party editor plugins (e.g. EngineWire) are installed per developer.
-ColdWarSubSim/Plugins/
+# Our own ColdWarSubSimTests plugin is tracked (see ColdWarSubSim/Plugins/).
+ColdWarSubSim/Plugins/*
+!ColdWarSubSim/Plugins/ColdWarSubSimTests/
 # Purchased marketplace content is never committed.
 ColdWarSubSim/Content/Oceanology/
 ColdWarSubSim/Content/NWH/
