@@ -127,6 +127,23 @@ warnings on the collision proxies which are never rendered). LOD1/LOD2 not impor
 map yet (M1-02). Reproducible path: re-run the import via `Tools/EditorPython/GenerateProject.py`
 once `M0-03` implements it.
 
+## Unreal assembly — first pass 2026-12-24 (`M1-02`, partial)
+
+`/Game/Maps/M1_Nautilus.umap` (created in the live GUI editor via MCP): all 26
+`SM_Nautilus_*` parts spawned at the boat coordinate frame (the FBX parts are
+modelled in absolute boat coordinates, so actor origin = boat origin aligns
+them), 25 attached to `SM_Nautilus_Hull` (root), outliner folder `Nautilus`.
+Overall bounds **9835 × 999 × 1873 cm** (hull 9805 long; planes give the beam,
+masts the height; keel z −626, mast top z +1247).
+
+`Nautilus_Pivots.csv` records each part's pivot centre (actor bounds centre in
+the boat frame) and intended role (rudder yaw, bow/stern planes pitch, screws
+roll, masts raise). **Not done yet:** real rotational pivots — a
+`StaticMeshActor`'s static mesh component *is* the root, so actor location and
+mesh origin coincide; rotating around a hinge needs a scene-root child mesh
+(or `BP_Nautilus` hierarchy using the pivot CSV). The assembly map is a static
+verify shot only; no physics/PIE wiring yet.
+
 ## Unreal import notes (M1)
 
 1. Import `Export/FBX/*.fbx` into `/Game/Meshes/Nautilus/Exterior/`
