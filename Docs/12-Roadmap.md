@@ -6,25 +6,25 @@ files are written. The VM used to author this skeleton has no UE5, no
 Qt-style build here, and no way to compile or test — every code file
 is marked accordingly.
 
-## M0 — Skeleton (this tree) — DONE on paper, UNVERIFIED in editor
+## M0 — Skeleton (this tree) — PARTIALLY VERIFIED (Linux headless UE 5.9.0, GUI editor pending)
 
 - [x] Legacy archived on `archive/2015-legacy`
 - [x] Docs 00–13 + Glossary
-- [x] `.uproject` (UE 5.8), Config, C++ boilerplate classes, data tables
+- [x] `.uproject` (UE 5.9), Config, C++ boilerplate classes, data tables
 - [x] Blender pipeline + Nautilus re-export checklist
 - [x] Tools: geo pipeline, Editor Python generator, MCP notes
 - [x] Skeleton pushed to `master` 2026-11-25 (`ef524eb8`, 250 files)
 - [ ] Later-files search concluded (Bitbucket / SVN / Perforce /
       private repo) — Derek examining ModDB downloads himself (Dec 2026);
       any recovered files go on a second archive branch
-- [ ] Desktop: orphan-cleanup of `master` per `MIGRATION.md`
-      (legacy files still sit on `master` until this runs)
-- [ ] Desktop: open `.uproject` in UE 5.8, confirm it loads, record
-      the exact engine version
+- [x] Desktop: orphan-cleanup of `master` per `MIGRATION.md` (done 2026-12-23, clean history from `41b5a47`)
+- [x] Linux headless verification: `ColdWarSubSimEditor` target builds clean and loads via `-run=pythonscript -nullrhi` on UE 5.9.0 (2026-12-23)
+- [ ] Desktop: open `.uproject` in UE 5.9 GUI editor, confirm it loads, record
+      the exact engine version and first-open warnings in `Docs/13-Setup-Guide.md`
 
 ## M1 — Harbour vertical slice
 
-- [ ] UE 5.8 + Oceanology + NWH DWP2 installed and verified (spike:
+- [ ] UE 5.9 + Oceanology + NWH DWP2 installed and verified (spike:
       Cesium origin shifting vs Oceanology vs Chaos)
 - [ ] Groton theatre level: pen, docks, coastline from Natural Earth,
       bathymetry from GEBCO, harbour detail from OSM (reference only)

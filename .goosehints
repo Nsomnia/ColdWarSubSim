@@ -1,0 +1,4 @@
+Read AGENTS.md and TODO.md first. Project skills live in .agents/skills/. Build/headless
+commands for ColdWarSubSim (UE 5.9 on Linux at /opt/unreal-engine) are in
+.agents/skills/coldwarsubsim-dev/SKILL.md. Never edit or push archive/2015-legacy. Never
+commit build output or binaries without Git LFS.

@@ -1,8 +1,8 @@
 {
 	"FileVersion": 3,
-	"EngineAssociation": "5.8",
+	"EngineAssociation": "5.9",
 	"Category": "Simulation",
-	"Description": "ColdWarSubSim — Cold War submarine simulator (UE5 reboot). USS Nautilus SSN-571, alternate Cold War turns hot, 1954-1962. Skeleton: docs, C++ boilerplate, data tables. Not yet verified in the editor.",
+	"Description": "ColdWarSubSim \u2014 Cold War submarine simulator (UE5 reboot). USS Nautilus SSN-571, alternate Cold War turns hot, 1954-1962. Skeleton: docs, C++ boilerplate, data tables. Linux Editor build + headless Python commandlet verified on UE 5.9.0; GUI editor verification pending.",
 	"Modules": [
 		{
 			"Name": "ColdWarSubSim",
@@ -18,6 +18,22 @@
 		{
 			"Name": "PythonScriptPlugin",
 			"Enabled": true
+		},
+		{
+			"Name": "EditorScriptingUtilities",
+			"Enabled": true
+		},
+		{
+			"Name": "ModelContextProtocol",
+			"Enabled": true
+		},
+		{
+			"Name": "AllToolsets",
+			"Enabled": true
+		},
+		{
+			"Name": "AndroidFileServer",
+			"Enabled": false
 		}
 	],
 	"TargetPlatforms": [

@@ -1,0 +1,17 @@
+# Project-scoped MCP servers for Codex CLI (trusted projects only).
+# Unreal: start the editor with the built-in MCP server running (port 8000).
+# Blender: run `uvx mcp-for-blender install-addon`, enable the addon in Blender,
+# and leave the Blender MCP addon server running on localhost:9876.
+[mcp_servers.unreal-mcp]
+url = "http://127.0.0.1:8000/mcp"
+
+[mcp_servers.blender]
+command = "/usr/bin/uvx"
+args = ["--python", "3.11", "mcp-for-blender"]
+
+[mcp_servers.blender.env]
+BLENDER_HOST = "localhost"
+BLENDER_PORT = "9876"
+UV_PYTHON_PREFERENCE = "only-managed"
+DISABLE_TELEMETRY = "true"
+BLENDER_MCP_NO_UPDATE_CHECK = "1"

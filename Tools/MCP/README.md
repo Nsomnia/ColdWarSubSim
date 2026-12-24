@@ -1,34 +1,92 @@
-# Unreal MCP — agent-assisted editing
+# Unreal & Blender MCP — agent-assisted editing
 
-## Epic's first-party Unreal MCP (UE 5.8+, experimental)
+Status as of 2026-12-23: harness files are configured in the repo root
+(`opencode.json`, `.mcp.json`, `.agents/mcp_config.json`, `.codex/config.toml`,
+`.kiro/settings/mcp.json`) and skills are in `.agents/skills/` (mirrored to
+`.claude/skills` and `.opencode/skills`). The Blender addon is installed;
+the Unreal MCP server is enabled in the `.uproject` but has only been
+verified headless (commandlet) so far — live GUI editor connection is a
+desktop/next-session task (see `TODO.md`).
 
-- Enable **Unreal MCP** and **All Toolsets** in the Plugin Browser.
-- The MCP server runs inside the editor at
-  `http://127.0.0.1:8000/mcp` — **loopback only, no authentication.
-  Never expose the port.**
-- Toolset registries must be enabled or the server connects but does
-  nothing.
-- ~830 tools in 52 toolsets on a verified 5.8.3 install (actors,
-  assets, Blueprints, materials, meshes, Niagara, PCG, physics, GAS,
-  StateTree, behaviour trees, UMG, Sequencer, automation tests,
-  editor logs).
-- Epic publishes MIT skills (`unreal-mcp`, `create-toolset`,
-  `unreal-skill`) at
-  `EpicGames/unreal-engine-skills-for-claude-code-plugin`.
-- Status is experimental: "many features are still under development
-  and APIs may change". UE 5.9 docs describe auto-start by default;
-  that does **not** apply to 5.8.
+## Epic's first-party Unreal MCP (UE 5.8+, experimental; local engine is 5.9.0)
 
-## Community alternatives
+- Plugins `ModelContextProtocol` and `AllToolsets` are enabled in
+  `ColdWarSubSim/ColdWarSubSim.uproject` (macros/toolsets live in
+  `Engine/Plugins/Experimental/Toolsets/*`; `AllToolsets` pulls ~40 of them).
+- The MCP server runs inside the editor at `http://127.0.0.1:8000/mcp` —
+  **loopback only, no authentication. Never expose the port.** Origin
+  validation allows only localhost/127.0.0.1/[::1].
+- In UE 5.9 the settings class is
+  `/Script/ModelContextProtocol.ModelContextProtocolSettings` (older 5.8
+  docs say `ModelContextProtocolEngine...` — a CoreRedirect keeps the old
+  name working, but write the 5.9 name). Engine default
+  `BaseEditorPerProjectUserSettings.ini` sets `bAutoStartServer=True`.
+  Override per-user in
+  `ColdWarSubSim/Saved/Config/LinuxEditor/EditorPerProjectUserSettings.ini`:
+  ```ini
+  [/Script/ModelContextProtocol.ModelContextProtocolSettings]
+  bAutoStartServer=True
+  ServerPortNumber=8000
+  ServerUrlPath=/mcp
+  bEnableToolSearch=True
+  ```
+  CLI override: `-ModelContextProtocolStartServer` (and
+  `-ModelContextProtocolPort=<port>`). Console commands:
+  `ModelContextProtocol.StartServer [port]`, `.StopServer`, `.RefreshTools`,
+  `.DumpState`, `.GenerateClientConfig <ClaudeCode|Cursor|VSCode|Gemini|Codex|All>`.
+- Tool-search mode (default `bEnableToolSearch=True`) exposes only 4
+  meta-tools: `list_toolsets`, `describe_toolsets`, `describe_tools`,
+  `call_tool`. Discover then dispatch. Set `bEnableToolSearch=False` to
+  register every tool natively (large context cost).
+- Project instructions sent to MCP clients: `UModelContextProtocolProjectSettings.Instructions`
+  in `ColdWarSubSim/Config/DefaultGame.ini` under
+  `[/Script/ModelContextProtocol.ModelContextProtocolProjectSettings]`.
+- Safety: `ProgrammaticToolset.execute_tool_script` / `execute_python` runs
+  arbitrary Python in the editor. Commit before MCP sessions, keep port
+  loopback-only, and check the real return value + log.
+- Epic publishes MIT skills (`unreal-mcp`, `create-toolset`, `unreal-skill`)
+  at `EpicGames/unreal-engine-skills-for-claude-code-plugin` (vendored in
+  `.agents/skills/` with its LICENSE). Field guide and helper scripts:
+  `chongdashu/unreal-5.9-skill` (MIT; vendored as `.agents/skills/unreal-5-9`
+  incl. `scripts/uemcp.py`, `ue_wait.sh`, `ue_relaunch.sh`).
+- Local test helper:
+  `python3 .agents/skills/unreal-5-9/scripts/uemcp.py info` (with editor open)
+  and `/opt/unreal-engine/Engine/Extras/AgentTools/mcp/mcp_smoke.py live --port 8000`.
 
-- **EngineWire** (chir24/unreal_mcp, 0.6.0, 400+ capabilities,
-  UE 5.0–5.8, token-protected, Fab + npm).
-- **UnrealMCP** (aadeshrao123, MIT, 288 commands; community edition
-  now in maintenance, Pro is the maintained build).
-- **qiqt/unreal-mcp** (UE 5.6/5.8, token-efficient Blueprint
-  reading/editing, created Sep 2026).
+## Community UE MCP alternatives (if the built-in server is too rough)
 
-All are younger and less verified than Epic's own server on 5.8.
+- **EngineWire** (`ChiR24/Unreal_mcp`, MIT, 0.6.x, UE 5.0–5.9, ~1.1k stars,
+  active Dec 2026): C++ editor plugin + HTTP MCP on `http://127.0.0.1:3000/mcp`,
+  token-protected (`<Project>/Saved/MCP/capability-token`), npm relay
+  `npx -y unreal-engine-mcp-server`, Fab + GitHub release zip to
+  `ColdWarSubSim/Plugins/EngineWire/`. Broadest maintained third-party option.
+- **IvanMurzak/Unreal-MCP** (Apache-2.0, C++ plugin + .NET bridge + `unreal-cli`).
+- **aadeshrao123/Unreal-MCP** (MPL-2.0; community edition in maintenance, Pro maintained).
+- **qiqt/unreal-mcp** (UE 5.6/5.8, minimal).
+- Old/stale or discontinued — do not use: `flopperam/unreal-engine-mcp`
+  (now commercial Aura), `chongdashu/unreal-mcp` (stale since Apr 2025),
+  `kvick-games/UnrealMCP` (stale 2025).
+
+## Blender MCP
+
+- Primary: **`ahujasid/mcp-for-blender`** (v2.7.0, GPL-3.0; formerly
+  `ahujasid/blender-mcp`), ~40.9k stars, active Dec 2026. Addon installs to
+  `~/.config/blender/5.3/scripts/addons/blender_mcp.py` via
+  `uvx mcp-for-blender install-addon`; enable **Interface: MCP for Blender**
+  in Blender Preferences → Add-ons once. Server command:
+  `/usr/bin/uvx --python 3.11 mcp-for-blender` (stdio MCP); addon connects
+  over a local TCP socket on `localhost:9876` (no auth/encryption — never
+  bind `0.0.0.0`). Telemetry disabled via `DISABLE_TELEMETRY=true`.
+- Capabilities: `execute_blender_code` (full bpy), `get_scene_info`, `look`
+  (viewport/camera renders), asset search/import, generation services;
+  FBX export is done via `bpy.ops.export_scene.fbx` in `execute_blender_code`.
+  `look`/render needs GUI Blender.
+- Security: `BLENDER_MCP_SAFE_MODE=1` blocks file/network/subprocess code
+  (use only if desired; it restricts FBX export).
+- Alternatives (metadata checked Dec 2026, not vetted end-to-end):
+  `EL4CTEO/rust-blender-mcp` (Apache-2.0, fast), `seehiong/blender-mcp-bridge`
+  (MIT, 93 tools), `bpy-dev/blender-mcp` (GPL-3.0, standalone bpy mode),
+  `ProfRino/Blender-MCP-Assembly-Skill` (agent skill for geometry reliability).
 
 ## Rule
 

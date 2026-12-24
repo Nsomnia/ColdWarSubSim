@@ -46,7 +46,7 @@ mess but the measurements are right" and the attack-centre file was
 
 ## Tools
 
-- Blender 4.x LTS (record the exact version in
+- Blender 5.3.1 installed on the Linux host (record version in
   `Docs/13-Setup-Guide.md` when verified).
 - Optional: Blender → UE5 add-ons are a convenience, not a
   requirement. The FBX settings above are the contract; any tool

@@ -10,7 +10,7 @@ the archive branch.
    (mirror modifiers applied, old meshes deleted — the 6 Mar 2015
    "Hull updates" version). Also keep
    `Boat_Main_noMirrorMods_oldMeshesDeleted.blend` as the fallback.
-   - [ ] Open in Blender 4.x, check for missing data / broken modifiers
+   - [ ] Open in Blender 5.3, check for missing data / broken modifiers
    - [ ] Verify length: 320 ft / 97.5 m
    - [ ] Separate sail, rudder, bow/stern planes, screw into named objects
    - [ ] Export `SM_Nautilus_Hull` + parts per `Blender/README.md`

@@ -3,7 +3,7 @@
 # Run inside the Unreal Editor (headless), NOT as plain Python:
 #   UnrealEditor-Cmd <path>/ColdWarSubSim.uproject \
 #       -run=pythonscript -script=<path>/Tools/EditorPython/GenerateProject.py \
-#       -unattended -nullrhi
+#       -unattended -nullrhi -AgentMode
 #
 # Purpose: the reproducible, editor-side half of the skeleton. Plain
 # text files (docs, .h/.cpp, CSVs) are already in the repo; this script
@@ -16,13 +16,16 @@
 #
 # Status: STUB. The `unreal` module is only importable inside the
 # editor; the functions below are sketched with TODOs and must be
-# filled in on the desktop with UE 5.8 (note: in 5.8 the plugin is
+# filled in on the desktop with UE 5.9 (note: in 5.9 the plugin is
 # PythonScriptPlugin, and some older APIs such as
 # MaterialEditingLibrary.create_material were removed — use
 # AssetTools.create_asset instead).
 #
-# TODO (M0 desktop verification): run this with -nullrhi, record every
-# error, and fix the API calls against the 5.8 `unreal` module before M1.
+# Verified 2026-12-23 on UE 5.9.0 Linux: the commandlet launches, loads the
+# ColdWarSubSim module and invokes main() (it raises NotImplementedError here).
+#
+# TODO (M0 desktop verification): implement these functions, run with -nullrhi, record every
+# error, and fix the API calls against the 5.9 `unreal` module before M1.
 
 import unreal  # noqa: F401  (only exists inside the editor)
 

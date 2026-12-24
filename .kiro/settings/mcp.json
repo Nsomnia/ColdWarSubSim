@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "unreal-mcp": {
+      "type": "http",
+      "url": "http://127.0.0.1:8000/mcp"
+    },
+    "blender": {
+      "command": "/usr/bin/uvx",
+      "args": ["--python", "3.11", "mcp-for-blender"],
+      "env": {
+        "BLENDER_HOST": "localhost",
+        "BLENDER_PORT": "9876",
+        "UV_PYTHON_PREFERENCE": "only-managed",
+        "DISABLE_TELEMETRY": "true",
+        "BLENDER_MCP_NO_UPDATE_CHECK": "1"
+      }
+    }
+  }
+}

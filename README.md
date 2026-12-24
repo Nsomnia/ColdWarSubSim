@@ -1,9 +1,9 @@
 # ⚓ ColdWarSubSim — Operation Trident
 
-> **A Cold War submarine simulator in Unreal Engine 5.8.** Walk the boat. Work every station. Fight a war that never happened — in boats that very much did.
+> **A Cold War submarine simulator in Unreal Engine 5.9.** Walk the boat. Work every station. Fight a war that never happened — in boats that very much did.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Unreal Engine 5.8](https://img.shields.io/badge/Unreal%20Engine-5.8-blue.svg)](ColdWarSubSim/ColdWarSubSim.uproject)
+[![Unreal Engine 5.9](https://img.shields.io/badge/Unreal%20Engine-5.9-blue.svg)](ColdWarSubSim/ColdWarSubSim.uproject)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)](Docs/13-Setup-Guide.md)
 [![Status: Pre-Alpha](https://img.shields.io/badge/status-Pre--Alpha-orange.svg)](Docs/12-Roadmap.md)
 [![ModDB](https://img.shields.io/badge/ModDB-Operation%20Trident-red.svg)](https://www.moddb.com/games/redwater-cold-war-subsim)
@@ -11,7 +11,7 @@
 
 **[📖 Docs](Docs/00-Vision.md) · [🗺️ Roadmap](Docs/12-Roadmap.md) · [🧰 Setup](Docs/13-Setup-Guide.md) · [🤝 Contributing](CONTRIBUTING.md) · [🧭 Migration](MIGRATION.md) · [⚖️ License](LICENSE)**
 
-> ⚠️ **Skeleton / pre-alpha.** Design docs, a `.uproject`, C++ boilerplate, CSV data tables, and Content stubs. Nothing here is playable yet, and nothing has been verified in the editor. If you open the project expecting a game, you will find a blueprint for one — a good one — and a lot of honest `TODO`s.
+> ⚠️ **Skeleton / pre-alpha.** Design docs, a `.uproject`, C++ boilerplate, CSV data tables, and Content stubs. The C++ editor target builds on Linux with UE 5.9.0 and loads headless (`-nullrhi`), but the GUI editor has not been opened and nothing is playable yet. See [`TODO.md`](TODO.md) for the exact verified state.
 
 ---
 
@@ -65,11 +65,12 @@ It is 1954. A shooting incident in the Barents Sea — a Soviet Whiskey and an A
 | Path | Contents |
 |---|---|
 | [`Docs/`](Docs/00-Vision.md) | 15 design docs: vision, story, game design, world/ocean, ships, AI, time, audio/visual, modding, tech stack, data sources, history, roadmap, setup, glossary |
-| [`ColdWarSubSim/`](ColdWarSubSim/README.md) | The UE 5.8 project: `.uproject`, `Config/`, `Source/` (102 C++ files), `Content/` (data tables + granular stubs) |
+| [`ColdWarSubSim/`](ColdWarSubSim/README.md) | The UE 5.9 project: `.uproject`, `Config/`, `Source/` (C++ module + 49 boilerplate classes), `Content/` (data tables + granular stubs) |
 | [`Blender/`](Blender/README.md) | Blender → UE5 pipeline and the Nautilus re-export checklist |
 | [`Tools/`](Tools/GeoPipeline/README.md) | Geo-data pipeline, headless Editor Python generator, Unreal MCP notes |
 | [`Tests/`](Tests/Source/Tests/README.md) | Automation test plan |
-| [`MIGRATION.md`](MIGRATION.md) | How the 2015 tree was archived — and how to gut `main` on desktop |
+| [`MIGRATION.md`](MIGRATION.md) | How the 2015 tree was archived and cleaned off `master` |
+| [`TODO.md`](TODO.md) | Current verified/unverified status, next tasks, human installs |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Ground rules: no binaries, no purchased assets, facts need sources |
 
 Start at [`Docs/00-Vision.md`](Docs/00-Vision.md), then [`Docs/12-Roadmap.md`](Docs/12-Roadmap.md) (M0 → M4). The first playable slice (M1): leave Groton surfaced, dive, run a sonar contact, fire a dummy torpedo solution, return to pen — all inside one harbour theatre, at 1x time, with the boat walkable.
@@ -78,9 +79,10 @@ Start at [`Docs/00-Vision.md`](Docs/00-Vision.md), then [`Docs/12-Roadmap.md`](D
 
 ## 🧰 Build it / run it
 
-1. Install **Unreal Engine 5.8** (see [`Docs/13-Setup-Guide.md`](Docs/13-Setup-Guide.md)).
+1. Install **Unreal Engine 5.9** (see [`Docs/13-Setup-Guide.md`](Docs/13-Setup-Guide.md)).
 2. Open [`ColdWarSubSim/ColdWarSubSim.uproject`](ColdWarSubSim/ColdWarSubSim.uproject) in the editor. Water + PythonScriptPlugin are already enabled.
-3. Expect editor warnings about the missing `GrotonHarbour` map until M1 builds it.
+3. Expect editor warnings about the missing `GrotonHarbour` map until M1 builds it. Run `git lfs install` once per clone (binary assets are LFS-tracked).
+4. For AI-assisted work see [`AGENTS.md`](AGENTS.md), [`TODO.md`](TODO.md) and [`Tools/MCP/README.md`](Tools/MCP/README.md).
 
 Full steps, plugins, and the "verify before you buy" list live in [`Docs/13-Setup-Guide.md`](Docs/13-Setup-Guide.md) and [`Docs/09-Tech-Stack.md`](Docs/09-Tech-Stack.md).
 
@@ -104,7 +106,7 @@ Project lead: **Derek Vanee (Nsomnia), Tek Game Studio.** Design discussion live
 
 - **2015 — the first dive.** Derek starts the project in February, under Tek Game Studio: Blender and UE4, mostly Blueprint and some C++. Five weeks, 37 commits: the Nautilus exterior hull, six compartment files, a modelled and textured Mk 14 torpedo, SSN-571 blueprints, NavSource photos. He emailed 126 Nautilus crew members and got hi-res drawings of the forward compartments from a veteran. The design thread opens on SubSim, 2 February 2015.
 - **2016 — Operation Trident.** Restarted in January under the name **Operation Trident** (working title **Project RedWater**). Seven pre-tech demos, v0.05–v0.11, land on ModDB between 10 February and 28 March 2016 — v0.06 adds bubble FX, v0.07 the Mk 14 (fired with the `U` key), v0.11 the depth-gauge and bearing shaders. A June 2016 forum post says the code lives in SVN on Derek's own hosting, moving to Perforce on 1 July 2016. Then the project goes quiet — for ten years.
-- **2026 — the reboot.** The 2015 tree is preserved byte-for-byte on branch **`archive/2015-legacy`** (commit `2e5cfcd`, 14 March 2015; 1,233 files, ~2 GB). This tree is the UE5 reboot: fresh design docs, a UE 5.8 project, C++ boilerplate, data tables, and the granular Content stubs you see above. The hunt for the 2016 files continues — if they surface, they get their own archive branch before anything is built on them.
+- **2026 — the reboot.** The 2015 tree is preserved byte-for-byte on branch **`archive/2015-legacy`** (commit `2e5cfcd`, 14 March 2015; 1,233 files, ~2 GB). This tree is the UE5 reboot: fresh design docs, a UE 5.9 project, C++ boilerplate, data tables, and the granular Content stubs you see above. The hunt for the 2016 files continues — if they surface, they get their own archive branch before anything is built on them.
 
 One old claim needs care: a story about a SubSim donation to this project is **unverified**. A full read of both SubSim threads found no donation to the project — the only donation mechanism found is Derek's own `paypal.me/OpTrident` solicitation from the restart era, and SubSim's documented funding went to *Projekt Messerwetzer* (2002) and *Wolfpack* (Neal Stevens funded and produced it from 21 June 2016). Do not repeat the donation claim as fact. Full sourcing in [`Docs/11-History-Legacy.md`](Docs/11-History-Legacy.md).
 

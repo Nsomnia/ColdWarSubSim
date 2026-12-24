@@ -30,7 +30,9 @@ and its mechanics (GUPPY tutorials, crew of 12 officers + 50–100
 enlisted, upgrade points, captain's log, Landlubber → Subnut difficulty)
 are carried forward in `Docs/02-Game-Design.md`.
 
-## Why legacy files still sit on `master`
+## Legacy files sat on `master` until 2026-12-23 (cleanup completed)
+
+The cleanup described below has been performed: `master` was rewritten as an orphan branch starting at commit `41b5a47` (reboot skeleton only) and force-pushed with `--force-with-lease` on 2026-12-23. The legacy folders are no longer present on `master`; the complete 2015 tree remains on `archive/2015-legacy` (`2e5cfcd`). The original text is kept for history.
 
 The GitHub integration used for this reboot can create branches and push
 new UTF-8 files, but it **cannot delete files** and cannot create an

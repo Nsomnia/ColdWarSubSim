@@ -1,16 +1,17 @@
 # AGENTS.md — ColdWarSubSim (UE5 reboot)
 
-Read this first. It is the brief for any coding agent (including opencode)
-starting work on this repo cold, on a desktop with Unreal Engine 5.8
-installed. The project owner is Derek (Nsomnia), Captain Nsomnia under
+Read this first. Short brief for any coding agent starting work on this
+repo cold. The project owner is Derek (Nsomnia), Captain Nsomnia under
 Tek Game Studio. He orchestrates; he is not a C++/UE expert — explain
 what you did in plain language, name the files you changed, and never
 claim something is verified until it has actually built and run in the
-editor on his machine.
+editor on his machine (or, for headless checks on this Linux host, until
+the engine target builds with exit 0 and the log shows no unexpected errors
+— say which one it was).
 
 ## What this is
 
-A Cold War submarine simulator for UE 5.8, continuing the classic line of
+A Cold War submarine simulator for UE5, continuing the classic line of
 *Silent Service*, *Silent Hunter*, *688(I)*, *Dangerous Waters*,
 *Red Storm Rising* / *Cold Waters* and *Wolfpack*. You begin as captain of
 USS Nautilus (SSN-571) in 1954; the player may serve the US Navy or the
@@ -18,72 +19,107 @@ Soviet Navy in an alternate Cold War that turns hot, 1954–1962.
 Walkable boat, every station operable in first person, dynamic campaign,
 global ocean with time compression for thousand-kilometre voyages.
 
-**Status: skeleton / pre-production, UNVERIFIED in the editor.** This tree
-is design docs, a `.uproject`, C++ boilerplate classes, data tables and
-pipeline notes. Nothing here has compiled, opened in the editor, or run
-yet. Your first job is M0 verification (below), not new features.
+**Status: skeleton / pre-production.** Design docs, `.uproject`, C++
+boilerplate classes, data tables and pipeline notes exist. The C++ editor
+target builds on the Linux host with UE 5.9.0 (`/opt/unreal-engine`) and
+loads headless via the Python commandlet; the GUI editor has not yet been
+opened on a desktop and nothing is playable. See `TODO.md` for the exact
+verified/unverified state.
 
 ## Layout
 
 - `Docs/` — the design. Start with `00-Vision.md`, then `12-Roadmap.md`
   (milestones M0–M4, gated on desktop verification) and `13-Setup-Guide.md`.
   `09-Tech-Stack.md` holds the ranked engine/plugin decisions.
-- `ColdWarSubSim/` — the UE project. `.uproject` (EngineAssociation 5.8,
-  Water + PythonScriptPlugin enabled), `Config/`, `Source/ColdWarSubSim/`
-  (module + 49 boilerplate classes: Core, Geo, Time, Submarine, Stations,
-  Weapons, AI, Campaign, UI, Audio), `Content/` (see below).
-- `ColdWarSubSim/Content/` — **README stubs only.** There are no `.umap`,
-  `.uasset`, `.fbx` or `.blend` files yet. Each README names the assets
-  that belong in its folder and the C++ class they hang off. Create real
-  assets through the editor, never by hand-writing binary files.
+- `ColdWarSubSim/` — the UE project. `.uproject` (EngineAssociation 5.9 on
+  this host; originally authored for 5.8 — see `TODO.md` open decisions;
+  Water, PythonScriptPlugin, EditorScriptingUtilities, ModelContextProtocol
+  and AllToolsets enabled), `Config/`, `Source/ColdWarSubSim/` (module + 49
+  boilerplate classes: Core, Geo, Time, Submarine, Stations, Weapons, AI,
+  Campaign, UI, Audio), `Content/` (README stubs + CSV data tables).
+- `ColdWarSubSim/Content/` — mostly **README stubs only.** Real `.umap`,
+  `.uasset`, `.fbx`, `.blend` files are created through the editor/Blender
+  and go through Git LFS (`.gitattributes`). Never hand-write binary files.
 - `ColdWarSubSim/Content/Data/` — CSV data tables (submarines, torpedoes,
   naval bases, aircraft, surface ships, coastal batteries, missions).
   Keep data here, not hard-coded. Every row carries a Source/Notes column.
-- `Blender/` — Nautilus re-export pipeline from the 2015 `.blend` files.
+- `Blender/` — Nautilus re-export pipeline from the 2015 `.blend` files
+  (those live on `archive/2015-legacy`).
 - `Tools/` — geo-data pipeline stubs, headless Editor Python generator
-  (`Tools/EditorPython/GenerateProject.py`), Unreal MCP notes.
+  (`Tools/EditorPython/GenerateProject.py`), Unreal/Blender MCP notes
+  (`Tools/MCP/README.md`).
 - `Tests/` — automation test plan (geodetic round-trip, dead reckoning,
   ballast, TDC, detection model). No test code exists yet.
 - `MIGRATION.md` — what the 2015 legacy tree was and how it was archived.
+- `TODO.md` — current status, next tasks, human installs needed.
+- `opencode.json`, `.mcp.json`, `.agents/`, `.claude/`, `.codex/`,
+  `.kiro/` — AI harness config and skills (see below).
+
+## AI harness / tooling
+
+- **Unreal Editor MCP** (built-in UE 5.9 Experimental, plugins enabled in
+  `.uproject`): `http://127.0.0.1:8000/mcp`, loopback only, no auth.
+  Auto-starts in 5.9; tool-search mode exposes 4 meta-tools
+  (`list_toolsets`, `describe_toolsets`, `describe_tools`, `call_tool`).
+  Config + skills are wired for OpenCode, Claude Code, Codex, Antigravity
+  (`.agents/mcp_config.json`), Kiro.
+- **Blender MCP** (`ahujasid/mcp-for-blender`, v2.7.0): server via
+  `/usr/bin/uvx --python 3.11 mcp-for-blender`, addon
+  `blender_mcp.py` installed under `~/.config/blender/5.3/scripts/addons`;
+  enable "Interface: MCP for Blender" once in Blender.
+- **Skills**: `.agents/skills/` is canonical (mirrored to `.claude/skills`
+  for Claude Code): `coldwarsubsim-dev` (project workflow), Epic's
+  `unreal-mcp`, `unreal-skill`, `create-toolset`; `unreal-5-9` field guide
+  from `chongdashu/unreal-5.9-skill`. Engine AgentTools live at
+  `/opt/unreal-engine/Engine/Extras/AgentTools/`.
+- **Headless verification commands** are listed in `TODO.md` and
+  `Docs/13-Setup-Guide.md`. Use `-AgentMode -nullrhi -unattended` and
+  read exit codes + `Saved/Logs/ColdWarSubSim.log`.
 
 ## Do not touch
 
-- **Legacy folders** — `Reference Material/`, `Possible Assets/`,
+- **`archive/2015-legacy`** — the complete 2015 tree (commit `2e5cfcd`,
+  37 commits, ~2 GB) is preserved there. Never push to it, never rebase it,
+  never edit it. It is no longer present on `master` (cleaned 2026-12-23).
+- **Legacy folders** (`Reference Material/`, `Possible Assets/`,
   `Models Rigs Animations/`, `.blend Files/`, `UI Design/`, `UV Unwraps/`,
-  `gameMain/`, `Misc or Not Yet Sorted/`. They are 2015 reference material
-  (~2 GB) still sitting on `master` because the push tool cannot delete
-  files. Do not edit, move, or delete them. The actual gut is Derek's
-  desktop step (orphan branch + force push, commands in `MIGRATION.md`).
-  The originals are safe on branch `archive/2015-legacy` (commit `2e5cfcd`).
-- **`archive/2015-legacy`** — never push to it, never rebase it.
+  `gameMain/`, `Misc or Not Yet Sorted/`) no longer exist on `master`. If
+  they appear again in a working tree, they are legacy — do not edit, move,
+  or delete without asking Derek; check out from `archive/2015-legacy`
+  only for reference reads.
 - **`LICENSE`** — MIT (Derek's choice, Nov 2026). Do not revert it to the
-  old GPLv2. Third-party BlendSwap assets in the legacy folders carry
+  old GPLv2. Third-party BlendSwap assets in the legacy archive carry
   their own licences — see `Docs/10-Data-Sources.md`.
 - **Do not buy plugins.** Oceanology (~$189), NWH DWP2 (~$28) and any
-  other Fab purchase needs Derek's approval first; verify a 5.8 build
+  other Fab purchase needs Derek's approval first; verify a UE 5.9 build
   exists before recommending one. Cesium for Unreal is free.
 - **Do not commit** raw GIS data, `.umap`/`.uasset` binaries you did not
   create in the editor, build output (`Binaries/`, `Intermediate/`,
   `Saved/`, `DerivedDataCache/` — all git-ignored), or credentials.
+  Binary game assets go through Git LFS (`git lfs install` per clone).
 
 ## First tasks (M0 verification, in order)
 
-1. Clone the repo. Confirm `git log` shows `ef524eb8` (skeleton, Nov 25)
-   plus this AGENTS.md/Target.cs commit on top.
-2. Install UE 5.8 (record the exact minor version, e.g. 5.8.3, in
-   `Docs/13-Setup-Guide.md`) and Blender 4.x LTS.
-3. Right-click `ColdWarSubSim/ColdWarSubSim.uproject` → Generate Visual
-   Studio project files (Windows) or the platform equivalent. This is
-   the step the missing `*.Target.cs` files used to block — they now exist.
-4. Compile the `ColdWarSubSimEditor` target. Fix whatever fails; every
-   `.h`/`.cpp` is marked with its TODOs. Do not claim "compiles" until
-   the editor target builds clean.
-5. Double-click the `.uproject`. Record every first-open warning
-   (known: `DefaultEngine.ini` points at `/Game/Maps/GrotonHarbour`,
-   which does not exist yet) and fix or file each one before M1.
-6. Run the checks in `Tests/` as they are implemented. Record results
-   in `Docs/12-Roadmap.md` by ticking the M0 boxes only when verified.
-7. Commit early and small, one concern per commit, on a branch — never
+1. Read `TODO.md` and `Docs/12-Roadmap.md`; check `git log` is clean
+   (`master` history starts at `41b5a47` skeleton on clean history);
+   `git log --oneline -1 archive/2015-legacy` is `2e5cfcd`.
+2. Confirm the engine version (`/opt/unreal-engine/Engine/Build/Build.version`
+   = UE 5.9.0 on this host; record exact version in `Docs/13-Setup-Guide.md`).
+   Decide whether to stay on 5.9 or install 5.8.3 (see `TODO.md`).
+3. Build the `ColdWarSubSimEditor` target with
+   `/opt/unreal-engine/Engine/Build/BatchFiles/Linux/Build.sh ...`.
+4. Open `ColdWarSubSim/ColdWarSubSim.uproject` in the GUI editor on a
+   desktop; record every first-open warning (known: `DefaultEngine.ini`
+   points at `/Game/Maps/GrotonHarbour`, which does not exist yet) and fix
+   or file each before M1.
+5. Start the editor with Unreal MCP running; verify `list_toolsets` and a
+   read-only `execute_python` call. Enable Blender addon and verify
+   `get_scene_info`. Record results in `TODO.md`.
+6. Implement `Tools/EditorPython/GenerateProject.py` against the real 5.9
+   `unreal` Python API; run headless; create maps/DataTables/Blueprints.
+7. Run the checks in `Tests/` as they are implemented. Record results in
+   `Docs/12-Roadmap.md` by ticking M0 boxes only when verified.
+8. Commit early and small, one concern per commit, on a branch — never
    straight to `master` with unverified code. Derek merges when he says so.
 
 ## Design decisions (do not relitigate without asking Derek)
@@ -112,10 +148,14 @@ yet. Your first job is M0 verification (below), not new features.
 ## Conventions
 
 - C++ boilerplate style: purpose comment on every class, `UPROPERTY`
-  for tunables, stub bodies returning safe defaults with a `UE_LOG`
-  TODO note. Keep that style when filling stubs in.
+  for tunables (always initialize scalar UPROPERTYs inline — UE 5.9 logs
+  `LogClass: Error` otherwise), stub bodies returning safe defaults with a
+  `UE_LOG` TODO note. Keep that style when filling stubs in.
+- Includes: module root is on the include path (`PublicIncludePaths.Add(ModuleDirectory)`
+  in `ColdWarSubSim.Build.cs`), so headers use `"Geo/GeodeticPosition.h"` and own
+  `.cpp` files include their own header by basename.
 - Docs first for design changes: if a change alters a decision in
   `Docs/`, update the doc in the same commit.
 - Never present a plan, a file listing, or a successful tool call as a
-  verified build. Verification means: built in the editor, on Derek's
-  desktop, with the version recorded.
+  verified build. Verification means: built cleanly on a stated engine
+  version, and where relevant run in the editor — record the version.
