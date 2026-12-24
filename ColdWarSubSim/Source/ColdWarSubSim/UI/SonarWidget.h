@@ -13,7 +13,7 @@ class COLDWARSUBSIM_API USonarWidget : public UUserWidget
 	GENERATED_BODY()
 
 public:
-	USonarWidget();
+	USonarWidget(const FObjectInitializer& ObjectInitializer);
 
 
 

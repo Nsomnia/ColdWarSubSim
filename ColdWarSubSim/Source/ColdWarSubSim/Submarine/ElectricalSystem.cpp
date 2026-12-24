@@ -1,5 +1,5 @@
 // UElectricalSystem — stub implementation (skeleton, UE 5.8).
-#include "Submarine/ElectricalSystem.h"
+#include "ElectricalSystem.h"
 
 UElectricalSystem::UElectricalSystem()
 {

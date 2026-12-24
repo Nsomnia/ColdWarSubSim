@@ -1,5 +1,5 @@
 // AFireControlStation — stub implementation (skeleton, UE 5.8).
-#include "Stations/FireControlStation.h"
+#include "FireControlStation.h"
 
 AFireControlStation::AFireControlStation()
 {

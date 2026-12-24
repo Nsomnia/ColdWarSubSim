@@ -25,7 +25,7 @@ public:
 
 	// True while the player is working this station.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	bool bPlayerOperating;
+	bool bPlayerOperating = false;
 
 	// Player starts/stops operating this station.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

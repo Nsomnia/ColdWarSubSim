@@ -1,5 +1,5 @@
 // UCoastlineManager — stub implementation (skeleton, UE 5.8).
-#include "Geo/CoastlineManager.h"
+#include "CoastlineManager.h"
 
 UCoastlineManager::UCoastlineManager()
 {

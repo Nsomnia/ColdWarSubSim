@@ -17,11 +17,11 @@ public:
 
 	// Gun calibre in millimetres.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float CalibreMm;
+	float CalibreMm = 0.0f;
 
 	// Rounds remaining.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	int32 AmmoRemaining;
+	int32 AmmoRemaining = 0;
 
 	// Fire one round at a target.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

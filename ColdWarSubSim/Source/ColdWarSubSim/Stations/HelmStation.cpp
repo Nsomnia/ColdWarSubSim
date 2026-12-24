@@ -1,5 +1,5 @@
 // AHelmStation — stub implementation (skeleton, UE 5.8).
-#include "Stations/HelmStation.h"
+#include "HelmStation.h"
 
 AHelmStation::AHelmStation()
 {

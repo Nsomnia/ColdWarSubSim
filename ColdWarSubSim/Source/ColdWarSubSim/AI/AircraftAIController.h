@@ -18,7 +18,7 @@ public:
 
 	// Fuel state; the aircraft leaves when it runs low.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float FuelRemainingPercent;
+	float FuelRemainingPercent = 0.0f;
 
 	// 'Barrier', 'Search', 'Attack', 'Return'.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")

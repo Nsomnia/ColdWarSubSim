@@ -17,7 +17,7 @@ public:
 
 	// Distance from origin that triggers a rebase (default 20000 m).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	double RebaseThresholdMeters;
+	double RebaseThresholdMeters = 0.0;
 
 	// Rebase if the player is past the threshold.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

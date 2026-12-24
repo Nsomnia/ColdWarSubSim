@@ -17,11 +17,11 @@ public:
 
 	// Top speed for this boat (data-table value).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float MaxSpeedKnots;
+	float MaxSpeedKnots = 0.0f;
 
 	// Turn rate at current speed.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float TurnRateDegrees;
+	float TurnRateDegrees = 0.0f;
 
 	// Set rudder angle (-35 to +35 degrees).
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

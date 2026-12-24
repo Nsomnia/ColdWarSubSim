@@ -17,7 +17,7 @@ public:
 
 	// Reference detection range for calibration.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float BaseDetectionRangeMeters;
+	float BaseDetectionRangeMeters = 0.0f;
 
 	// Per-tick passive detection probability 0-1.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

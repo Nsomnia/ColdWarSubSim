@@ -30,14 +30,14 @@ struct FCrewMember
 
 	// Department skill 0-1.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float Skill;
+	float Skill = 0.0f;
 
 	// Morale 0-100.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float Morale;
+	float Morale = 0.0f;
 
 	// Fatigue 0-100.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float Fatigue;
+	float Fatigue = 0.0f;
 
 };

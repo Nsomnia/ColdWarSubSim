@@ -17,7 +17,7 @@ public:
 
 	// Debug overlay toggle (off in normal play).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	bool bShowDebugInfo;
+	bool bShowColdWarDebugInfo = false;
 
 	// Flash an alert (contact, detection, damage).
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

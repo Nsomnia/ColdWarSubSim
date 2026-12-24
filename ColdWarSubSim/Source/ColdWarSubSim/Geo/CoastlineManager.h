@@ -18,7 +18,7 @@ public:
 
 	// Distance to land that triggers a grounding warning.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float GroundingWarningMeters;
+	float GroundingWarningMeters = 0.0f;
 
 	// Signed distance to the nearest coastline (negative = on land).
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

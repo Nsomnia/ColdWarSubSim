@@ -17,11 +17,11 @@ public:
 
 	// Bow plane angle in degrees.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float BowPlaneAngle;
+	float BowPlaneAngle = 0.0f;
 
 	// Stern plane angle in degrees.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float SternPlaneAngle;
+	float SternPlaneAngle = 0.0f;
 
 	// Set both plane angles.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

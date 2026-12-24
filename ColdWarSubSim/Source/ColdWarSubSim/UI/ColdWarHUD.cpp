@@ -1,5 +1,5 @@
 // AColdWarHUD — stub implementation (skeleton, UE 5.8).
-#include "UI/ColdWarHUD.h"
+#include "ColdWarHUD.h"
 
 AColdWarHUD::AColdWarHUD()
 {

@@ -26,14 +26,14 @@ struct FNavalBaseData
 
 	// Latitude in degrees.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	double Latitude;
+	double Latitude = 0.0;
 
 	// Longitude in degrees.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	double Longitude;
+	double Longitude = 0.0;
 
 	// First year the base exists for the player.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	int32 YearAvailable;
+	int32 YearAvailable = 0;
 
 };

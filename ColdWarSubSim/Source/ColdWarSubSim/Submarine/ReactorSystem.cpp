@@ -1,5 +1,5 @@
 // UReactorSystem — stub implementation (skeleton, UE 5.8).
-#include "Submarine/ReactorSystem.h"
+#include "ReactorSystem.h"
 
 UReactorSystem::UReactorSystem()
 {

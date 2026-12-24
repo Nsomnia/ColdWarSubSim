@@ -1,5 +1,5 @@
 // ANautilusPawn — stub implementation (skeleton, UE 5.8).
-#include "Submarine/NautilusPawn.h"
+#include "NautilusPawn.h"
 
 ANautilusPawn::ANautilusPawn()
 {

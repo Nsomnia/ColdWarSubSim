@@ -13,7 +13,7 @@ class COLDWARSUBSIM_API UHelmWidget : public UUserWidget
 	GENERATED_BODY()
 
 public:
-	UHelmWidget();
+	UHelmWidget(const FObjectInitializer& ObjectInitializer);
 
 
 

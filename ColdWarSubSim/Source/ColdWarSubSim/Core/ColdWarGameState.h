@@ -17,11 +17,11 @@ public:
 
 	// Mirrored campaign clock for UI/replication (see GameTimeSubsystem).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	double CampaignSeconds;
+	double CampaignSeconds = 0.0;
 
 	// Number of contacts currently in the player's picture.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	int32 ContactsKnown;
+	int32 ContactsKnown = 0;
 
 	// Rebuild the known-contact count from ContactManager.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

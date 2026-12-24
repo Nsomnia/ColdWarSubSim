@@ -17,11 +17,11 @@ public:
 
 	// Main ballast flood state, 0 (blown) to 100 (flooded).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float MainBallastPercent;
+	float MainBallastPercent = 0.0f;
 
 	// HPA remaining (3,000 psi full on Nautilus).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float HighPressureAirPsi;
+	float HighPressureAirPsi = 0.0f;
 
 	// Flood main ballast tanks (dive).
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

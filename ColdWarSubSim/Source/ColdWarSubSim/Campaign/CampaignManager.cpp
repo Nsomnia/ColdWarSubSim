@@ -1,5 +1,5 @@
 // UCampaignManager — stub implementation (skeleton, UE 5.8).
-#include "Campaign/CampaignManager.h"
+#include "CampaignManager.h"
 
 UCampaignManager::UCampaignManager()
 {

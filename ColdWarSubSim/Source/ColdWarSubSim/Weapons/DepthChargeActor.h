@@ -17,11 +17,11 @@ public:
 
 	// Detonation depth in metres.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float SetDepthMeters;
+	float SetDepthMeters = 0.0f;
 
 	// Sink rate in m/s.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float SinkRate;
+	float SinkRate = 0.0f;
 
 	// Drop the charge from a ship or aircraft.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

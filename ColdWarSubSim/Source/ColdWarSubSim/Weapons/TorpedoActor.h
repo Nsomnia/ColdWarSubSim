@@ -21,11 +21,11 @@ public:
 
 	// Running depth in metres.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float RunDepthMeters;
+	float RunDepthMeters = 0.0f;
 
 	// Running speed in knots.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float SpeedKnots;
+	float SpeedKnots = 0.0f;
 
 	// Start the torpedo run.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

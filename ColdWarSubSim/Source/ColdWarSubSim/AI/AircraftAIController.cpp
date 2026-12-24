@@ -1,5 +1,5 @@
 // AAircraftAIController — stub implementation (skeleton, UE 5.8).
-#include "AI/AircraftAIController.h"
+#include "AircraftAIController.h"
 
 AAircraftAIController::AAircraftAIController()
 {

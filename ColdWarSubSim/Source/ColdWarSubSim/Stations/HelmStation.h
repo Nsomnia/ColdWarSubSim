@@ -17,11 +17,11 @@ public:
 
 	// Ordered rudder angle, -35 to +35 degrees.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float RudderAngle;
+	float RudderAngle = 0.0f;
 
 	// Ordered speed in knots.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float OrderedSpeedKnots;
+	float OrderedSpeedKnots = 0.0f;
 
 	// Order a rudder angle.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

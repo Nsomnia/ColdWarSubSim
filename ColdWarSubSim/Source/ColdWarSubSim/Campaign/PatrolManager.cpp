@@ -1,5 +1,5 @@
 // UPatrolManager — stub implementation (skeleton, UE 5.8).
-#include "Campaign/PatrolManager.h"
+#include "PatrolManager.h"
 
 UPatrolManager::UPatrolManager()
 {

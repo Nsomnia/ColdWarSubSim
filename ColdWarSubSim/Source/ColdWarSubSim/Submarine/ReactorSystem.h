@@ -17,15 +17,15 @@ public:
 
 	// Control-rod insertion, 0 (out) to 100 (in).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float RodPositionPercent;
+	float RodPositionPercent = 0.0f;
 
 	// Primary loop temperature in Celsius.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float PrimaryTemperatureC;
+	float PrimaryTemperatureC = 0.0f;
 
 	// Primary loop pressure in MPa.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float PrimaryPressureMPa;
+	float PrimaryPressureMPa = 0.0f;
 
 	// Move the control rods.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

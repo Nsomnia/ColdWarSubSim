@@ -22,11 +22,11 @@ public:
 
 	// Maximum range in km.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float MaxRangeKm;
+	float MaxRangeKm = 0.0f;
 
 	// Rounds/missiles remaining.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	int32 AmmoRemaining;
+	int32 AmmoRemaining = 0;
 
 	// True when the target is in arc, in range, and the battery is ready.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

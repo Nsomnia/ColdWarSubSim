@@ -22,7 +22,7 @@ public:
 
 	// WGS84 mean radius used for conversions (6371000).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	double EarthRadiusMeters;
+	double EarthRadiusMeters = 0.0;
 
 	// Project a geodetic position into the local ENU frame (cm).
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

@@ -1,5 +1,5 @@
 // ANavigationStation — stub implementation (skeleton, UE 5.8).
-#include "Stations/NavigationStation.h"
+#include "NavigationStation.h"
 
 ANavigationStation::ANavigationStation()
 {

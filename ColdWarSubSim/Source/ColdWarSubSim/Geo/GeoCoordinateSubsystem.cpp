@@ -1,5 +1,5 @@
 // UGeoCoordinateSubsystem — stub implementation (skeleton, UE 5.8).
-#include "Geo/GeoCoordinateSubsystem.h"
+#include "GeoCoordinateSubsystem.h"
 
 UGeoCoordinateSubsystem::UGeoCoordinateSubsystem()
 {

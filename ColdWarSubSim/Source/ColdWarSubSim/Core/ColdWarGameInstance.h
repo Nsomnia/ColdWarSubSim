@@ -21,7 +21,7 @@ public:
 
 	// True when starting a fresh campaign rather than loading.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	bool bIsNewCampaign;
+	bool bIsNewCampaign = false;
 
 	// Begin a new campaign for a side (USA/USSR) in a starting boat.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

@@ -1,5 +1,5 @@
 // ASurfaceShipAIController — stub implementation (skeleton, UE 5.8).
-#include "AI/SurfaceShipAIController.h"
+#include "SurfaceShipAIController.h"
 
 ASurfaceShipAIController::ASurfaceShipAIController()
 {

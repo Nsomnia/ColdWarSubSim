@@ -1,5 +1,5 @@
 // AColdWarPlayerController — stub implementation (skeleton, UE 5.8).
-#include "Core/ColdWarPlayerController.h"
+#include "ColdWarPlayerController.h"
 
 AColdWarPlayerController::AColdWarPlayerController()
 {

@@ -17,11 +17,11 @@ public:
 
 	// True while actively pinging (reveals the boat).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	bool bActivePinging;
+	bool bActivePinging = false;
 
 	// Contacts currently tracked from this station.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	int32 TrackedContacts;
+	int32 TrackedContacts = 0;
 
 	// Emit an active ping (finds them, reveals you).
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

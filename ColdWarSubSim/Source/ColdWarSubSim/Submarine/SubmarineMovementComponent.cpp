@@ -1,5 +1,5 @@
 // USubmarineMovementComponent — stub implementation (skeleton, UE 5.8).
-#include "Submarine/SubmarineMovementComponent.h"
+#include "SubmarineMovementComponent.h"
 
 USubmarineMovementComponent::USubmarineMovementComponent()
 {

@@ -17,7 +17,7 @@ public:
 
 	// Spare parts remaining (loaded before sailing).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	int32 SparePartsAboard;
+	int32 SparePartsAboard = 0;
 
 	// Register damage from combat or breakdown.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

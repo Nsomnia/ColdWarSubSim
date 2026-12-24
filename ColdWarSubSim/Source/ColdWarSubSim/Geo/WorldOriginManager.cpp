@@ -1,5 +1,5 @@
 // UWorldOriginManager — stub implementation (skeleton, UE 5.8).
-#include "Geo/WorldOriginManager.h"
+#include "WorldOriginManager.h"
 
 UWorldOriginManager::UWorldOriginManager()
 {

@@ -17,15 +17,15 @@ public:
 
 	// Food remaining, 0-100%.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float ProvisionsPercent;
+	float ProvisionsPercent = 0.0f;
 
 	// Torpedoes remaining aboard.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	int32 TorpedoesRemaining;
+	int32 TorpedoesRemaining = 0;
 
 	// Time since leaving port.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	double PatrolSecondsElapsed;
+	double PatrolSecondsElapsed = 0.0;
 
 	// Burn provisions for time passed.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

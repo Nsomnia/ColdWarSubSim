@@ -1,5 +1,5 @@
 // UColdWarGameInstance — stub implementation (skeleton, UE 5.8).
-#include "Core/ColdWarGameInstance.h"
+#include "ColdWarGameInstance.h"
 
 UColdWarGameInstance::UColdWarGameInstance()
 {

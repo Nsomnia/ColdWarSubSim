@@ -1,5 +1,5 @@
 // UContactManager — stub implementation (skeleton, UE 5.8).
-#include "AI/ContactManager.h"
+#include "ContactManager.h"
 
 UContactManager::UContactManager()
 {

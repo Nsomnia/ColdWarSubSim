@@ -17,7 +17,7 @@ public:
 
 	// True when a towed antenna is out (receives, and can be seen).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	bool bAntennaDeployed;
+	bool bAntennaDeployed = false;
 
 	// Transmit (exposes the boat's approximate position).
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

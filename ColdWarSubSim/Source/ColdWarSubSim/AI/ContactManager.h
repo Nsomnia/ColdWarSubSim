@@ -18,7 +18,7 @@ public:
 
 	// Contacts currently tracked.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	int32 ActiveContactCount;
+	int32 ActiveContactCount = 0;
 
 	// Register a contact; returns its ID.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

@@ -1,5 +1,5 @@
 // UTorpedoTubeComponent — stub implementation (skeleton, UE 5.8).
-#include "Weapons/TorpedoTubeComponent.h"
+#include "TorpedoTubeComponent.h"
 
 UTorpedoTubeComponent::UTorpedoTubeComponent()
 {

@@ -1,5 +1,5 @@
 // APeriscopeStation — stub implementation (skeleton, UE 5.8).
-#include "Stations/PeriscopeStation.h"
+#include "PeriscopeStation.h"
 
 APeriscopeStation::APeriscopeStation()
 {

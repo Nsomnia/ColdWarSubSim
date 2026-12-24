@@ -17,15 +17,15 @@ public:
 
 	// Seconds since the campaign epoch (1 Jan 1954).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	double CampaignSeconds;
+	double CampaignSeconds = 0.0;
 
 	// Current compression: 1, 2, 4, 8, 32, 128, 512, 1024 or 4096.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float CompressionRate;
+	float CompressionRate = 0.0f;
 
 	// True when running dead-reckoning transit instead of physics.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	bool bInTransitMode;
+	bool bInTransitMode = false;
 
 	// Request a compression level (clamped by context — no 4096x in combat).
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

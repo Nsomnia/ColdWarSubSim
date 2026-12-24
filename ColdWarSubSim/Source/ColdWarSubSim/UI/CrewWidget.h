@@ -13,7 +13,7 @@ class COLDWARSUBSIM_API UCrewWidget : public UUserWidget
 	GENERATED_BODY()
 
 public:
-	UCrewWidget();
+	UCrewWidget(const FObjectInitializer& ObjectInitializer);
 
 
 

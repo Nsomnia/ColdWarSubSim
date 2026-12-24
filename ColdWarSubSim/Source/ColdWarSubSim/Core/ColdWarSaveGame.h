@@ -21,11 +21,11 @@ public:
 
 	// Campaign clock at save time.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	double CampaignSeconds;
+	double CampaignSeconds = 0.0;
 
 	// Unspent upgrade points.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	int32 UpgradePoints;
+	int32 UpgradePoints = 0;
 
 	// Automatic log entries (newest last).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")

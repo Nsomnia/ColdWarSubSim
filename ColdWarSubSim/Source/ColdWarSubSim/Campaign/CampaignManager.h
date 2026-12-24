@@ -21,7 +21,7 @@ public:
 
 	// Unspent upgrade points.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	int32 UpgradePoints;
+	int32 UpgradePoints = 0;
 
 	// Active patrol, or empty in port.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")

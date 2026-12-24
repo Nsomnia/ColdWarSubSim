@@ -1,5 +1,5 @@
 // AWeaponsStation — stub implementation (skeleton, UE 5.8).
-#include "Stations/WeaponsStation.h"
+#include "WeaponsStation.h"
 
 AWeaponsStation::AWeaponsStation()
 {

@@ -1,5 +1,5 @@
 // UGameTimeSubsystem — stub implementation (skeleton, UE 5.8).
-#include "Time/GameTimeSubsystem.h"
+#include "GameTimeSubsystem.h"
 
 UGameTimeSubsystem::UGameTimeSubsystem()
 {

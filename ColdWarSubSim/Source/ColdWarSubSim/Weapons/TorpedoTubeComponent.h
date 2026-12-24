@@ -17,7 +17,7 @@ public:
 
 	// Tube number (1-6 on Nautilus).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	int32 TubeNumber;
+	int32 TubeNumber = 0;
 
 	// Weapon currently in the tube (empty if blank).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
@@ -25,7 +25,7 @@ public:
 
 	// Seconds left on the current reload.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float ReloadTimeRemaining;
+	float ReloadTimeRemaining = 0.0f;
 
 	// Begin loading a weapon.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

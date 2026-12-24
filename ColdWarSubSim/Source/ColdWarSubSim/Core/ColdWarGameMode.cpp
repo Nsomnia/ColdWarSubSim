@@ -1,5 +1,5 @@
 // AColdWarGameMode — stub implementation (skeleton, UE 5.8).
-#include "Core/ColdWarGameMode.h"
+#include "ColdWarGameMode.h"
 
 AColdWarGameMode::AColdWarGameMode()
 {

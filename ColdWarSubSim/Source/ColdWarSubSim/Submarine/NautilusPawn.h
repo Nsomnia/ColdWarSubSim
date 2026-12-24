@@ -17,11 +17,11 @@ public:
 
 	// Current reactor power output, 0-100%.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float ReactorPowerPercent;
+	float ReactorPowerPercent = 0.0f;
 
 	// Bow torpedo tubes (6 on Nautilus).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	int32 TorpedoTubesBow;
+	int32 TorpedoTubesBow = 0;
 
 	// Emergency reactor shutdown (SCRAM).
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

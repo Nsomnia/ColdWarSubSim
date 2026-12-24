@@ -1,5 +1,5 @@
 // AColdWarGameState — stub implementation (skeleton, UE 5.8).
-#include "Core/ColdWarGameState.h"
+#include "ColdWarGameState.h"
 
 AColdWarGameState::AColdWarGameState()
 {

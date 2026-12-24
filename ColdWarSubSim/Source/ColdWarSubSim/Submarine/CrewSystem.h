@@ -17,15 +17,15 @@ public:
 
 	// Officers aboard (12 in the 2015 design).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	int32 OfficerCount;
+	int32 OfficerCount = 0;
 
 	// Enlisted aboard (50-100 in the 2015 design).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	int32 EnlistedCount;
+	int32 EnlistedCount = 0;
 
 	// Fleet-wide morale 0-100.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float AverageMorale;
+	float AverageMorale = 0.0f;
 
 	// Effective skill of a department (0-1).
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

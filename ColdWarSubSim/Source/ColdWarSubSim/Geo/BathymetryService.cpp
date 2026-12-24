@@ -1,5 +1,5 @@
 // UBathymetryService — stub implementation (skeleton, UE 5.8).
-#include "Geo/BathymetryService.h"
+#include "BathymetryService.h"
 
 UBathymetryService::UBathymetryService()
 {

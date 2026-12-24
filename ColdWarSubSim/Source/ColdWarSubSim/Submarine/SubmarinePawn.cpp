@@ -1,5 +1,5 @@
 // ASubmarinePawn — stub implementation (skeleton, UE 5.8).
-#include "Submarine/SubmarinePawn.h"
+#include "SubmarinePawn.h"
 
 ASubmarinePawn::ASubmarinePawn()
 {

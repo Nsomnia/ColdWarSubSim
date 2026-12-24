@@ -17,11 +17,11 @@ public:
 
 	// Current sea state, Beaufort 0-12.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	int32 SeaStateBeaufort;
+	int32 SeaStateBeaufort = 0;
 
 	// Global wave-height multiplier (storms, weather).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float WaveHeightScale;
+	float WaveHeightScale = 0.0f;
 
 	// Wave height in cm at a local position (for buoyancy/physics).
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

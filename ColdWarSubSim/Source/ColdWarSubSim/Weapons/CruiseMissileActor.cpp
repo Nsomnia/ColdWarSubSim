@@ -1,5 +1,5 @@
 // ACruiseMissileActor — stub implementation (skeleton, UE 5.8).
-#include "Weapons/CruiseMissileActor.h"
+#include "CruiseMissileActor.h"
 
 ACruiseMissileActor::ACruiseMissileActor()
 {

@@ -17,7 +17,7 @@ public:
 
 	// First-person walk speed in cm/s.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float WalkSpeed;
+	float WalkSpeed = 0.0f;
 
 	// Station the player is currently looking at / using (null if none).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")

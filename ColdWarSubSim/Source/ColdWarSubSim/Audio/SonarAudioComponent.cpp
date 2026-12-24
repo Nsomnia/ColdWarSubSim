@@ -1,5 +1,5 @@
 // USonarAudioComponent — stub implementation (skeleton, UE 5.8).
-#include "Audio/SonarAudioComponent.h"
+#include "SonarAudioComponent.h"
 
 USonarAudioComponent::USonarAudioComponent()
 {

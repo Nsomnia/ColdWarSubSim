@@ -17,11 +17,11 @@ public:
 
 	// Current shaft revolutions per minute.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float ShaftRPM;
+	float ShaftRPM = 0.0f;
 
 	// Ordered speed in knots.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float OrderedKnots;
+	float OrderedKnots = 0.0f;
 
 	// Set throttle 0-100% (all ahead flank is 100).
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

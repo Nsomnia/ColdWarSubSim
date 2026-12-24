@@ -1,5 +1,5 @@
 // ATorpedoActor — stub implementation (skeleton, UE 5.8).
-#include "Weapons/TorpedoActor.h"
+#include "TorpedoActor.h"
 
 ATorpedoActor::ATorpedoActor()
 {

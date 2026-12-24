@@ -17,15 +17,15 @@ public:
 
 	// Solution: target course in degrees.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float TargetCourse;
+	float TargetCourse = 0.0f;
 
 	// Solution: target speed in knots.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float TargetSpeedKnots;
+	float TargetSpeedKnots = 0.0f;
 
 	// Solution: target range in yards.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float TargetRangeYards;
+	float TargetRangeYards = 0.0f;
 
 	// Feed a bearing/range observation into the solution.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

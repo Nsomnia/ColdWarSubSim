@@ -1,5 +1,5 @@
 // UDetectionModel — stub implementation (skeleton, UE 5.8).
-#include "AI/DetectionModel.h"
+#include "DetectionModel.h"
 
 UDetectionModel::UDetectionModel()
 {

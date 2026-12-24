@@ -18,7 +18,7 @@ public:
 
 	// GEBCO grid resolution in use (~450 m at 15 arc-seconds).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	double RasterCellSizeMeters;
+	double RasterCellSizeMeters = 0.0;
 
 	// Sea-floor depth in metres below the surface at a position.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

@@ -17,7 +17,7 @@ public:
 
 	// Ordered depth in metres.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float OrderedDepthMeters;
+	float OrderedDepthMeters = 0.0f;
 
 	// Order a depth.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

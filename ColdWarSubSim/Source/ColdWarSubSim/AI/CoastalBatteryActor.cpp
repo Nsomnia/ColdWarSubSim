@@ -1,5 +1,5 @@
 // ACoastalBatteryActor — stub implementation (skeleton, UE 5.8).
-#include "AI/CoastalBatteryActor.h"
+#include "CoastalBatteryActor.h"
 
 ACoastalBatteryActor::ACoastalBatteryActor()
 {

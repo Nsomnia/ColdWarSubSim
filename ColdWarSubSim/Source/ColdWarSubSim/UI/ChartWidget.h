@@ -13,7 +13,7 @@ class COLDWARSUBSIM_API UChartWidget : public UUserWidget
 	GENERATED_BODY()
 
 public:
-	UChartWidget();
+	UChartWidget(const FObjectInitializer& ObjectInitializer);
 
 
 

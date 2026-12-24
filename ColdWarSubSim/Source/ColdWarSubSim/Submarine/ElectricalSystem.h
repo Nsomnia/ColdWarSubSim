@@ -17,11 +17,11 @@ public:
 
 	// Battery charge, 0-100% (diesel boats; 100 on nuclear boats).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float BatteryPercent;
+	float BatteryPercent = 0.0f;
 
 	// Current electrical load in kW.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float LoadKilowatts;
+	float LoadKilowatts = 0.0f;
 
 	// Shed a load bus after damage.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

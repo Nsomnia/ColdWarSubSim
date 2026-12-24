@@ -1,5 +1,5 @@
 // UBallastSystem — stub implementation (skeleton, UE 5.8).
-#include "Submarine/BallastSystem.h"
+#include "BallastSystem.h"
 
 UBallastSystem::UBallastSystem()
 {

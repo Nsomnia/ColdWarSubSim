@@ -1,5 +1,5 @@
 // UPropulsionSystem — stub implementation (skeleton, UE 5.8).
-#include "Submarine/PropulsionSystem.h"
+#include "PropulsionSystem.h"
 
 UPropulsionSystem::UPropulsionSystem()
 {

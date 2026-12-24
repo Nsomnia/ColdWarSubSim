@@ -1,5 +1,5 @@
 // ADiveStation — stub implementation (skeleton, UE 5.8).
-#include "Stations/DiveStation.h"
+#include "DiveStation.h"
 
 ADiveStation::ADiveStation()
 {

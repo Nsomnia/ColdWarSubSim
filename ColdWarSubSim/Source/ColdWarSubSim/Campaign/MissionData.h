@@ -26,7 +26,7 @@ struct FMissionData
 
 	// Earliest year the mission is available.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	int32 Year;
+	int32 Year = 0;
 
 	// Theatre ID.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")

@@ -17,7 +17,7 @@ public:
 
 	// True when the radar mast is up (exposes the boat).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	bool bMastRaised;
+	bool bMastRaised = false;
 
 	// Raise the radar mast.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

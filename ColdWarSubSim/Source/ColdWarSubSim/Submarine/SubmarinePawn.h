@@ -22,19 +22,19 @@ public:
 
 	// Current speed in knots.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float SpeedKnots;
+	float SpeedKnots = 0.0f;
 
 	// Current depth in metres (positive down).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float DepthMeters;
+	float DepthMeters = 0.0f;
 
 	// Current course, 0-360.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float CourseDegrees;
+	float CourseDegrees = 0.0f;
 
 	// Radiated noise level (dB) — the detection model's main input.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float NoiseLevel;
+	float NoiseLevel = 0.0f;
 
 	// Order a depth; the dive/ballast systems carry it out.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

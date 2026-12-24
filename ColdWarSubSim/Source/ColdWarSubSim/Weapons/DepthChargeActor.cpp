@@ -1,5 +1,5 @@
 // ADepthChargeActor — stub implementation (skeleton, UE 5.8).
-#include "Weapons/DepthChargeActor.h"
+#include "DepthChargeActor.h"
 
 ADepthChargeActor::ADepthChargeActor()
 {

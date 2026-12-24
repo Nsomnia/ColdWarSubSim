@@ -1,5 +1,5 @@
 // ASubmarineAIController — stub implementation (skeleton, UE 5.8).
-#include "AI/SubmarineAIController.h"
+#include "SubmarineAIController.h"
 
 ASubmarineAIController::ASubmarineAIController()
 {

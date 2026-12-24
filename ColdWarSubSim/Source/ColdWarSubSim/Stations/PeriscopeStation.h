@@ -17,11 +17,11 @@ public:
 
 	// True when a scope is up.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	bool bScopeRaised;
+	bool bScopeRaised = false;
 
 	// Current scope bearing.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float BearingDegrees;
+	float BearingDegrees = 0.0f;
 
 	// Raise the attack scope.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

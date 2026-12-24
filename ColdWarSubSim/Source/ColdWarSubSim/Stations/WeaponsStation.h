@@ -17,7 +17,7 @@ public:
 
 	// Currently selected torpedo tube (1-6 on Nautilus).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	int32 SelectedTube;
+	int32 SelectedTube = 0;
 
 	// Select a torpedo tube.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

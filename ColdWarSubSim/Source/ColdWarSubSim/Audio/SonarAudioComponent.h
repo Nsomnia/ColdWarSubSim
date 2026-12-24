@@ -17,11 +17,11 @@ public:
 
 	// Hydrophone volume 0-1.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float Volume;
+	float Volume = 0.0f;
 
 	// Headphone mix (binaural bearings) on/off.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	bool bHeadphonesMode;
+	bool bHeadphonesMode = false;
 
 	// Feed one contact's audio (tonals + bearing).
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

@@ -1,5 +1,5 @@
 // UTrimAndDivePlanes — stub implementation (skeleton, UE 5.8).
-#include "Submarine/TrimAndDivePlanes.h"
+#include "TrimAndDivePlanes.h"
 
 UTrimAndDivePlanes::UTrimAndDivePlanes()
 {

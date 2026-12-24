@@ -1,5 +1,5 @@
 // UDamageControlSystem — stub implementation (skeleton, UE 5.8).
-#include "Submarine/DamageControlSystem.h"
+#include "DamageControlSystem.h"
 
 UDamageControlSystem::UDamageControlSystem()
 {

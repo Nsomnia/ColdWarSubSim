@@ -17,7 +17,7 @@ public:
 
 	// Control-rod position shown on the panel.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float RodPositionPercent;
+	float RodPositionPercent = 0.0f;
 
 	// Move the control rods from the panel.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")
