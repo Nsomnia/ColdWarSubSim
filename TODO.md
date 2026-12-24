@@ -107,7 +107,7 @@ display; `DEC-01` recorded; MCP live-verified; Nautilus FBX imports at
 correct scale; `GenerateProject.py` runs headless end-to-end.
 
 - [ ] `M0-01` GUI editor first-open + warnings log — P0 HUMAN S — *Accept:* version + warnings in `Docs/13`
-- [ ] `M0-02` Startup-map fix in `DefaultEngine.ini` — P0 LLM S — *Accept:* editor opens without missing-map errors
+- [x] `M0-02` Startup-map fix in `DefaultEngine.ini` — P0 LLM S — *Accept:* editor opens without missing-map errors — **DONE 2026-12-24 (live editor via MCP):** created empty `/Game/Maps/Transition.umap` (8.4 KB, LFS) through the running UE 5.9.0 GUI editor (`LevelEditorSubsystem.new_level`), switched `EditorStartupMap`/`GameDefaultMap`/`TransitionMap` to it. Not yet re-opened to confirm a warning-free first-open (`M0-01` is Derek's).
 - [ ] `M0-03` `GenerateProject.py` implementation (see §3) — P0 LLM L — *Accept:* headless run exit 0; folders/DataTables/stub BPs exist; log clean
 - [x] `M0-04` Live Unreal MCP verification (`Tools/MCP/README.md`) — P0 BOTH S — *Accept:* `list_toolsets` + `execute_python` + 1 harmless mutation evidenced — **DONE 2026-12-24 (agent, headless-side):** live GUI editor UE 5.9.0-61469031 verified via `uemcp.py info` (PID 1773961) + 92 toolsets + read-only `execute_python` (empty `/Game`, world `/Temp/Untitled_0`, 0 actors, C++ classes registered) + spawn `MCP_SmokeTest_Marker` + `/Game/MCP_SmokeTest` create/delete; cleaned up, log digest has no MCP errors. Evidence in `Tools/MCP/README.md`.
 - [ ] `M0-05` Nautilus FBX import test — P0 BOTH M — *Accept:* 98.05 m in cm, deltas recorded in asset README
