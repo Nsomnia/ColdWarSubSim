@@ -15,9 +15,13 @@ A Cold War submarine simulator for UE5, continuing the classic line of
 *Silent Service*, *Silent Hunter*, *688(I)*, *Dangerous Waters*,
 *Red Storm Rising* / *Cold Waters* and *Wolfpack*. You begin as captain of
 USS Nautilus (SSN-571) in 1954; the player may serve the US Navy or the
-Soviet Navy in an alternate Cold War that turns hot, 1954–1962.
-Walkable boat, every station operable in first person, dynamic campaign,
-global ocean with time compression for thousand-kilometre voyages.
+Soviet Navy in an alternate Cold War that turns hot. Campaign horizon is
+**1954–1991, phased**: baseline 1954–1962 (M1–M4), extended eras M5
+(1963–79) and M6 (1980–91), everything date-gated by historical year.
+Walkable boat (first person inside *and* outside views), every station
+operable, dynamic campaign, global ocean with time compression for
+thousand-kilometre voyages. See `Docs/14-Water-Terrain-Research.md` for
+the water/terrain evidence and `TODO.md` for the task queue.
 
 **Status: skeleton / pre-production.** Design docs, `.uproject`, C++
 boilerplate classes, data tables and pipeline notes exist. The C++ editor
@@ -139,24 +143,52 @@ the asset: UE 5.9 import test + texture/UV + animation pivots (see `TODO.md`).
 8. Commit early and small, one concern per commit, on a branch — never
    straight to `master` with unverified code. Derek merges when he says so.
 
+## TODO protocol (how agents pick and close work)
+
+`TODO.md` is the single source of truth for sequencing. Its rules R1–R10
+bind every agent:
+
+- **Pick** the first unblocked task in the TODO §3 NOW queue (IDs like
+  `GEO-01`, `WTR-01`, `DEC-01`). If the front items are HUMAN-owned and no
+  human is available, take the marked LLM next action (`GEO-01`).
+- **Refactor freely**: you may rename/move/split/merge classes, folders,
+  and open tasks, provided build/tests pass and docs are updated in the
+  same commit (TODO R3).
+- **Only Derek removes completed items.** Tick tasks `[x]` with date +
+  evidence; never delete, reword away, or bulk-clean completed rows
+  (TODO R2). Derek alone archives/removes finished entries.
+- **Done means verified** (TODO R1): engine version, exit code, log/test
+  result — and say GUI-editor vs headless. Never present a plan or a
+  file listing as a verified build, and never tick M0–M4 roadmap boxes
+  that were not actually exercised.
+- **Human gates** (never bypass): plugin purchases (`DEC-02/03`), engine
+  pin (`DEC-01`), merges to `master`, secret/token handling, removing
+  completed TODO entries.
+
 ## Design decisions (do not relitigate without asking Derek)
 
 - **World scale:** authoritative position is geodetic `double`
   lat/long/depth; the rendered world is a local ENU frame near the
   player with origin rebasing. Never model the whole planet as one
   World Partition level. See `Docs/03-World-Ocean.md`.
-- **Ocean:** Oceanology (primary) + NWH DWP2 (hydrodynamics) + Fluid Flux
-  only for harbour shallows. Built-in Water plugin is for the first
-  vertical slice only. See `Docs/09-Tech-Stack.md`.
+- **Ocean:** **spike-first, not buy-first** (2026-12-24 research,
+  `Docs/14-Water-Terrain-Research.md`): built-in Water plugin for the M1
+  slice; Oceanology (primary candidate) + NWH DWP2 only after a verified
+  build for the pinned engine version and a passed `WTR-01` spike.
+  Cesium v2.32 supports UE 5.6–5.8 only — engine pin is `DEC-01`.
+  Gameplay talks to `UOceanManager`, never a vendor plugin directly.
 - **Time:** custom campaign clock + transit/dead-reckoning mode at
   32x–4096x. `SetGlobalTimeDilation` only for 0.25x–4x. See
   `Docs/06-Time-Compression.md`.
 - **Coastline/bathymetry:** Natural Earth (public domain) + GEBCO
   (CC BY 4.0). OSM only for harbour reference until its ODbL implications
   are cleared. Raw GIS data stays out of the repo.
-- **Era discipline:** 1954–1962. Nautilus has 6 bow tubes, no deck gun,
-  no stern tubes. Mk 48 (1972), Tartus (1971), Tu-142 (1968) are out of
-  era. Anachronism traps are listed in `Docs/04-Ships-Submarines.md`.
+- **Era discipline:** per-year gating across 1954–1991 (baseline
+  1954–1962 in M1–M4; M5/M6 extend it). Nautilus has 6 bow tubes, no
+  deck gun, no stern tubes. Mk 48 (1972), Tartus (1971), Tu-142 (1968)
+  enter play only in/after their historical year — they are date-gated,
+  not banned forever, and never in the 1954 baseline. Anachronism traps
+  are listed in `Docs/04-Ships-Submarines.md`.
 - **Donation claim:** do NOT assert SubSim/Neal Stevens donated to this
   project. Checked Nov 2026 across both SubSim threads — not found.
   Documented SubSim funding is Wolfpack and Projekt Messerwetzer only.

@@ -1,0 +1,112 @@
+# 14 — Water & Terrain Research (UE5)
+
+> **Date:** 2026-12-24. **Method:** Epic/Cesium primary docs + GitHub
+> API/`gh` repo search (stars, last push, licence, archived flag).
+> The `websearch` tool was unavailable (payment wall) on this date, so
+> every claim below is tied to a fetched primary source or a GitHub
+> record — re-verify before spending money. Companion decision task:
+> `WTR-01`/`GEO-01`/`DEC-01` in `TODO.md`. Design context: `Docs/03-World-Ocean.md`.
+
+## TL;DR
+
+1. **There is no maintained, free, UE5-native "real ocean + planet"
+   solution.** The famous community projects are UE4-era and stale.
+2. **Cesium for Unreal is real, free (Apache-2.0), and actively
+   maintained — but the latest release (v2.32.0, 2026-12-01) supports
+   UE 5.6/5.7/5.8 only, not 5.9.** Using it on this host's UE 5.9.0
+   means building from source (unverified) or pinning the project to
+   5.8. This is the single biggest open decision (`DEC-01`).
+3. **Oceanology + NWH DWP2 (paid, Fab) remain the leading commercial
+   picks, but a 5.9 build for either is still unverified.** Do not buy
+   until the Fab listing for 5.9 is checked and a spike passes.
+4. **The built-in Water plugin is fine for the M1 harbour slice only**
+   (Epic docs: spline water bodies, Gerstner waves, buoyancy; no
+   underwater rendering, no bathymetry, flat local surface).
+5. **Regardless of water plugin, the globe must be ours:** geodetic
+   (`double` lat/long/depth) authoritative state + local ENU view +
+   origin rebasing + offline GEBCO/Natural Earth tiles. That layer is
+   already stubbed in `Source/ColdWarSubSim/Geo/` and is
+   plugin-independent — build it first, behind `UOceanManager`.
+
+## Water options
+
+| Option | Type | UE5 support (verified 2026-12-24) | Fit for this game | Verdict |
+|---|---|---|---|---|
+| Built-in **Water plugin** (`WaterBodyOcean`, Gerstner, buoyancy) | Epic, free, enabled in `.uproject` | Ships with 5.9; Epic Water System docs fetched 2026-12-24 | Harbour surface, wake/ripples, pontoon buoyancy. No underwater look, no FFT spectrum, no bathymetry awareness, not a planet | **Use for M1 slice.** Prototype only. |
+| **Oceanology** (Galidar, Fab, ~$189 Nov 2026) | Commercial, C++ source | **5.9 build unverified** — prior survey found 5.7/5.8 listings (Oct 2026). Check Fab before buying | Only surveyed option combining infinite/quadtree ocean, surface+underwater rendering, buoyancy queries, foam, shorelines | **Leading candidate. Spike-gated purchase (`DEC-02`).** |
+| **NWH Dynamic Water Physics 2** (Fab, ~$28) | Commercial hydrodynamics | **5.9 build unverified**; 5.8 support was not confirmed in Nov 2026 survey | Mesh-driven buoyancy/hydrodynamics incl. underwater, on top of a wave-height query | **Candidate for M2.** Buy only after a 5.9 build is confirmed. |
+| **Fluid Flux** (Fab) | Commercial shallow water | Docs (prior survey): open-world not supported, domain capped ~10×10 km | Harbour shallows showcase only | **Defer.** Never the ocean. |
+| **UE4-OceanProject/OceanProject** (GitHub) | Community, UE4 | ★1,397 but **last pushed 2021-05-26**, no licence file | The 2015 project's starting point (FFT ocean + sky + buoyancy + time) | **Reference only.** No maintained UE5 fork found. Do not depend on it. |
+| **ufna/VaOcean** | Community, UE4 | ★300, **archived/DEPRECATED**, last push 2019 | Historical reference | Dead end. |
+| **haolange/InfinityOcean** | Community, C++ | ★34, last push 2023-12-12, MPL-2.0 | Ocean/leak/river sim claims | Stale; MPL copyleft needs review. Not a dependency. |
+| Recent UE5 experiments: `BjoernTroldahl/Unreal-iFFT-Ocean-Simulation` (UE 5.3, MIT, ★3), `Ardeshir-Rashidi/Unreal-Engine-5-Niagara-Ocean-Simulation` (UE 5.4 FFT/Niagara, no licence, ★20), `dpdstudiohq/OpenTide` (UE 5.8, MIT, ★0, Dec 2026), `N3onNarwhal/OceanResearch` (Gerstner+buoyancy, MIT, ★1), `fakersno/perihelion` (UE 5.8 cube-sphere planet + FFT ocean, MIT, ★1) | Community, small | All young/low-adoption at survey date; none proven at planet scale with submersibles | Useful as **code reference** for FFT/Gerstner/buoyancy patterns if Oceanology fails | Watch-list only. Evaluate individually in `WTR-01` spike; **do not adopt unproven code as core infra.** |
+
+GitHub search (`unreal ocean`, `unreal gerstner`, `GEBCO unreal`,
+`unreal earth globe`, 2026-12-24): **no** maintained UE5 planet/earth
+project and **no** GEBCO→UE pipeline repo exist. Terrain-from-real-data
+must be built in-house (GeoPipeline) or via Cesium tiles.
+
+## Terrain / planet-scale options
+
+| Option | What it gives | Limits for this game |
+|---|---|---|
+| **Cesium for Unreal** (`CesiumGS/cesium-unreal`, ★1,281, Apache-2.0, pushed 2026-12-11; samples ★231) | WGS84 globe, `CesiumGeoreference` lat/long↔UE, origin shifting, 3D Tiles streaming, physics/landscape integration | **v2.32.0 supports UE 5.6–5.8 only (release notes, fetched).** Runtime streaming needs Cesium ion (paid tiers) or self-hosted tiles — the game must ship **offline**, so Cesium ion content cannot be the shipped world. Cesium+Oceanology+Chaos interplay unverified. |
+| **In-house geodetic layer** (already stubbed: `FGeodeticPosition`, `UGeoCoordinateSubsystem`, `UWorldOriginManager`, `UBathymetryService`, `UCoastlineManager`) | Plugin-independent ECEF↔ENU math in `double`, origin rebasing, CPU bathymetry queries | We own it and must test it — but it works on any engine version and with any water plugin. **This is the baseline plan.** |
+| **UE Landscape + World Partition** (Epic docs fetched 2026-12-24) | Landscape heightmap tiles, WP cell streaming (default cell 128 m, loading range 256 m), HLODs, OFPA | Designed for tens of km, not a globe. **Use inside hand-built theatre levels (ports/pens) only** — never as the planet. WP warns beyond ~4 km extent when streaming is disabled. |
+| **Large World Coordinates** (UE5 default) | `double` world positions, big-map precision | Necessary but not sufficient: float rendering near camera still needs origin rebasing over thousands of km. Hence the ENU layer above. |
+| **GEBCO 2023/2024 + Natural Earth** (offline pipeline, `Tools/GeoPipeline/`) | Bathymetry (~450 m cells), coastline vectors, distance-field tiles for foam/shallow colour | Raw data never committed (`Docs/10-Data-Sources.md`). No existing UE importer found — `build_coastline_tiles.py` + Landscape heightmap export is ours to finish (`GEO-02`). |
+
+## Recommended architecture (provisional, spike-confirmed in M1)
+
+```
+Authoritative:  FGeodeticPosition (double lat/lon/depth) — all gameplay/AI/campaign
+View:           local ENU frame at player, rebased by UWorldOriginManager (UE cm, floats)
+Terrain CPU:    UBathymetryService (GEBCO raster) + UCoastlineManager (NE distance field)
+Terrain GPU:    Landscape tiles near coasts/ports; Cesium 3D Tiles only if DEC-01 picks Cesium
+Ocean GPU/CPU:  UOceanManager interface → Water plugin (M1) → Oceanology (if spike passes)
+Underwater:     post-process in UOceanManager (fog/depth colour/god rays) — plugin-independent
+Time:           campaign clock + transit dead-reckoning (Docs/06) — never SetGlobalTimeDilation >4x
+```
+
+## Spike plan (feeds `DEC-01`/`DEC-02`, tasks `WTR-01`, `GEO-01`)
+
+1. **Water spike (2–3 days max):** one harbour scene, boat surfaced +
+   at periscope depth, candidates in order: built-in Water → Oceanology
+   trial/5.9 build if available → best community reference. Score:
+   wave-height query API, underwater visibility, buoyancy for a
+   submersible hull, performance, origin-rebase behaviour. Record in
+   this doc; **human approves any purchase.**
+2. **Geo spike:** Groton→500 km leg in the ENU frame with rebasing;
+   round-trip error < 1 m; depth-under-keel from a GEBCO sample tile.
+   Cesium variant only if a 5.9 build is verified or `DEC-01` pins 5.8.
+3. **Decision:** Derek picks engine pin (5.8 vs 5.9-source-build) and
+   water plugin. Record as ADR in `Docs/ADR/`, update
+   `Docs/03-World-Ocean.md` + `09-Tech-Stack.md` in the same commit.
+
+## 2016 lineage note (Drive recovery, 2026-12-24)
+
+The recovered backup confirms this project's ocean history — and that
+there is **no source to salvage**: `Continuity` (UE 4.7.3) embeds
+DotCam's DC Ocean Plugin (the UE4 Community Ocean project) as a
+**Win64 binary `.dll` only** (no C++ beyond `Build.cs`), with
+Gerstner-wave (sum-of-8-sines) materials, underwater/wet-lens
+post-process and `BP_BuoyantActor` content. The 2016 *Redwater* GDD
+already planned the move this project still needs: FFT waveforms
+instead of Gerstner, a runtime sea-state enum/weather lerp, and
+feeding real terrain heightmap data into procedural coastlines/ocean
+floor (`Docs/15` §C.2). Treat the Continuity ocean content as a
+**visual/behavioural reference for `WTR-01`/`M1-05`** — rebuild it in
+UE5, never import UE4.7 binaries. (The 2016 GDD also records having
+to patch engine shader files — `DeferredShadingCommon.usf` /
+`PostProcessDOF.usf` — for the old plugin: a cautionary tale for
+preferring `UOceanManager`-isolated, plugin-swappable design, R8.)
+
+## Sources (fetched 2026-12-24)
+
+- Epic, *Water System* docs — https://dev.epicgames.com/documentation/en-us/unreal-engine/water-system-in-unreal-engine
+- Epic, *World Partition* docs — https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-in-unreal-engine
+- Cesium for Unreal repo + v2.32.0 release notes (UE 5.6/5.7/5.8) — https://github.com/CesiumGS/cesium-unreal/releases/tag/v2.32.0
+- Cesium platform page — https://cesium.com/platform/cesium-for-unreal/
+- GitHub API repo searches quoted in tables above (2026-12-24).
+- Fab prices/builds for Oceanology/NWH DWP2: **re-check on Fab at
+  purchase time** — not verified here (Nov 2026 survey figures only).

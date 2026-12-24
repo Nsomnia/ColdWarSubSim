@@ -1,171 +1,277 @@
-# ColdWarSubSim — AI Agent TODO / Status
+# TODO — ColdWarSubSim (Operation Trident)
 
-> Maintained by agents. Keep this file short, factual, and current.
-> Last updated: 2026-12-24 (after first-pass procedural Nautilus exterior, source-asset pipeline, repo hygiene).
+> **The single source of truth for what to do next.** Maintained by agents
+> under the rules in §2. Read this file top-to-bottom before touching code.
+> Design: `Docs/00-Vision.md` · Roadmap: `Docs/12-Roadmap.md` ·
+> Agent rules: `AGENTS.md` · Lineage: `Docs/11-History-Legacy.md`.
 
-## Current state (verified vs. unverified)
+| Field | Value |
+|---|---|
+| Project | ColdWarSubSim — Cold War submarine simulator, UE5 (Tek Game Studio) |
+| Engine | Unreal Engine **5.9.0** at `/opt/unreal-engine` (CL 61469031) — pin pending `DEC-01` |
+| Branch | `master` (clean UE5 tree; 2015 work preserved on `origin/archive/2015-legacy`) |
+| Last updated | 2026-12-24 |
+| Current milestone | **M0 — Verification & decisions** (skeleton builds headless; GUI editor not yet opened) |
+| Campaign horizon | **1954–1991, phased** — baseline (M1–M4) 1954–1962; extended eras M5 (1963–79), M6 (1980–91) |
+| **▶ NEXT ACTION (human)** | `DEC-01` Engine pin (5.9 vs 5.8) — evidence in `Docs/14-Water-Terrain-Research.md` |
+| **▶ NEXT ACTION (LLM, no human needed)** | `GEO-01` Implement geodetic↔ECEF↔ENU math + automation tests (§5, M2/GEO workstream) |
 
-**Verified on this Linux host (2026-12-23):**
-- `master` is now a clean UE5-only tree (orphan history): no 2015 legacy folders.
-  The complete 2015 project remains untouched on `origin/archive/2015-legacy` (`2e5cfcd`).
-- Engine on host: `/opt/unreal-engine` — **Unreal Engine 5.9.0** (CL 61469031).
-  `.uproject` is set to `EngineAssociation: "5.9"` to match the installed engine.
-- Editor target builds clean: `ColdWarSubSimEditor Linux Development` → exit 0, `Result: Succeeded`.
-- Headless Python commandlet (`-run=pythonscript -script=Tools/EditorPython/GenerateProject.py -unattended -nullrhi`)
-  loads the `ColdWarSubSim` module ("ColdWarSubSim module starting up.") — the stub currently raises
-  `NotImplementedError` by design, see below.
-- Blender 5.3.1 installed; `mcp-for-blender` addon installed to
-  `~/.config/blender/5.3/scripts/addons/blender_mcp.py`; OpenCode connects to the Blender MCP server (`connected`).
-- `git-lfs` 3.8.1 installed to `~/.local/bin/git-lfs` (not yet `git lfs install`-ed per repo; do it on desktop).
+---
 
-**Verified on this Linux host (2026-12-24):**
-- **USS Nautilus exterior first pass** in `SourceAssets/Boats/USS_Nautilus_SSN571/`:
-  procedural headless Blender 5.3.1 build (`./Tools/nautilus.sh all` → exit 0,
-  text/PNG oracle) — 26 meshes / 25,586 tris LOD0, 26 per-part FBX in `Export/FBX/`
-  (hull FBX round-trip re-import: 98.05 × 8.40 × 9.16 m, 10,636 tris),
-  LOD1 11,493 tris / LOD2 4,581 tris (`Export/LODs/`), 13 convex `UCX_*` collision
-  proxies (`Export/Collision/Nautilus_Exterior_Collision.obj`), hero + 8 EEVEE
-  proof renders (`Renders/`), decal texture `T_Nautilus_HullNumber_571.png`
-  regenerated via `Blender/gen_textures.py`.  Not yet imported into UE 5.9 —
-  see `SourceAssets/Boats/USS_Nautilus_SSN571/README.md`.
-- Live Blender MCP used on the built scene (Blender 5.3.1, addon socket
-  localhost:9876): `get_addon_status`, `get_scene_info`, `look`,
-  `execute_blender_code` worked for validation/diagnosis.  MCP is interactive
-  only; scripts remain the source of truth.
-- Repo hygiene: `Reference/` (24 MB reference images), `*.zip`, `*.blend1`,
-  Python caches git-ignored; root `Nautilus_SSN-571_quick-claude-sonnet-5.6-model.zip`
-  deleted (original OBJ/MTL kept under `SourceAssets/.../Original/`).
+## 1. How to use this file (for LLM agents)
 
-**NOT yet verified / needs a human:**
-- **GUI editor first-open** (`UnrealEditor ColdWarSubSim.uproject`) has not been done on a desktop with a display —
-  only `-nullrhi` commandlet and `-version` headless runs. Expected warnings: missing `/Game/Maps/GrotonHarbour` and
-  `/Game/Maps/Transition` maps referenced in `Config/DefaultEngine.ini`.
-- **Unreal MCP live connection**: verified headless on 2026-12-23 with
-  `UnrealEditor ColdWarSubSim.uproject -nullrhi -RenderOffScreen -ModelContextProtocolStartServer -ModelContextProtocolPort=8000 -AgentMode`:
-  `mcp_smoke.py live --port 8000` → PASS (server `unreal-mcp 5.9.0-61469031`, protocol 2025-11-25, 4 meta-tools),
-  `uemcp.py info` identified engine 5.9.0-61469031 and the project directory. `opencode.json` sets
-  `"protocol": "legacy"` for `unreal-mcp` because UE 5.9 speaks 2025-11-25. Still to verify: a GUI editor session
-  and an actual editor mutation tool call (`list_toolsets` + `execute_python`).
-- **Blender live addon enabled**: the addon file is installed, but Blender must be opened once and
-  **Interface: MCP for Blender** enabled in Preferences → Add-ons. `uvx mcp-for-blender` is running from OpenCode
-  config, but until the addon is enabled in Blender the socket on `localhost:9876` is not listening.
-- **Marketplace plugins** (Oceanology, NWH DWP2, Fluid Flux, Cesium): not purchased/installed. Human decision needed
-  before M1/M2 (see `Docs/09-Tech-Stack.md`). Do not add to `.uproject` until installed and verified for 5.9.
-- **Pitfall:** launching the editor rewrites `ColdWarSubSim/Config/DefaultInput.ini` with hundreds of default
-  axis mappings. Revert that autogenerated churn (`git checkout -- ColdWarSubSim/Config/DefaultInput.ini`) unless
-  you intentionally changed input. `AndroidFileServer` is disabled in the `.uproject` so `DefaultEngine.ini` stays clean.
+1. Read `AGENTS.md`, then §3 (NOW queue), §4 (decisions), then your task.
+2. Work the **first unblocked task in §3 order**. One task per session/PR;
+   commit small, one concern per commit, on a branch — never straight to
+   `master` with unverified work.
+3. If a task is blocked, record the blocker on its line (§7) and take the
+   next unblocked task. **Never silently skip a P0.**
+4. When done: tick the box, add date + evidence (build exit code / test
+   name / editor version / screenshot path), and update any doc the change
+   invalidates — in the same commit.
+5. **You may refactor freely** (rename/move/split/merge classes, folders,
+   tasks) provided the build/tests still pass and docs stay in sync.
+   **You may not delete completed items** — see rule R2. Splitting a task
+   you are working on is fine; erasing history is not.
 
-## What is done (repo/harness)
+## 2. Rules
 
-- Legacy 2015 folders removed from `master` history; `master` force-pushed clean (2026-12-23).
-- Skeleton C++ compiles on UE 5.9 Linux (fixes committed: include paths, `AIModule`/`NavigationSystem` deps,
-  generated header includes, shadowed `bShowDebugInfo` renamed, widget constructors, UPROPERTY initializers,
-  valid 32-char `ProjectID`, `.uproject` plugins).
-- Unified `.uproject` plugins enabled: `Water`, `PythonScriptPlugin`, `EditorScriptingUtilities`,
-  `ModelContextProtocol`, `AllToolsets`; `AndroidFileServer` disabled (it was rewriting `DefaultEngine.ini` on launch).
-- Agent harness files added: `AGENTS.md` (updated), `opencode.json`, `.mcp.json`, `.agents/mcp_config.json`,
-  `.codex/config.toml`, `.kiro/settings/mcp.json`, skills in `.agents/skills/` + `.claude/skills/`
-  (Epic official `unreal-mcp`/`unreal-skill`/`create-toolset` + `chongdashu/unreal-5-9` field guide + UE 5.9 engine
-  AgentTools skills references).
-- Post-migration docs updated (`README.md`, `AGENTS.md`, `MIGRATION.md`, `Docs/12-Roadmap.md`, `Docs/13-Setup-Guide.md`).
+| # | Rule |
+|---|---|
+| R1 | **Status honesty.** "Done" = built/tested with evidence recorded (engine version, exit code, log, test name). A file existing ≠ done. GUI-editor work ≠ headless work — say which. |
+| R2 | **Only Derek removes completed items.** Agents *tick* tasks and append evidence; completed rows are never deleted, reworded away, or bulk-cleaned by an agent. Derek alone archives/removes finished entries (human gate `H-GATE`). |
+| R3 | **Refactor freely, document always.** Renames/moves/splits allowed; update `Docs/`, `AGENTS.md`, generator scripts and this file in the same commit. Keep public Blueprint/save-game names stable unless a migration is noted. |
+| R4 | **No purchases, no secrets, no raw GIS in git.** Fab/ocean plugins, Cesium ion tokens, and geo downloads are per-developer local installs (`Docs/14`, `Docs/10`). Binary assets via Git LFS only. |
+| R5 | **Never touch** `archive/2015-legacy`, the MIT `LICENSE`, or data with unaudited licences (BlendSwap packs, OSM-derived databases) — audit first (`Docs/15`). |
+| R6 | **Docs first for design changes.** A change that alters a decision in `Docs/` updates that doc in the same commit, and gets an ADR (`Docs/ADR/`) if it reverses a prior decision. |
+| R7 | **Era discipline per campaign year.** 1954–1991 is date-gated tech, not a free-for-all: an item enters play only in/after its historical year (Mk 48: 1972, Tu-142: 1968, P-3: Aug 1962 — see `Docs/01`, `Docs/04`). This *extends* the old 1954–62 scope; it does not repeal the traps. |
+| R8 | **Spike before committing to a plugin.** Water/terrain choices are provisional until `WTR-01`/`GEO-01` spike evidence exists (`Docs/14`). Gameplay code talks to `UOceanManager`/`UBathymetryService`, never directly to a vendor plugin. |
+| R9 | **Human gates.** Purchases (`DEC-02/03`), engine pin (`DEC-01`), removing done items, merging to `master`, and anything irreversible need Derek. Everything else an agent may do autonomously. |
+| R10 | **Keep this file short per task, complete per milestone.** One line per acceptance criterion; detail lives in `Docs/` and code comments. |
 
-## Next tasks (in order)
+### Legend
 
-### M0 — Desktop verification (finish)
-- [ ] Open `ColdWarSubSim/ColdWarSubSim.uproject` in the UE 5.9 editor (Linux here, or Windows if preferred).
-      Record exact engine version + every first-open warning in `Docs/13-Setup-Guide.md`.
-- [ ] Fix `DefaultEngine.ini` startup maps (currently point at `/Game/Maps/GrotonHarbour` which does not exist).
-      Create a minimal `/Game/Maps/Transition` or temporary empty map in the editor, save, commit via LFS.
-- [ ] Enable Unreal MCP auto-start and verify `list_toolsets` / `execute_python` from OpenCode (or run the editor
-      with `-ModelContextProtocolStartServer`). Keep port 8000 loopback-only.
-- [ ] Enable the Blender addon (`Interface: MCP for Blender`) once; verify `get_scene_info` works.
-- [ ] `git lfs install` on each developer clone (binary assets `.uasset/.umap/.fbx/.blend/...` are LFS-tracked).
-- [ ] Import `SourceAssets/Boats/USS_Nautilus_SSN571/Export/FBX/*.fbx` into the UE 5.9 editor
-      (convert scene unit on, scale 1.0), verify 98.05 m length in cm, assign
-      `M_Nautilus_*` materials, test the `UCX_*` collision OBJ, and record the result in
-      `SourceAssets/Boats/USS_Nautilus_SSN571/README.md` + `Docs/13-Setup-Guide.md`.
-- [ ] **Test agent control of the Unreal Engine 5 MCP config**: launch the GUI editor with
-      Unreal MCP on port 8000 and verify from OpenCode a read-only `list_toolsets` +
-      `execute_python` call, and one harmless mutation tool call on a scratch object;
-      record the exact session/log evidence in `Tools/MCP/README.md`.
+| Tag | Meaning |
+|---|---|
+| Priority `P0` | Blocks the next milestone gate — do now |
+| Priority `P1` | Required for the milestone after next |
+| Priority `P2` | Planned; do when its milestone is active |
+| Priority `P3` | Parked / post-launch investigation |
+| Owner `HUMAN` / `LLM` / `BOTH` | Who can complete it (HUMAN = needs Derek's machine, money, or judgement) |
+| Size `S/M/L` | Small ≤½ day · Medium 1–3 days · Large >3 days (agent-days, solo) |
+| `[x]` / `[ ]` / `BLOCKED` | Done (with evidence, R2) / TODO / cannot start — blocker named |
 
-### M1 — Harbour vertical slice
-- [ ] Implement `Tools/EditorPython/GenerateProject.py` against the 5.9 `unreal` Python API:
-      create `/Game/Maps`, `/Game/Blueprints`, `/Game/Data`, `/Game/Materials`, `/Game/Geo`, `/Game/Audio`;
-      convert `Content/Data/*.csv` into DataTable assets (define USTRUCT rows for each table — currently only
-      `FMissionData`, `FNavalBaseData`, `FCrewMember` exist, and they do not yet match the CSV column names/order);
-      create stub Blueprints (see `Content/Blueprints/README.md`).
-      Run headless: `/opt/unreal-engine/Engine/Binaries/Linux/UnrealEditor-Cmd ColdWarSubSim/ColdWarSubSim.uproject
-      -run=pythonscript -script=$PWD/Tools/EditorPython/GenerateProject.py -unattended -nullrhi -AgentMode`.
-- [ ] Create `GrotonHarbour` map shell + `Transition` map through the generator.
-- [ ] Build Oceanology / NWH / Cesium decisions: human must buy/install (see `Docs/13-Setup-Guide.md`).
-- [ ] Re-export Nautilus from `.blend` on `archive/2015-legacy` (follow `Blender/Nautilus/EXPORT-CHECKLIST.md`);
-      never edit the archive branch. Use Blender MCP or `bpy` headless scripts; keep output under `ColdWarSubSim/Content/`
-      via Git LFS (or import via editor and commit LFS pointers).
-- [ ] Walkable control room greybox; Helm/Dive stations operable; dive/surface/depth-keep.
+### Definition of Done (every task)
 
-### M1.5 — Nautilus exterior polish (after first UE import)
-- [ ] UV unwrap + texture pass (albedo/roughness/normal/AO) for hull, casing, sail;
-      replace flat procedural `M_Nautilus_*` materials with real textures.
-- [ ] Animation pivots/rigs: rudder, stern/bow planes, screws, masts (raise/lower)
-      with UE sockets (`Socket_*`), plus periscope/antenna raise-lower.
-- [ ] Detail pass: hull flood slots, sonar dome fairing, deck hatches/cleats,
-      sail windows/bridge details per blueprint; check against `Reference/OperationTrident/`.
-- [ ] Budget/LOD tuning in UE (`Stat` draw calls, Nanite vs LODs decision) and
-      interior compartment meshes for the walkable slice.
+- [ ] Code/data/docs change committed on a branch, coherent and reviewable
+- [ ] Builds clean on the stated engine version; relevant automation tests pass (`Tests/`)
+- [ ] Acceptance criteria verified by execution (not inspection alone) — or explicitly marked `UNVERIFIED: needs GUI editor`
+- [ ] `Docs/` + this file updated in the same commit; evidence line appended
 
-### M2–M4
-See `Docs/12-Roadmap.md`. Do not start M2 until M1 exit criteria pass on a desktop.
+## 3. NOW queue (in order — take the first unblocked item)
 
-## Open human decisions / installs
-1. **UE version**: repo originally targeted 5.8; host has **5.9.0**. Confirm keeping 5.9 (recommended; `.uproject`
-   already updated), or install 5.8.3 and set `EngineAssociation: "5.8"`.
-2. **Oceanology (~$189)**, **NWH Dynamic Water Physics 2 (~$28)**, **Fluid Flux**, **Cesium for Unreal (free)**:
-   purchase/install decision belongs to Derek. Add each to `.uproject` only after verifying a 5.9 build.
-3. **Git LFS**: installed locally at `~/.local/bin/git-lfs`; run `git lfs install` once per clone and ensure
-   `git push` pushes LFS objects.
-4. **Geo tools (optional, M2)**: GDAL, QGIS, Python `rasterio`/`geopandas` (outside the repo; raw data never committed).
+| # | ID | Task | Pri | Owner | Size | Depends |
+|---|---|---|---|---|---|---|
+| 1 | `M0-01` | Open `ColdWarSubSim/ColdWarSubSim.uproject` in the **GUI editor**; record engine version + every first-open warning in `Docs/13-Setup-Guide.md` | P0 | HUMAN | S | — |
+| 2 | `DEC-01` | **Engine pin decision:** stay on UE 5.9.0 (Cesium/ocean plugins need source builds) vs pin UE 5.8.3 (Cesium v2.32 supported). Record ADR. Evidence: `Docs/14` | P0 | HUMAN | S | `M0-01` |
+| 3 | `LEG-01` | **Download the 2016 UE4 files from Google Drive** to `Reference/DriveDrop-20261224/`; run `python3 Tools/inventory_drop.py Reference/DriveDrop-20261224 --hash`. Procedure: `Docs/15` §B — **DONE 2026-12-24** (see §5 LEG-01/02 evidence) | P0 | HUMAN | S | — |
+| 4 | `GEO-01` | Implement `UGeoCoordinateSubsystem` (WGS84 ECEF↔ENU, `double`) + round-trip automation tests | P0 | LLM | M | — (start here if no human available) |
+| 5 | `M0-02` | Fix `DefaultEngine.ini` startup maps (point at e.g. `/Game/Maps/Transition`) so first-open is warning-clean | P0 | LLM | S | `M0-01` |
+| 6 | `M0-03` | Implement `Tools/EditorPython/GenerateProject.py` (folders, DataTables from `Content/Data/*.csv` vs row structs, stub Blueprints); run headless, record errors | P0 | LLM | L | `DEC-01` advisable |
+| 7 | `M0-04` | **Live Unreal MCP test:** GUI editor + port 8000, verify `list_toolsets` + read-only `execute_python` + one harmless mutation; record evidence in `Tools/MCP/README.md` | P0 | BOTH | S | `M0-01` |
+| 8 | `M0-05` | Import Nautilus FBX set (`SourceAssets/Boats/USS_Nautilus_SSN571/Export/FBX/`) into UE; verify 98.05 m in cm, materials, `UCX_*` collision; record in asset `README.md` | P0 | BOTH | M | `M0-01` |
+| 9 | `WTR-01` | **Water spike:** harbour scene with built-in Water plugin; score vs Oceanology requirements (wave-height query, underwater, submersible buoyancy, rebase behaviour). Write results to `Docs/14` | P0 | LLM | M | `M0-02` |
+| 10 | `DEC-02` | **Buy Oceanology?** Only if a UE 5.9 (or pinned-5.8) build is verified on Fab and `WTR-01` says the built-in plugin is insufficient. Derek approves spend | P0 | HUMAN | S | `WTR-01`, `DEC-01` |
 
-## MCP / harness quick reference (see `Tools/MCP/README.md` for full notes)
-- **Unreal Editor MCP (built-in, UE 5.9 Experimental)**: plugin `ModelContextProtocol` + `AllToolsets` (enabled in
-  `.uproject`). Server: `http://127.0.0.1:8000/mcp` (loopback only, no auth). Auto-start is on by default in 5.9;
-  override in `ColdWarSubSim/Saved/Config/LinuxEditor/EditorPerProjectUserSettings.ini` under
-  `[/Script/ModelContextProtocol.ModelContextProtocolSettings]` (note: 5.9 uses this class path; Epic's older
-  skill doc's `ModelContextProtocolEngine` path is stale). Tool-search mode returns 4 meta-tools
-  (`list_toolsets`, `describe_toolsets`, `describe_tools`, `call_tool`) — discover then call.
-  Alternative community servers: **EngineWire** (ChiR24/Unreal_mcp, MIT, UE 5.0–5.9, token auth, port 3000),
-  IvanMurzak/Unreal-MCP, aadeshrao123/Unreal-MCP.
-- **Nautilus asset pipeline**: `./Tools/nautilus.sh {textures,build,renders,export,check,all}`
-  wraps headless Blender 5.3.1 scripts in `SourceAssets/Boats/USS_Nautilus_SSN571/Blender/`;
-  see that asset's `README.md`.  Model convention: metres, +X bow, +Y port, +Z up,
-  origin midships at design waterline; FBX per part for UE (1 m → 100 cm).
-- **Blender MCP**: **ahujasid/mcp-for-blender** (v2.7.0, GPL-3.0; formerly blender-mcp). Installed addon:
-  `~/.config/blender/5.3/scripts/addons/blender_mcp.py`; server command: `/usr/bin/uvx --python 3.11 mcp-for-blender`;
-  addon socket: `localhost:9876` (no auth — loopback only). Enable `Interface: MCP for Blender` in Blender UI once.
-  `look`/render tools need a GUI Blender. Alternatives: `EL4CTEO/rust-blender-mcp`, `seehiong/blender-mcp-bridge`.
-- **Skills**: `.agents/skills/` is canonical (copied to `.claude/skills/` for Claude Code
-  compatibility): `unreal-mcp`, `unreal-skill`, `create-toolset` (Epic Games, MIT) and `unreal-5-9`
-  (chongdashu/unreal-5.9-skill, MIT). Engine-bundled AgentTools skills/scripts live at
-  `/opt/unreal-engine/Engine/Extras/AgentTools/` (`ue_log_digest.py`, `ue_crash_triage.py`, `mcp_smoke.py`, etc.).
+## 4. Decisions pending (human — agents prepare, Derek decides)
 
-## Verified headless commands (Linux, this host)
+| ID | Decision | Default if undecided | Evidence |
+|---|---|---|---|
+| `DEC-01` | Pin UE 5.8.3 vs stay 5.9.0 (affects Cesium + every Fab plugin) | Stay 5.9; build Cesium from source only if needed | `Docs/14`: Cesium v2.32 = 5.6–5.8 only |
+| `DEC-02` | Purchase Oceanology (~$189, verify price/build) | No — built-in Water for M1 | `Docs/14`, `Docs/09` |
+| `DEC-03` | Purchase NWH DWP2 (~$28, verify 5.8/5.9 build exists) | No — until M2 | `Docs/09` |
+| `DEC-04` | Cesium: georeference-math only (offline tiles, no ion streaming) vs not at all | Math-only, offline | `Docs/03`, `Docs/14` |
+| `DEC-05` | Confirm 1954–1991 phased horizon (M5/M6) as official scope | **Adopted 2026-12-24 per Derek's brief; baseline stays 1954–62** | `Docs/01`, `Docs/12` |
+| `DEC-06` | Windows vs Linux as the primary desktop for GUI verification | Either; record which | `Docs/13` |
+
+## 5. Milestones & tasks
+
+> Milestones are **gated**: a milestone starts only when the previous
+> milestone's exit criteria are ticked with evidence. Re-prioritise
+> inside a milestone freely (R3); never delete completed rows (R2).
+
+### M0 — Verification & decisions (current)
+
+**Exit:** GUI editor opens the project warning-clean on a desktop with a
+display; `DEC-01` recorded; MCP live-verified; Nautilus FBX imports at
+correct scale; `GenerateProject.py` runs headless end-to-end.
+
+- [ ] `M0-01` GUI editor first-open + warnings log — P0 HUMAN S — *Accept:* version + warnings in `Docs/13`
+- [ ] `M0-02` Startup-map fix in `DefaultEngine.ini` — P0 LLM S — *Accept:* editor opens without missing-map errors
+- [ ] `M0-03` `GenerateProject.py` implementation (see §3) — P0 LLM L — *Accept:* headless run exit 0; folders/DataTables/stub BPs exist; log clean
+- [x] `M0-04` Live Unreal MCP verification (`Tools/MCP/README.md`) — P0 BOTH S — *Accept:* `list_toolsets` + `execute_python` + 1 harmless mutation evidenced — **DONE 2026-12-24 (agent, headless-side):** live GUI editor UE 5.9.0-61469031 verified via `uemcp.py info` (PID 1773961) + 92 toolsets + read-only `execute_python` (empty `/Game`, world `/Temp/Untitled_0`, 0 actors, C++ classes registered) + spawn `MCP_SmokeTest_Marker` + `/Game/MCP_SmokeTest` create/delete; cleaned up, log digest has no MCP errors. Evidence in `Tools/MCP/README.md`.
+- [ ] `M0-05` Nautilus FBX import test — P0 BOTH M — *Accept:* 98.05 m in cm, deltas recorded in asset README
+- [ ] `M0-06` `git lfs install` confirmation per clone — P0 HUMAN S — *Accept:* `git lfs env` clean on Derek's desktop clone
+- [ ] `M0-07` Revert autogenerated `DefaultInput.ini` churn if present — P1 LLM S — *Accept:* `git status` clean for that file
+
+### M1 — Harbour vertical slice (Groton)
+
+**Exit:** leave Groton surfaced, dive to periscope depth, depth-keep,
+return to pen — 1x, walkable control-room greybox, helm+dive operable,
+no placeholder art claimed as final. *(Mirrors `Docs/12-Roadmap.md` M1.)*
+
+- [ ] `GEO-01` Geodetic↔ECEF↔ENU math in `UGeoCoordinateSubsystem` — P0 LLM M — *Accept:* round-trip error <1 m over 500 km in automation tests
+- [ ] `GEO-02` Groton sample tiles: GEBCO heightfield + Natural Earth coastline → Landscape heightmap + CPU raster (offline, `Tools/GeoPipeline/`) — P0 LLM M — *Depends GEO-01. Accept:* depth-under-keel correct at 3 known Groton points
+- [ ] `WTR-01` Water spike with built-in Water (§3) — P0 LLM M — *Accept:* scored comparison written to `Docs/14`. *Visual reference: 2015 Continuity DC-Ocean content + 2016 storm render in `Reference/DriveDrop-20261224/` (`Docs/15` §C) — rebuild behaviour, never import UE4 binaries*
+- [ ] `WTR-02` `UOceanManager` backed by chosen plugin (wave height, `IsUnderwater`, sea state) — P0 LLM M — *Accept:* boat samples wave height at bow/stern; gameplay never calls plugin directly (R8)
+- [ ] `M1-01` Groton theatre shell via generator (pen, docks, waterline terrain) — P0 LLM M — *Depends M0-03, GEO-02*
+- [ ] `M1-02` Nautilus assembled in-editor from FBX parts with pivots (rudder, planes, screws, masts) — P0 LLM M — *Depends M0-05*
+- [ ] `M1-03` Walkable control room + attack centre greybox (salvage layouts per `Docs/15` §A) — P0 LLM L
+- [ ] `M1-04` Helm + Dive stations operable in first person; dive/surface/depth-keep — P0 LLM M — *Depends M1-02/03*
+- [ ] `M1-05` Underwater look: fog/depth colour/god-ray post-process behind `UOceanManager` — P1 LLM M
+- [ ] `DEC-02` (see §4) Oceanology purchase gate — P0 HUMAN S — *Depends WTR-01*
+
+### M2 — Transit & planet (the killer feature)
+
+**Exit:** Groton → GIUK-gap transit at 1024x with ≥2 scripted events,
+arriving at correct geodetic position; origin rebase invisible.
+
+- [ ] `GEO-03` `UWorldOriginManager` rebasing (`SetNewWorldOrigin`) integrated with GEO-01 — P0 LLM M — *Accept:* 500 km leg, no precision loss, no visible pop
+- [ ] `GEO-04` Global tile streaming by lat/long (deep ocean 2–4 km cells → 500 m coastal) + coastline distance-field for foam/shallow colour — P0 LLM L — *Depends GEO-02*
+- [ ] `GEO-05` `UBathymetryService` CPU queries (depth under keel, grounding) + `UCoastlineManager` theatre lookup — P0 LLM M
+- [ ] `TIME-01` Campaign clock (`double`) + transit dead-reckoning (32x–4096x), event checks every ~10 sim-minutes; `SetGlobalTimeDilation` confined to 0.25x–4x — P0 LLM L — *Design: `Docs/06`*
+- [ ] `TIME-02` Chart-table view in transit mode (position, contacts, clock; events drop compression to 1x) — P1 LLM M — *Incl. 2016 GDD map must-haves: nonlinear zoom, dynamic lat/long grid, ruler + protractor, click-to-plot course (`Docs/15` §C.2)*
+- [ ] `WTR-03` Submersible hydrodynamics (custom or NWH DWP2 per `DEC-03`): buoyancy, planes, ballast coupling at depth — P1 LLM L
+- [ ] `M2-01` Polar-cap behaviour stub (under-ice transit, no GPS/north reference issues) — P2 LLM M — *Sets up Operation Sunshine (1958)*
+
+### M3 — Combat
+
+**Exit:** a playable convoy attack and a playable evasion — both
+winnable and losable — vs Whiskey-class AI.
+
+- [ ] `M3-01` TDC + periscope attack loop (manual solution at Subnut, assisted at Landlubber) — P0 LLM L — *Refs: 2016 GDD claims basic TDC calcs working (speed/range/heading/AoB); 2016 proposal wanted a port from openSSN/DangerDeep — evaluate as references, do not port blindly (`Docs/15` §C.2)*
+- [ ] `M3-02` Torpedoes Mk 14/16 (+Mk 37 from 1957): tubes, reload, dud/circle-runner model — P0 LLM M — *Mesh reference: 2015 `mark14_Torpedo.blend`*
+- [ ] `M3-03` Detection model: passive sonar, thermocline, speed/depth effects (salvage `gameMain` equations, `Docs/15`) — P0 LLM L — *Design: `Docs/05`*
+- [ ] `M3-04` AI: submarine attack/evasion, escort search/attack, MPA barrier (P-2), coastal battery (Sopka 1958) — P0 LLM L
+- [ ] `M3-05` Damage, flooding, emergency blow, damage control — P1 LLM M
+- [ ] `M3-06` Sonar/radar/radio stations operable in first person — P1 LLM M
+
+### M4 — Campaign 1954–1962 (baseline game)
+
+**Exit:** one full campaign year (1954–55) playable start-to-finish on
+either side; US (GUPPY prologue → Nautilus) and Soviet (Whiskey) paths.
+
+- [ ] `M4-01` Campaign manager: patrols, port time, logistics, captain's log/diary, HQ traffic — P0 LLM L
+- [ ] `M4-02` Crew system: skills, morale, fatigue, promotions/medals; officer departments — P0 LLM L
+- [ ] `M4-03` Date-gated tech unlocks (SH5 `.upc`-style) + difficulty Landlubber→Subnut, independently set — P0 LLM M
+- [ ] `M4-04` Second theatre beyond Groton (e.g. Polyarny/Barents or GIUK) — P1 LLM L
+- [ ] `M4-05` Soviet campaign shell: Whiskey prologue → November (1959) — P1 LLM M — *Data: `Content/Data/*.csv` (verify per-boat figures before M3/M4)*
+- [ ] `M4-06` Save/load (`ColdWarSaveGame`) incl. campaign clock + geodetic state — P1 LLM M
+
+### M5 — Extended eras, 1963–1979 (post-baseline scope, `DEC-05`)
+
+**Exit:** campaign clock runs past 1962; each year's content gated by
+historical availability. *(Verify every date against `Docs/04` before adding.)*
+
+- [ ] `M5-01` US boats: Skipjack (1959 hull, gated content), Thresher/Permit (1961+) operable — P2 LLM L
+- [ ] `M5-02` Soviet boats: Romeo, Golf, Juliett, Echo classes — P2 LLM L
+- [ ] `M5-03` Threats/weapons by date: P-3 Orion (1962), Mk 48 (1972), Tu-142 (1968, AI only), towed arrays (late-60s experiments) — P2 LLM M
+- [ ] `M5-04` Strategic layer touches: SSBNs as **non-playable** strategic actors only (baseline rule stands) — P3 LLM M
+
+### M6 — 1980–1991 (endgame scope, `DEC-05`)
+
+**Exit:** campaign playable to 1991; alt-history war state resolves by
+performance, not script. *(All dates to be sourced as in M5.)*
+
+- [ ] `M6-01` 1980s classes/threats (e.g. Los Angeles-class 1976+, Sierra/Akula late-80s, Tomahawk-era cruise missiles) — P2 LLM L — *Verify dates in `Docs/04` first*
+- [ ] `M6-02` 1991 endgame: war-termination logic + epilogue state — P2 LLM M
+- [ ] `M6-03` Late-era bases/pen upgrades (Holy Loch closed 1992 — just past horizon; Rota etc.) — P3 LLM S
+
+### M7 — Post-launch investigations (parked)
+
+- [ ] `M7-01` Wolfpack-style co-op multiplayer stations — P3 — *Investigation only; not a milestone*
+- [ ] `M7-02` Runtime mod scripting language (`Docs/08`) — P3
+- [ ] `M7-03` UK/Canadian/Danish playable boats (2016 restart wishlist) — P3
+
+### Legacy salvage & Drive intake (cross-cutting, `Docs/15`)
+
+- [x] `LEG-01` Download 2016 UE4 Drive files + manifest (§3 #3) — P0 HUMAN S — **DONE 2026-12-24:** Derek downloaded 3 zips + 3 GDD `.docx`; agent moved them from repo root into git-ignored `Reference/DriveDrop-20261224/archives/`, extracted to `extracted/`, hashed manifest written (417 files incl. extracted text). Evidence: `Docs/15` §B/C.
+- [x] `LEG-02` Inventory & licence audit of Drive drop; findings into `Docs/15` §C — P0 LLM M — **DONE 2026-12-24 (inventory; per-asset licence audit continues under LEG-05):** UE 4.13.1 OpTrident = stock template (no gameplay C++); Continuity = UE 4.7.3 BP prototype w/ binary-only DotCam DC Ocean Plugin (dll, no source) + third-party-flagged `ShipsAndExamples`; the real 2016 SVN project is **not** in the drop. GDDs extracted to `docx-text/*.txt`. Nothing imported into UE5.
+- [ ] `LEG-06` Reconcile 2016 story start (Tang-class 1946–48, dynamic 1946–49) vs current GUPPY/Pampanito prologue — P2 HUMAN S — *Decision for Derek; record in `Docs/01`. Source: RedwaterGDD §§2–4.3 in `Docs/15` §C.2*
+- [ ] `LEG-07` Promote 2016 GDD material into `Docs/` as labelled proposals: tech-tree list (§4.5.1 → `M4-03`), rank abilities (§4.7 → `M4-01`), acoustic model (§4.8 → `M3-03`), port model checklist (§5.1.1.4 → `M1-01`), map-tool requirements (§5.1.1.3 → `TIME-02`), opening cutscene (§6 → `Docs/01`), storm render + logo as art reference — P1 LLM M — *Depends LEG-02 (done). Accept:* each item landed in its doc or explicitly rejected with one-line reason
+- [ ] `LEG-03` Salvage OE (2015) compartment layouts into M1 greybox — P1 LLM M — *Depends M1-03*
+- [ ] `LEG-04` Salvage thermocline equations into C++ `DetectionModel` (+tests) — P1 LLM M — *Depends M3-03*
+- [ ] `LEG-05` Audit 2015 third-party packs per-asset before *any* reuse — P2 LLM M — *Default: do not reuse*
+
+## 6. Workstream index (water & terrain are the critical path)
+
+| Workstream | Tasks | Gate |
+|---|---|---|
+| Geo (planet) | `GEO-01…05` | M2 exit (500 km leg) |
+| Water | `WTR-01…03`, `DEC-02/03` | M1 exit (harbour slice), M2 hydrodynamics |
+| Time/transit | `TIME-01/02` | M2 exit (1024x GIUK leg) |
+| Boat/interior | `M1-02…04`, `M3-06` | M1 exit |
+| Combat/AI | `M3-01…05` | M3 exit |
+| Campaign | `M4-01…06`, M5/M6 | M4 exit (1954–55 full year) |
+
+## 7. Blocked items
+
+| ID | Blocked by | Unblocker |
+|---|---|---|
+| `DEC-02` Oceanology purchase | `WTR-01` evidence + `DEC-01` engine pin + Fab 5.9/5.8 build check | Human (`DEC-01`, then buy) |
+| `DEC-03` NWH DWP2 purchase | Verified 5.x build exists | Human (Fab check, then buy) |
+| `M0-03` Generator (full) | GUI-editor API verification (`M0-01`) | Desktop session |
+| ~~`LEG-02` Drive audit~~ | — **unblocked/done 2026-12-24** (download landed in `Reference/DriveDrop-20261224/`) | — (per-asset licence audit continues as `LEG-05`) |
+| GUI-only verification (M1 exit) | A desktop with display + GPU | Human machine (`DEC-06`) |
+
+## 8. Done log (agents append — **only Derek removes**, R2)
+
+**Verified on this Linux host, 2026-12-23** (engine UE 5.9.0, `/opt/unreal-engine`):
+- [x] `master` clean UE5-only tree; 2015 tree preserved on `origin/archive/2015-legacy` (`2e5cfcd`)
+- [x] `ColdWarSubSimEditor Linux Development` builds exit 0; headless Python commandlet loads the module
+- [x] Skeleton fixes committed (includes, AI/Navigation deps, UPROPERTY initialisers, `.uproject` plugins: Water, Python, EditorScripting, ModelContextProtocol, AllToolsets)
+- [x] Blender 5.3.1 + `mcp-for-blender` addon installed; `git-lfs` 3.8.1 present
+
+**Verified 2026-12-24:**
+- [x] USS Nautilus exterior first pass (`SourceAssets/Boats/USS_Nautilus_SSN571/`): 26 meshes / 25,586 tris, per-part FBX, LOD1/2, `UCX_*` collision, 9 proof renders — Blender-headless only, **not yet UE-imported** (`M0-05`)
+- [x] Live Blender MCP validated (`get_addon_status`, `get_scene_info`, `look`, `execute_blender_code`)
+- [x] **Live Unreal MCP validated** (`M0-04`, GUI editor PID 1773961, UE 5.9.0-61469031): `list_toolsets` 92 toolsets, read-only `execute_python`, spawn/destroy actor + create/delete `/Game/MCP_SmokeTest`; no MCP errors in log digest
+- [x] Repo hygiene (Reference/, zips, caches ignored); Unreal MCP headless smoke PASS (2026-12-23, `mcp_smoke.py live --port 8000`)
+- [x] Water/terrain research pass → `Docs/14` (Cesium v2.32 = UE5.6–5.8; no maintained free UE5 ocean found)
+- [x] This TODO restructured to industry format (IDs, priorities, owners, gates); `Tools/inventory_drop.py` added + tested
+- [x] **Google Drive backup recovered & inventoried** (`LEG-01`/`LEG-02`, 2026-12-24): moved from repo root into git-ignored `Reference/DriveDrop-20261224/`, extracted (Continuity UE4.7.3 w/ binary-only DotCam OceanPlugin; OpTrident UE4.13.1 stock template — **no custom gameplay C++ in drop**), 3 GDD `.docx` → text (RedwaterGDD v0.12ptd ~7.7k words is the main salvage). Findings: `Docs/15` §C. The 2016 SVN project itself remains missing.
+
+## 9. Parked / out of scope until gated
+
+- SSBN/ballistic-missile *playable* systems, nuclear depth charges as player weapons, multiplayer (M7), runtime mod scripting — see `Docs/00-Vision.md`.
+- Runtime Cesium ion streaming in the shipped game — offline tiles only (`Docs/03`, `DEC-04`).
+- Fluid Flux as "the ocean" — harbour shallows only, if ever (`Docs/14`).
+
+## 10. Verification commands (Linux host, UE 5.9.0)
+
 ```bash
-# Build editor target
+# Build editor target (exit 0 required)
 /opt/unreal-engine/Engine/Build/BatchFiles/Linux/Build.sh ColdWarSubSimEditor Linux Development \
   -Project="$PWD/ColdWarSubSim/ColdWarSubSim.uproject" -WaitMutex
 
-# Run a Python script in a one-shot commandlet (no window)
+# Headless generator / Python commandlet
 /opt/unreal-engine/Engine/Binaries/Linux/UnrealEditor-Cmd "$PWD/ColdWarSubSim/ColdWarSubSim.uproject" \
   -run=pythonscript -script="$PWD/Tools/EditorPython/GenerateProject.py" -unattended -nullrhi -AgentMode
 
-# Triage logs
+# Nautilus asset pipeline (Blender 5.3.1 headless)
+./Tools/nautilus.sh all && ./Tools/nautilus.sh check
+
+# Log triage
 python3 /opt/unreal-engine/Engine/Extras/AgentTools/ue_log_digest.py ColdWarSubSim/Saved/Logs/ColdWarSubSim.log
+
+# Drive-drop inventory (LEG-01 done 2026-12-24; re-run after any new drop)
+python3 Tools/inventory_drop.py Reference/DriveDrop-20261224 --hash --out Reference/DriveDrop-20261224/manifest.md
 ```
 
-## Pitfalls / rules
-- Never commit purchased assets, raw GIS data, credentials, or editor binaries (`Binaries/`, `Intermediate/`, `Saved/`,
-  `DerivedDataCache/` are git-ignored).
-- Never edit or push to `archive/2015-legacy`.
-- Keep docs and `Tools/EditorPython/GenerateProject.py` in sync with editor/MCP changes.
-- Do not claim "verified" from a file listing or a successful commandlet alone; state engine version, exit code,
-  log result, and whether the GUI editor was opened.
+## 11. Pitfalls (read before running the editor)
+
+- Launching the editor rewrites `Config/DefaultInput.ini` — revert autogenerated churn unless intentional (`M0-07`).
+- `AndroidFileServer` stays disabled in `.uproject` (it rewrites `DefaultEngine.ini`).
+- Blender metres → UE centimetres: Convert Scene Unit ON, scale 1.0 (`M0-05`).
+- UE 5.9 MCP settings path is `/Script/ModelContextProtocol.ModelContextProtocolSettings` (see `Tools/MCP/README.md`).
+- Never claim "verified" without engine version + exit code + log result (R1).

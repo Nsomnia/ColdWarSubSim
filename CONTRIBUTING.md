@@ -26,6 +26,11 @@
 
 ## How to work
 
+- Pick the first unblocked task in `TODO.md` §3 (IDs like `GEO-01`,
+  `WTR-01`) — that file owns sequencing, priorities and evidence rules.
+- **Agents tick completed tasks; only Derek (project lead) removes
+  completed entries** from `TODO.md` (rule R2). Refactoring/moving open
+  work is fine if docs stay in sync (R3).
 - Pick a milestone in `Docs/12-Roadmap.md` and a file or folder to own.
 - C++ first, Blueprints second: gameplay logic belongs in the C++
   classes under `Source/ColdWarSubSim/`; Blueprints wire presentation,

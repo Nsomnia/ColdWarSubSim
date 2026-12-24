@@ -1,5 +1,11 @@
 # 03 — World & Ocean
 
+> **2026-12-24:** evidence pass in `Docs/14-Water-Terrain-Research.md` —
+> Cesium v2.32.0 = UE 5.6–5.8 only, no maintained free UE5 ocean on
+> GitHub, Oceanology/NWH 5.9 builds still unverified. The geodetic-core
+> decision below is unchanged; plugin picks are spike-gated (`WTR-01`,
+> `DEC-01/02` in `TODO.md`).
+
 ## The core architectural decision
 
 **Authoritative position is geodetic, not Unreal.** The submarine and

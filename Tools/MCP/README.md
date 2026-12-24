@@ -1,14 +1,34 @@
 # Unreal & Blender MCP — agent-assisted editing
 
-Status as of 2026-12-23: harness files are configured in the repo root
+Status as of 2026-12-24: harness files are configured in the repo root
 (`opencode.json`, `.mcp.json`, `.agents/mcp_config.json`, `.codex/config.toml`,
 `.kiro/settings/mcp.json`) and skills are in `.agents/skills/` (mirrored to
 `.claude/skills` for Claude Code). The Blender addon is installed and was
 verified live on 2026-12-24 (Blender 5.3.1, addon socket `localhost:9876`):
 `get_addon_status`, `get_scene_info`, `look` and `execute_blender_code` all
-worked against the built Nautilus exterior. The Unreal MCP server is enabled
-in the `.uproject` but has only been verified headless (commandlet) so far —
-live GUI editor agent control is the remaining M0 task (see `TODO.md`).
+worked against the built Nautilus exterior.
+
+**Live Unreal MCP verified 2026-12-24 (`M0-04`)** against the running GUI
+editor on this host — UE `5.9.0-61469031+++UE5+Release-5.9`, project
+`ColdWarSubSim`, PID 1773961 (instance `01a2a8a3-5e93-72e6-ab14-3c843f5b22f3`):
+- `list_toolsets` → 92 toolsets (EditorToolset, BlueprintToolsets, Python
+  scripting, Sequencer, UMG, Niagara, Input, Slate, AutomationTest, etc.).
+- Read-only `PythonScriptingTools.execute_python`: empty `/Game` asset
+  registry (0 assets), editor world `/Temp/Untitled_0.Untitled`, 0 actors;
+  C++ module classes visible in the live editor's `unreal` module
+  (`GeoCoordinateSubsystem`, `GeodeticPosition`, `OceanManager`,
+  `WorldOriginManager`, `BathymetryService`, `SubmarinePawn`,
+  `NautilusPawn`, `HelmStation`, `DiveStation`, `DetectionModel`, …).
+- Harmless mutation: spawned `TargetPoint` `MCP_SmokeTest_Marker` at
+  (0, 0, 100); created and deleted `/Game/MCP_SmokeTest` via
+  `EditorAssetLibrary` (returned True); destroyed the actor — 0 actors left.
+- Log digest of `ColdWarSubSim/Saved/Logs/ColdWarSubSim.log`: 1 error
+  (`LogObj: import failed for ProjectID` in `GeneralProjectSettings`) and
+  the known missing map warning (`Content/Maps/GrotonHarbour.umap`) — see
+  `M0-02`; no MCP/toolset errors.
+- Note: `execute_python` takes a code block object
+  (`{"script": {"language": "Python", "content": "..."}}`) and uses a bare
+  final expression for its return value (not `return`).
 
 ## Epic's first-party Unreal MCP (UE 5.8+, experimental; local engine is 5.9.0)
 

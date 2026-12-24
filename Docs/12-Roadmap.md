@@ -72,8 +72,27 @@ is marked accordingly.
 - [ ] Exit criteria: a full 1954–1955 campaign year playable
       start to finish
 
-## After M4
+## M5 — Extended eras, 1963–1979 (scope extension, `DEC-05` in `TODO.md`)
+
+Adopted 2026-12-24: the campaign horizon extends past the 1954–1962
+baseline to 1991, in phases. Every system remains date-gated by its
+historical year of availability (verify in `Docs/04-Ships-Submarines.md`
+before adding content).
+
+- [ ] US later classes operable (Skipjack, Thresher/Permit)
+- [ ] Soviet later classes (Romeo, Golf, Juliett, Echo)
+- [ ] By-date threats/weapons: P-3 Orion (Aug 1962), Tu-142 (1968, AI), Mk 48 (1972), towed-array experiments
+- [ ] Exit criteria: campaign clock runs 1963–1979 with correct gating; no anachronisms in either direction
+
+## M6 — 1980–1991 (endgame)
+
+- [ ] 1980s classes/threats (verify each date in `Docs/04` first)
+- [ ] 1991 war-termination/endgame state driven by campaign performance
+- [ ] Exit criteria: a full 1954–1991 campaign is playable start to finish
+
+## After M6 (M7, parked investigations)
 
 Multiplayer (Wolfpack-style co-op stations) is a post-launch
 investigation, not a roadmap milestone. So is a runtime scripting
-language for mods (see `Docs/08-Modding.md`).
+language for mods (see `Docs/08-Modding.md`). Task IDs for all of the
+above live in `TODO.md` (§5); this roadmap is the narrative view.

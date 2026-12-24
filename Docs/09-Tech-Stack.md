@@ -1,5 +1,12 @@
 # 09 — Tech Stack
 
+> **2026-12-24 update:** full water/terrain evidence pass in
+> `Docs/14-Water-Terrain-Research.md`. Key change: **Cesium for Unreal
+> v2.32.0 supports UE 5.6/5.7/5.8 only (not 5.9)** and no maintained
+> free UE5 ocean plugin was found on GitHub, so engine pin (`DEC-01`)
+> and a water spike (`WTR-01`) gate every purchase below. `UOceanManager`
+> isolation (R8) stands regardless.
+
 ## Ranked picks (as of November 2026 — verify before buying)
 
 | Area | Pick | Notes |
