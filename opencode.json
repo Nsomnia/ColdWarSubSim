@@ -16,7 +16,8 @@
           "startup": 5000,
           "catalog": 30000,
           "execution": 600000
-        }
+        },
+        "protocol": "legacy"
       },
       "blender": {
         "type": "local",

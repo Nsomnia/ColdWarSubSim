@@ -50,7 +50,8 @@ for Claude Code).
    `-ModelContextProtocolStartServer` / `-ModelContextProtocolPort=<port>` or
    `ColdWarSubSim/Saved/Config/LinuxEditor/EditorPerProjectUserSettings.ini`.
 3. Tool-search mode exposes 4 meta-tools (`list_toolsets`, `describe_toolsets`,
-   `describe_tools`, `call_tool`). Test from a shell with
+   `describe_tools`, `call_tool`). Verified headless on 2026-12-23:
+   `mcp_smoke.py live --port 8000` PASS; test a live editor with
    `python3 .agents/skills/unreal-5-9/scripts/uemcp.py info`.
 4. Community alternatives: EngineWire (`ChiR24/Unreal_mcp`), IvanMurzak/Unreal-MCP,
    aadeshrao123/Unreal-MCP — see `Tools/MCP/README.md`.
