@@ -31,8 +31,9 @@ public class ColdWarSubSim : ModuleRules
 			"SlateCore"
 		});
 
-		// Uncomment when the plugins are installed (see Docs/09-Tech-Stack.md):
-		// PublicDependencyModuleNames.Add("Water");
-		// PublicDependencyModuleNames.Add("CesiumRuntime");
+		// Water is the built-in engine plugin (enabled in .uproject) backing the
+		// M1 ocean slice via UOceanManager (WTR-01/WTR-02). CesiumRuntime is added
+		// only when DEC-01/DEC-04 says so (see Docs/09-Tech-Stack.md).
+		PublicDependencyModuleNames.Add("Water");
 	}
 }

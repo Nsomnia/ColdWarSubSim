@@ -12,7 +12,13 @@ public class ColdWarSubSimTests : ModuleRules
 			"Core",
 			"CoreUObject",
 			"Engine",
-			"ColdWarSubSim"
+			"ColdWarSubSim",
+			"Water"
 		});
+
+		if (Target.bBuildEditor)
+		{
+			PrivateDependencyModuleNames.Add("UnrealEd");
+		}
 	}
 }

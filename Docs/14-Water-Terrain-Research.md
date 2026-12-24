@@ -83,6 +83,54 @@ Time:           campaign clock + transit dead-reckoning (Docs/06) — never SetG
    water plugin. Record as ADR in `Docs/ADR/`, update
    `Docs/03-World-Ocean.md` + `09-Tech-Stack.md` in the same commit.
 
+## WTR-01 spike result — built-in Water plugin (verified 2026-12-24, UE 5.9.0)
+
+**Scene:** `/Game/Maps/WTR_Spike` (created in the live GUI editor via Unreal MCP):
+one `WaterBodyOcean` + `WaterZone` at the origin, default `Water_Material_Ocean`
+material and `GerstnerWaves_Ocean` waves asset. Ocean `ocean_extents` default
+= 51200 cm (512 m) each axis — a tile/LOD extent only; the query treats an
+ocean as an infinite plane (see "query semantics" below).
+
+**Code:** `UOceanManager` (`Source/ColdWarSubSim/Geo/OceanManager.*`) implemented
+against the Water plugin: `QueryWaterAt`/`GetWaveHeightAt`/`IsUnderwater`/
+`SetSeaState` use `UWaterBodyComponent::TryQueryWaterInfoClosestToWorldLocation`
+with `ComputeLocation|ComputeNormal|ComputeVelocity|ComputeDepth|IncludeWaves`
+— **not** the Blueprint-callable `GetWaterSurfaceInfoAtLocation`, which does
+*not* include waves. The `Water` module is a dependency of `ColdWarSubSim`
+(`ColdWarSubSim.Build.cs`). Gameplay talks only to `UOceanManager` (R8).
+
+**Automation test:** `ColdWarSubSim.Water.SpikeQuery` (in
+`Plugins/ColdWarSubSimTests/Source/ColdWarSubSimTests/WaterSpikeTests.cpp`),
+run in the live GUI editor world with WTR_Spike loaded: **Success** (1/1,
+0 errors). Measured output (editor log, 2026-12-24):
+
+| Measurement | Value |
+|---|---|
+| `QueryWaterAt(origin)` | ok; surface Z = **8.9 cm**, depth **3008.9 cm** (30 m ocean default) |
+| Wave height at origin, sea state 0 | **0.89 cm** (Gerstner, evaluated at editor world time) |
+| Wave height samples (0,0), (10,5), (20,10), (30,15), (40,20) m | **0.89, −1.12, 1.16, 1.87, 10.89 cm** — spatially varying, real wave field |
+| `GetMaxWaveHeight()` | **508.12 cm** (5.08 m — Gerstner ocean asset max) |
+| `SetSeaState(0)` → `SetSeaState(12)` wave scale at origin | 0.89 → **35.45 cm** (0.1x → 4.0x multiplier applied in `UOceanManager`) |
+| `IsUnderwater(surface − 5 m)` / `(surface + 5 m)` | **true / false** |
+| Query at (50 km, 50 km, 0) | ok (ocean = infinite plane; "closest" query is not a containment test) |
+
+**Score vs the WTR-01 criteria (Docs/14 spike plan):**
+
+| Criterion | Built-in Water | Notes |
+|---|---|---|
+| Wave-height query API | **Yes, C++ only** | `TryQueryWaterInfoClosestToWorldLocation(..., IncludeWaves)` → `FWaveInfo.Height` (cm) + normal. `GetWaterSurfaceInfoAtLocation` (BP-callable) omits waves. Wave animation follows the world tick (editor world time static → samples above are a snapshot, not a time series). |
+| Underwater visibility | **Partial** | Plugin ships `M_UnderWater_PostProcess_Volume`/`_Mesh` and marina water material; no god rays/caustics in the base slice. M1-05 must own its post-process behind `UOceanManager`. |
+| Buoyancy for a submersible hull | **Unverified** | Plugin has `UBuoyancyComponent` + `ABuoyancyManager` (spherical pontoons, async path) for surface floats; adding/configuring pontoons from Python hit editor-API friction (BP subobject), so no float test was run. **M2/WTR-03 must prove it in C++**; a submerged hull (7 m beam, 98 m long) is not a pontoon boat. |
+| Performance | **Not measured** | Needs a `stat` capture with the water mesh on; defer to M1-05. |
+| Origin rebase behaviour | **Untested** | Queries are world-absolute; `UWorldOriginManager` (`GEO-03`) must re-query after `SetNewWorldOrigin`; deferred. |
+
+**Verdict:** the built-in Water plugin is **sufficient as the M1 spike/slice**
+(real Gerstner wave heights, wave normal, depth, underwater flag, max wave
+height, sea-state scaling via `UOceanManager`). It is **not** the shipping
+ocean: no underwater post-process suite, buoyancy unproven for a submersible,
+no storm modes/FFT. `DEC-02` (Oceanology purchase) stays *gated* on its UE 5.9
+build and this spike — the spike does not force a purchase for M1.
+
 ## 2016 lineage note (Drive recovery, 2026-12-24)
 
 The recovered backup confirms this project's ocean history — and that

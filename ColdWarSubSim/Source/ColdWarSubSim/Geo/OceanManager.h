@@ -1,6 +1,6 @@
 // UOceanManager — Ocean interface: wave height, sea state, underwater rendering state.
-// (Skeleton, UE 5.8 — boilerplate only, not verified in the editor.
-//  The game's single interface to the ocean plugin (Oceanology; the built-in Water plugin for the M1 slice). Answers wave height at a position, owns the sea state (Beaufort scale, storm modes), and drives the underwater post-process (depth colour, fog, god rays). Gameplay code asks this, never the plugin directly — so the ocean can be swapped without touching the boat or the AI.
+// (UE 5.9 — WTR-01/WTR-02 first slice, verified 2026-12-24 against the built-in Water plugin.
+//  The game's single interface to the ocean (built-in Water plugin for the M1 slice; Oceanology later if DEC-02 approves). Answers wave height at a position, owns the sea state (Beaufort scale, storm modes), and reports whether a point is below the wave-adjusted surface. Gameplay code asks this, never the plugin directly — so the ocean can be swapped without touching the boat or the AI.
 #pragma once
 
 #include "CoreMinimal.h"
@@ -21,9 +21,9 @@ public:
 
 	// Global wave-height multiplier (storms, weather).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
-	float WaveHeightScale = 0.0f;
+	float WaveHeightScale = 1.0f;
 
-	// Wave height in cm at a local position (for buoyancy/physics).
+	// Wave height in cm at a local position (for buoyancy/physics), relative to the water plane.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")
 	float GetWaveHeightAt(FVector UnrealPosition);
 
@@ -35,4 +35,12 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")
 	bool IsUnderwater(FVector UnrealPosition);
 
+	// Nearest water-body query for a position: returns false when no water body covers it.
+	// WaveHeightCm is the wave offset above the water plane (0 when flat).
+	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")
+	bool QueryWaterAt(FVector UnrealPosition, FVector& OutSurfaceLocation, float& OutWaveHeightCm, float& OutDepthCm);
+
+private:
+	// First UWaterBodyComponent in the world matching a position (built-in Water plugin).
+	class UWaterBodyComponent* FindWaterBodyAt(const FVector& UnrealPosition) const;
 };

@@ -58,6 +58,12 @@ not thousands.
   (`WaterBodyOcean`, two Gerstner layers, pontoon buoyancy). Good
   enough to prove the harbour scene; not a real ocean spectrum, no
   underwater rendering, no bathymetry awareness, flat-plane only.
+  **WTR-01 result (2026-12-24):** verified via `UOceanManager` +
+  `ColdWarSubSim.Water.SpikeQuery` in `/Game/Maps/WTR_Spike` — wave
+  heights from `TryQueryWaterInfoClosestToWorldLocation(IncludeWaves)`
+  (0.89…10.89 cm across 40 m, 508 cm max, depth 3009 cm, sea-state
+  scale 0.1x→4x). Buoyancy/perf/rebase unverified; plan stays the
+  same — see `Docs/14` §WTR-01.
 - **Dead end: UE4 OceanProject** (community, GitHub). The UE4-era
   community ocean the 2015 project used. No maintained UE5 fork was
   found. Useful as *reference* for FFT ocean + buoyancy + sky/time

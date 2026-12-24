@@ -14,7 +14,7 @@
 | Current milestone | **M0 — Verification & decisions** (skeleton builds headless; GUI editor not yet opened) |
 | Campaign horizon | **1954–1991, phased** — baseline (M1–M4) 1954–1962; extended eras M5 (1963–79), M6 (1980–91) |
 | **▶ NEXT ACTION (human)** | `DEC-01` Engine pin (5.9 vs 5.8) — evidence in `Docs/14-Water-Terrain-Research.md` |
-| **▶ NEXT ACTION (LLM, no human needed)** | `WTR-01` Water spike (built-in Water plugin, harbour scene) — evidence to `Docs/14` (§3, M1) |
+| **▶ NEXT ACTION (LLM, no human needed)** | `M1-02` Assemble Nautilus in a map from the imported FBX parts with pivots (§3, M1) |
 
 ---
 
@@ -80,7 +80,7 @@
 | 6 | `M0-03` | ~~Implement `Tools/EditorPython/GenerateProject.py`~~ — **DONE 2026-12-24** (see §5) | P0 | LLM | L | — |
 | 7 | `M0-04` | **Live Unreal MCP test:** GUI editor + port 8000, verify `list_toolsets` + read-only `execute_python` + one harmless mutation; record evidence in `Tools/MCP/README.md` | P0 | BOTH | S | `M0-01` |
 | 8 | `M0-05` | ~~Import Nautilus FBX set into UE; verify 98.05 m in cm, materials, `UCX_*` collision~~ — **DONE 2026-12-24** (see §5) | P0 | BOTH | M | — |
-| 9 | `WTR-01` | **Water spike:** harbour scene with built-in Water plugin; score vs Oceanology requirements (wave-height query, underwater, submersible buoyancy, rebase behaviour). Write results to `Docs/14` | P0 | LLM | M | `M0-02` |
+| 9 | `WTR-01` | ~~Water spike with built-in Water plugin; score vs Oceanology requirements~~ — **DONE 2026-12-24** (see §5; buoyancy/perf/rebase unverified) | P0 | LLM | M | — |
 | 10 | `DEC-02` | **Buy Oceanology?** Only if a UE 5.9 (or pinned-5.8) build is verified on Fab and `WTR-01` says the built-in plugin is insufficient. Derek approves spend | P0 | HUMAN | S | `WTR-01`, `DEC-01` |
 
 ## 4. Decisions pending (human — agents prepare, Derek decides)
@@ -122,8 +122,8 @@ no placeholder art claimed as final. *(Mirrors `Docs/12-Roadmap.md` M1.)*
 
 - [x] `GEO-01` Geodetic↔ECEF↔ENU math in `UGeoCoordinateSubsystem` — P0 LLM M — *Accept:* round-trip error <1 m over 500 km in automation tests — **DONE 2026-12-24 (headless UE 5.9.0):** WGS84 ECEF↔ENU in `double` (`GeodeticToEcef`/`EcefToGeodetic`/`EcefToEnuMeters`/`EnuMetersToEcef` + `GeodeticToUnreal`/`UnrealToGeodetic`, axis map X=North, Y=East, Z=Up; origin default Groton 41.35N 71.95W). Tests in `ColdWarSubSim/Plugins/ColdWarSubSimTests` (`ColdWarSubSim.Geo.RoundTrip/EcefMatchesReference/EnuAxes/OriginRebase`, 4/4 Success, exit 0). Build `ColdWarSubSimEditor Linux Development` exit 0.
 - [ ] `GEO-02` Groton sample tiles: GEBCO heightfield + Natural Earth coastline → Landscape heightmap + CPU raster (offline, `Tools/GeoPipeline/`) — P0 LLM M — *Depends GEO-01. Accept:* depth-under-keel correct at 3 known Groton points
-- [ ] `WTR-01` Water spike with built-in Water (§3) — P0 LLM M — *Accept:* scored comparison written to `Docs/14`. *Visual reference: 2015 Continuity DC-Ocean content + 2016 storm render in `Reference/DriveDrop-20261224/` (`Docs/15` §C) — rebuild behaviour, never import UE4 binaries*
-- [ ] `WTR-02` `UOceanManager` backed by chosen plugin (wave height, `IsUnderwater`, sea state) — P0 LLM M — *Accept:* boat samples wave height at bow/stern; gameplay never calls plugin directly (R8)
+- [x] `WTR-01` Water spike with built-in Water (§3) — P0 LLM M — *Accept:* scored comparison written to `Docs/14`. *Visual reference: 2015 Continuity DC-Ocean content + 2016 storm render in `Reference/DriveDrop-20261224/` (`Docs/15` §C) — rebuild behaviour, never import UE4 binaries* — **DONE 2026-12-24 (GUI editor UE 5.9.0 + MCP):** `/Game/Maps/WTR_Spike` (`WaterBodyOcean`+`WaterZone`); `UOceanManager` implemented on the Water plugin (`TryQueryWaterInfoClosestToWorldLocation(IncludeWaves)` — the BP-callable `GetWaterSurfaceInfoAtLocation` omits waves); automation test `ColdWarSubSim.Water.SpikeQuery` Success in the live editor world: surface Z 8.9 cm, wave heights 0.89/−1.12/1.16/1.87/10.89 cm across 40 m, max wave 508 cm, depth 3009 cm, `SetSeaState(12)` 0.1x→4x scale, `IsUnderwater` ±5 m. Buoyancy/performance/origin-rebase marked unverified. Score table in `Docs/14` §WTR-01.
+- [ ] `WTR-02` `UOceanManager` backed by chosen plugin (wave height, `IsUnderwater`, sea state) — P0 LLM M — *Accept:* boat samples wave height at bow/stern; gameplay never calls plugin directly (R8) — **PARTIAL 2026-12-24:** `UOceanManager` now queries the Water plugin (`QueryWaterAt`/`GetWaveHeightAt`/`IsUnderwater`/`SetSeaState`) — no boat sampling yet (needs the boat assembled, M1-02).
 - [ ] `M1-01` Groton theatre shell via generator (pen, docks, waterline terrain) — P0 LLM M — *Depends M0-03, GEO-02*
 - [ ] `M1-02` Nautilus assembled in-editor from FBX parts with pivots (rudder, planes, screws, masts) — P0 LLM M — *Depends M0-05*
 - [ ] `M1-03` Walkable control room + attack centre greybox (salvage layouts per `Docs/15` §A) — P0 LLM L
