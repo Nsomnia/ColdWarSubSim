@@ -33,3 +33,27 @@ Desktop.ini
 # Editor backups
 *.bak
 *~
+
+# Local reference collection (blueprints, photos, saved web pages) — kept on
+# disk for modelling reference only, never committed (licences vary; some are
+# third-party web captures).  See Docs/10-Data-Sources.md.
+Reference/
+
+# Dropped-in archives / scratch downloads
+*.zip
+*.7z
+*.rar
+
+# Blender / Python working artefacts
+*.blend1
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+.venv/
+venv/
+node_modules/
+
+# Local tool logs / temp captures
+*.tmp
+*.log
