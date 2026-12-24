@@ -82,9 +82,29 @@ Treat MCP as an interactive aid; the headless Python scripts in
 
 ## 5. Open the project
 
+On this Linux host the easiest way is the project launcher helper:
+
+```bash
+./Tools/launch_ue.sh                 # open UE5 GUI editor with ColdWarSubSim.uproject
+./Tools/launch_ue.sh --mcp           # same + built-in Unreal MCP on 127.0.0.1:8000
+./Tools/launch_ue.sh --headless      # nullrhi/offscreen/AgentMode, no window
+./Tools/launch_ue.sh --dry-run       # print engine version + command only
+```
+
+It auto-detects the engine at `/opt/unreal-engine` (override with
+`UE_ROOT=/path/to/UnrealEngine`, pointed at either the engine root or its
+`Engine/` directory), checks `EngineAssociation` against the engine version,
+and forwards any extra arguments to `UnrealEditor`.  Notes for anyone coming
+from UE4/Windows: on Linux there is no Epic Launcher project dialog — the
+engine is a compiled install containing `Engine/Binaries/Linux/UnrealEditor`,
+and Unreal refuses to run as root.  Quitting the GUI editor rewrites
+`Config/DefaultInput.ini` with engine defaults; revert it with
+`git checkout -- ColdWarSubSim/Config/DefaultInput.ini`.
+
+Manual equivalent:
+
 ```bash
 cd ColdWarSubSim
-# Double-click ColdWarSubSim.uproject, or on Linux:
 /opt/unreal-engine/Engine/Binaries/Linux/UnrealEditor ColdWarSubSim.uproject
 ```
 
