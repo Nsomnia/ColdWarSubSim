@@ -14,7 +14,7 @@
 | Current milestone | **M0 — Verification & decisions** (skeleton builds headless; GUI editor not yet opened) |
 | Campaign horizon | **1954–1991, phased** — baseline (M1–M4) 1954–1962; extended eras M5 (1963–79), M6 (1980–91) |
 | **▶ NEXT ACTION (human)** | `DEC-01` Engine pin (5.9 vs 5.8) — evidence in `Docs/14-Water-Terrain-Research.md` |
-| **▶ NEXT ACTION (LLM, no human needed)** | `M0-03` Implement `Tools/EditorPython/GenerateProject.py` (folders, DataTables, stub BPs) — run headless (§3, M0) |
+| **▶ NEXT ACTION (LLM, no human needed)** | `WTR-01` Water spike (built-in Water plugin, harbour scene) — evidence to `Docs/14` (§3, M1) |
 
 ---
 
@@ -77,7 +77,7 @@
 | 3 | `LEG-01` | **Download the 2016 UE4 files from Google Drive** to `Reference/DriveDrop-20261224/`; run `python3 Tools/inventory_drop.py Reference/DriveDrop-20261224 --hash`. Procedure: `Docs/15` §B — **DONE 2026-12-24** (see §5 LEG-01/02 evidence) | P0 | HUMAN | S | — |
 | 4 | `GEO-01` | ~~Implement `UGeoCoordinateSubsystem` (WGS84 ECEF↔ENU, `double`) + round-trip automation tests~~ — **DONE 2026-12-24** (see §5) | P0 | LLM | M | — |
 | 5 | `M0-02` | Fix `DefaultEngine.ini` startup maps (point at e.g. `/Game/Maps/Transition`) so first-open is warning-clean | P0 | LLM | S | `M0-01` |
-| 6 | `M0-03` | Implement `Tools/EditorPython/GenerateProject.py` (folders, DataTables from `Content/Data/*.csv` vs row structs, stub Blueprints); run headless, record errors | P0 | LLM | L | `DEC-01` advisable |
+| 6 | `M0-03` | ~~Implement `Tools/EditorPython/GenerateProject.py`~~ — **DONE 2026-12-24** (see §5) | P0 | LLM | L | — |
 | 7 | `M0-04` | **Live Unreal MCP test:** GUI editor + port 8000, verify `list_toolsets` + read-only `execute_python` + one harmless mutation; record evidence in `Tools/MCP/README.md` | P0 | BOTH | S | `M0-01` |
 | 8 | `M0-05` | ~~Import Nautilus FBX set into UE; verify 98.05 m in cm, materials, `UCX_*` collision~~ — **DONE 2026-12-24** (see §5) | P0 | BOTH | M | — |
 | 9 | `WTR-01` | **Water spike:** harbour scene with built-in Water plugin; score vs Oceanology requirements (wave-height query, underwater, submersible buoyancy, rebase behaviour). Write results to `Docs/14` | P0 | LLM | M | `M0-02` |
@@ -108,7 +108,7 @@ correct scale; `GenerateProject.py` runs headless end-to-end.
 
 - [ ] `M0-01` GUI editor first-open + warnings log — P0 HUMAN S — *Accept:* version + warnings in `Docs/13`
 - [x] `M0-02` Startup-map fix in `DefaultEngine.ini` — P0 LLM S — *Accept:* editor opens without missing-map errors — **DONE 2026-12-24 (live editor via MCP):** created empty `/Game/Maps/Transition.umap` (8.4 KB, LFS) through the running UE 5.9.0 GUI editor (`LevelEditorSubsystem.new_level`), switched `EditorStartupMap`/`GameDefaultMap`/`TransitionMap` to it. Not yet re-opened to confirm a warning-free first-open (`M0-01` is Derek's).
-- [ ] `M0-03` `GenerateProject.py` implementation (see §3) — P0 LLM L — *Accept:* headless run exit 0; folders/DataTables/stub BPs exist; log clean
+- [x] `M0-03` `GenerateProject.py` implementation (see §3) — P0 LLM L — *Accept:* headless run exit 0; folders/DataTables/stub BPs exist; log clean — **DONE 2026-12-24 (headless UE 5.9.0):** `Tools/EditorPython/GenerateProject.py` creates `/Game/Data` (7 DataTables from `Content/Data/DT_*.csv` via `FTableRowBase` structs in `Core/DataTableRows.h`, rows 6/7/3/12/5/5/5 verified by row-name read-back), 22 stub Blueprints (parented to the C++ classes), `/Game/Maps/OpenOcean.umap`; idempotent re-runs; report in `Saved/GenerateProjectResult.json`. Commandlet exit 0, log `Success - 0 error(s), 0 warning(s)` (also fixed the invalid 27-hex `ProjectID` in `DefaultGame.ini` → 32-hex GUID, which had been the every-run config error).
 - [x] `M0-04` Live Unreal MCP verification (`Tools/MCP/README.md`) — P0 BOTH S — *Accept:* `list_toolsets` + `execute_python` + 1 harmless mutation evidenced — **DONE 2026-12-24 (agent, headless-side):** live GUI editor UE 5.9.0-61469031 verified via `uemcp.py info` (PID 1773961) + 92 toolsets + read-only `execute_python` (empty `/Game`, world `/Temp/Untitled_0`, 0 actors, C++ classes registered) + spawn `MCP_SmokeTest_Marker` + `/Game/MCP_SmokeTest` create/delete; cleaned up, log digest has no MCP errors. Evidence in `Tools/MCP/README.md`.
 - [x] `M0-05` Nautilus FBX import test — P0 BOTH M — *Accept:* 98.05 m in cm, deltas recorded in asset README — **DONE 2026-12-24 (live GUI editor UE 5.9.0 via MCP):** 51 assets in `/Game/Meshes/Nautilus/` (26 SM + 12 M in `Exterior/`, 13 `UCX_` in `Collision/`); Hull **9805 × 840 × 916 cm** / 10,636 tris, Sail 1009.8 × 400 × 645, Deck 8100 × 505.2 × 203.3, Masts 499.4 × 155 × 337; collision OBJ needed `import_uniform_scale=100` (OBJ is metres). No import errors in log. Details: `SourceAssets/Boats/USS_Nautilus_SSN571/README.md`.
 - [ ] `M0-06` `git lfs install` confirmation per clone — P0 HUMAN S — *Accept:* `git lfs env` clean on Derek's desktop clone
