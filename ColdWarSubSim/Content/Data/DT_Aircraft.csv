@@ -1,0 +1,7 @@
+ID,Name,Nation,YearInService,Role,MaxSpeedKn,EnduranceH,Sensors,Weapons,Notes,Source
+P2V,P-2 Neptune (P2V-7),USA,1947,MPA,316,12,"Radar, MAD, sonobuoys (Julie/Jezebel)","8000 lb bomb bay: homing torpedoes, depth charges, mines","US MPA mainstay through the 1950s. 2 piston + 2 jet engines.","USNI Proceedings 1965"
+P3V,P-3 Orion,USA,1962,MPA,411,16,"Radar, MAD stinger, sonobuoy fields","Torpedoes, depth charges","Fleet service AUG 1962 — only just in window; hardest late-game threat.","USNI Proceedings 1965"
+TU95,Tu-95 Bear,USSR,1956,Strategic bomber / maritime recon,500,15,"Radar, visual","Bombs (maritime recon variant unarmed)","Model as long-range recon/shadower, NOT a sub-hunter. Dedicated ASW Tu-142 is 1968 — out of era.","Tu-95 sources via Nov 2026 research"
+TU16,Tu-16 Badger,USSR,1952,Maritime bomber,550,6,"Radar","Torpedoes, bombs, mines","Soviet maritime-variant bomber (1509 built).","Tu-16 sources"
+SHACKLETON,Avro Shackleton,UK,1951,MPA,260,14,"Radar, MAD, sonobuoys","Depth charges, torpedoes","Correct in-window RAF MPA. Nimrod (1969) is out of era.","RAF sources"
+BE10,Beriev Be-10,USSR,1956,Flying boat MPA,400,4,"Radar, MAD","Depth charges","28 built. Short-range flying-boat ASW.","Beriev sources"

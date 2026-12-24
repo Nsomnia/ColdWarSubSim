@@ -1,0 +1,28 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.8",
+	"Category": "Simulation",
+	"Description": "ColdWarSubSim — Cold War submarine simulator (UE5 reboot). USS Nautilus SSN-571, alternate Cold War turns hot, 1954-1962. Skeleton: docs, C++ boilerplate, data tables. Not yet verified in the editor.",
+	"Modules": [
+		{
+			"Name": "ColdWarSubSim",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "Water",
+			"Enabled": true
+		},
+		{
+			"Name": "PythonScriptPlugin",
+			"Enabled": true
+		}
+	],
+	"TargetPlatforms": [
+		"Windows",
+		"Mac",
+		"Linux"
+	]
+}

@@ -1,0 +1,24 @@
+# ColdWarSubSim — UE5 project ignores (skeleton)
+# Generated/editor artefacts stay local; only source, config, content
+# source files and docs are committed. See CONTRIBUTING.md.
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+*.VC.db
+*.opensdf
+*.sdf
+*.suo
+*.xcodeproj
+*.xcworkspace
+.vs/
+.idea/
+# Purchased marketplace content is never committed.
+Content/Oceanology/
+Content/NWH/
+Content/FluidFlux/
+Content/Cesium/
+# Local geo-data downloads and processed tiles over the size limit.
+Content/Geo/Raw/
+*.cesiumion

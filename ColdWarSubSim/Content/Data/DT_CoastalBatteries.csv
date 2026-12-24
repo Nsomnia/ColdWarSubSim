@@ -1,0 +1,4 @@
+ID,Name,Nation,Latitude,Longitude,YearInService,CalibreMm,MaxRangeKm,Type,Notes,Source
+VOROSHILOV,Voroshilov Battery No. 981 (Vladivostok),USSR,43.050,131.920,1934,305,35,Gun,"3x305mm turrets. In service until 1997. Lethal to surfaced boats at harbour mouth.","Vladivostok fortress sources"
+KOLA130,Kola 130mm batteries (Severomorsk approaches),USSR,69.080,33.400,1950,130,27,Gun,"SM-4-1 guns dug into Kola cliffs guarding Northern Fleet approaches.","Soviet coastal artillery (verify)"
+SOPKA,Sopka (S-2 / SSC-2b Samlet),USSR,69.100,33.300,1958,—,95,Missile,"Coastal cruise-missile system. Surfaced-launch, reload time is the balancing lever.","Sopka sources"

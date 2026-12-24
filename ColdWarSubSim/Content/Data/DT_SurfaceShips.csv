@@ -1,0 +1,6 @@
+ID,ClassName,Nation,YearInService,Type,DisplacementT,MaxSpeedKn,Sonar,ASWWeapons,Notes,Source
+DEALEY,Dealey-class destroyer escort,USA,1954,Destroyer escort,1314,25,"Hull sonar","Mk 32 torpedo tubes, depth charges, hedgehog","Typical US convoy escort of the window (class-typical figures — verify before M3).","USN data (verify)"
+FLETCHER,Fletcher-class destroyer,USA,1942,Destroyer,2050,36,"Hull sonar","Depth charges, hedgehog, Mk 32 (refit)","WWII destroyers still in service as escorts in the 1950s.","USN data"
+KOTLIN,Kotlin-class destroyer,USSR,1955,Destroyer,3200,38,"Hull sonar","Depth charges, RBU, torpedo tubes","Soviet fleet destroyer; numerous but short-ranged ASW.","Soviet navy data (verify)"
+SKORYY,Skoryy-class destroyer,USSR,1949,Destroyer,3100,36,"Hull sonar","Depth charges, torpedo tubes","Most numerous Soviet destroyer class of the window.","Soviet navy data (verify)"
+LIBERTY,Liberty ship (merchant),USA,1941,Merchant,14000,11,"None","None","Convoy prey. Slow, unescorted stragglers are the Soviet player's bread and butter.","Merchant data"

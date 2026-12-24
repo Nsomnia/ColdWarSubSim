@@ -1,0 +1,8 @@
+ID,Title,Side,Year,Theatre,Objective,Notes,Source
+M001,Sea Trials,USA,1954,Groton,"Take Nautilus to sea; test dive, planes, reactor; return to pen","Tutorial mission: nuclear propulsion differences. Skippable.","Design proposal"
+M002,Barents Incident,USA,1954,Barents Sea,"Shadow a Whiskey-class boat; do not fire unless fired upon","Scripted flashpoint that opens the war (design proposal).","Design proposal"
+M003,Operation Sunshine,USA,1958,Arctic,"Submerged transit of the North Pole, Barrow Sea to NE Greenland","Scripted mission: 1590 nmi / 96 h under ice. Historical.","US Navy / Nautilus history"
+M004,GIUK Gap Patrol,USA,1955,North Atlantic,"Hold the gap; report Soviet transits; engage on orders","Dynamic patrol template.","Design proposal"
+M005,Convoy Interdiction,USSR,1955,North Atlantic,"Sink merchant shipping; avoid escorts","Silent Hunter-style prey mission for the Soviet campaign.","Design proposal"
+M006,Polyarny Breakout,USSR,1959,Barents Sea,"Take a November-class boat through the gap undetected","Speed vs noise: November is fast but loud.","Design proposal"
+M007,Shadowing the Bear,USA,1961,Norwegian Sea,"Trail a Soviet task group; report, do not engage","Intelligence mission; detection ends it.","Design proposal"

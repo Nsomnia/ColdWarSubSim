@@ -1,0 +1,13 @@
+ID,Name,Nation,Latitude,Longitude,Faction,YearAvailable,Facilities,Notes,Source
+GROTON,Naval Submarine Base New London (Groton CT),USA,41.395,-72.082,USA,1868,"Submarine pens, Electric Boat yard, Submarine School, refit","Homeport of Nautilus. Museum ship on site (post-1980).","US Navy SUBASE New London"
+NORFOLK,Naval Station Norfolk VA,USA,36.950,-76.298,USA,1917,"Fleet HQ, piers, refit","World's largest naval complex; Atlantic Fleet HQ.","US Navy"
+CHARLESTON,Naval Support Activity Charleston SC,USA,32.854,-79.908,USA,1941,"Submarine base, refit","Major submarine base in the era.","US Navy"
+PEARL,Pearl Harbor HI,USA,21.355,-157.969,USA,1917,"Submarine base, Pacific Fleet hub","Nautilus staged her 1958 polar transit from here.","US Navy"
+HOLYLOCH,Holy Loch Scotland,UK,55.985,-4.933,USA,1961,"SSBN refit (tender + floating dry dock)","LATE WINDOW (1961+), SSBN-focused, not a 1954 attack-boat base.","US Navy / historical"
+ROTA,Naval Station Rota Spain,Spain,36.623,-6.326,USA,1961,"SSBN refit site","LATE WINDOW (early 1960s), SSBN-focused.","US Navy / historical"
+POLYARNY,Polyarny (Kola Peninsula),USSR,69.200,33.467,USSR,1896,"Submarine base, Shipyard No. 10","Northern Fleet submarine base.","GlobalSecurity Russia navy facilities"
+SEVEROMORSK,Severomorsk (Murmansk),USSR,69.070,33.410,USSR,1933,"Northern Fleet HQ","Northern Fleet headquarters near Murmansk.","GlobalSecurity"
+GADZHIYEVO,Gadzhiyevo / Olenya Bay,USSR,69.200,33.367,USSR,1956,"Submarine facility","Later SSBN base.","GlobalSecurity"
+VLADIVOSTOK,Vladivostok,USSR,43.115,131.886,USSR,1860,"Pacific Fleet HQ, coastal fortress","Heavily fortified; 305mm Voroshilov Battery (35 km range, to 1997).","GlobalSecurity"
+BALAKLAVA,Balaklava — Object 825 GTS,USSR,44.493,33.596,USSR,1961,"Underground pen: 602m channel, 7-14 subs, dry dock, caisson gates, submerged entry","Built 1954-61, rated vs 100 kt nuclear hit. Closed 1993-95; now a museum. Signature pen level.","Wikipedia Object 825 GTS"
+PETROPAVLOVSK,Petropavlovsk-Kamchatsky,USSR,53.019,158.648,USSR,1849,"Pacific Fleet submarine base","Pacific Fleet submarine base.","GlobalSecurity"

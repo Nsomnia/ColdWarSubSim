@@ -1,0 +1,6 @@
+ID,Name,Nation,YearInService,DiameterIn,SpeedKn,RangeYd,WarheadLb,Guidance,Notes,Source
+MK14,Mk 14,USA,1938,21,31-46,4500-9000,643,Straight-runner,"WWII torpedo still in inventory early in window. Notorious early-war reliability problems (historical flavour for 1950s stock).","USN torpedo data"
+MK16,Mk 16,USA,1945,21,46.2,7000-12500,1260,Straight-runner,"H2O2. Standard US anti-ship torpedo until phased out 1972.","Wikipedia Mark 16 torpedo; USNI Proceedings 1978"
+MK37,Mk 37,USA,1957,19,17-26,10000,330,Acoustic homing,"Electric homing ASW torpedo. Forgives a bad solution; announces itself.","USN torpedo data"
+53-56,53-56 (53 cm),USSR,1956,21,50,13000,700,Straight-runner,"Soviet standard heavy torpedo of the window (class-typical figures — verify before M3).","Soviet torpedo data (verify)"
+53-57,53-57,USSR,1957,21,45,20000,700,Acoustic homing,"Soviet homing torpedo (class-typical figures — verify before M3).","Soviet torpedo data (verify)"

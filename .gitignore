@@ -1,0 +1,33 @@
+# ColdWarSubSim — root ignores
+# UE5 project artefacts (the project lives in ColdWarSubSim/).
+# A project-level .gitignore also exists at ColdWarSubSim/.gitignore;
+# this root file covers the whole repo checkout. See CONTRIBUTING.md.
+ColdWarSubSim/Binaries/
+ColdWarSubSim/Intermediate/
+ColdWarSubSim/Saved/
+ColdWarSubSim/DerivedDataCache/
+ColdWarSubSim/Build/
+ColdWarSubSim/*.sln
+ColdWarSubSim/*.VC.db
+ColdWarSubSim/*.opensdf
+ColdWarSubSim/*.sdf
+ColdWarSubSim/*.suo
+ColdWarSubSim/*.xcodeproj
+ColdWarSubSim/*.xcworkspace
+.vs/
+.idea/
+# Purchased marketplace content is never committed.
+ColdWarSubSim/Content/Oceanology/
+ColdWarSubSim/Content/NWH/
+ColdWarSubSim/Content/FluidFlux/
+ColdWarSubSim/Content/Cesium/
+# Local geo-data downloads and processed tiles over the size limit.
+ColdWarSubSim/Content/Geo/Raw/
+*.cesiumion
+# OS junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+# Editor backups
+*.bak
+*~
