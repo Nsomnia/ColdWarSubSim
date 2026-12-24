@@ -110,6 +110,23 @@ exit 0):
 target (GUI editor has not been opened on this host yet — see `TODO.md`).
 The FBX contract is checked in Blender only.
 
+## Unreal import — verified 2026-12-24 (`M0-05`, UE 5.9.0-61469031)
+
+Imported through the live GUI editor (Unreal MCP `execute_python` → `AssetTools.import_asset_tasks`
++ `FbxImportUI` with `convert_scene_unit=True`, `import_uniform_scale=1.0`, static mesh).
+Result on disk: **51 assets** in `/Game/Meshes/Nautilus/` (5.4 MB, LFS):
+
+| Folder | Assets | Notes |
+|---|---|---|
+| `Exterior/` | 26 `SM_Nautilus_*` + 12 `M_Nautilus_*` | `SM_Nautilus_Hull` bounds **9805 × 840 × 916 cm** (98.05 m × 8.40 m × 9.16 m), 10,636 tris; Sail 1009.8 × 400 × 645 cm; Deck 8100 × 505.2 × 203.3 cm; Masts 499.4 × 155 × 337 cm — scale matches the Blender contract exactly (metres → cm, X=bow). Materials imported by name; 12 of the 15 `M_Nautilus_*` names are used by parts (`Antifouling`, `Amber`, `PaintWhite` are unassigned in the source model). |
+| `Collision/` | 13 `UCX_SM_Nautilus_*` | Imported from `Nautilus_Exterior_Collision.obj` with `import_uniform_scale=100`, `convert_scene_unit=False` — OBJ is metres and the default OBJ path left it 100× small; with scale 100 Hull proxy = 9805 × 840 × 916 cm, Sail/Deck/Rudder/Screw/Shaft all match the SM part bounds. |
+
+No import errors in `ColdWarSubSim.log` (benign: OBJ keyword warnings, degenerate-tangent
+warnings on the collision proxies which are never rendered). LOD1/LOD2 not imported yet
+(UE LOD groups are M1-02). The parts are in the Content Browser; nothing is assembled in a
+map yet (M1-02). Reproducible path: re-run the import via `Tools/EditorPython/GenerateProject.py`
+once `M0-03` implements it.
+
 ## Unreal import notes (M1)
 
 1. Import `Export/FBX/*.fbx` into `/Game/Meshes/Nautilus/Exterior/`
