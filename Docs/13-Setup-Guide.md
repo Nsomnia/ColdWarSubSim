@@ -137,38 +137,36 @@ plugins above. Everything else is optional and per-contributor.
 
 ## 8. Archive branch and mobile/cloned-device setup
 
-The `archive/2015-legacy` branch holds the complete 2015 tree (37 commits,
-~2 GB of mostly multimedia: reference photos, Photoshop sources, BlendSwap
-model zips, Triton SDK binaries, Unity packages). It is **not** part of
-`master` and adds ~1.7 GiB to a full clone. It is preserved for reference
-but is not needed to develop the UE5 reboot.
+The `archive/2015-legacy` branch (37 commits, ~2 GB of mostly multimedia:
+reference photos, Photoshop sources, BlendSwap model zips, Triton SDK
+binaries, Unity packages) has been **removed from the remote** so that a
+plain `git clone` downloads only `master` (~a few megabytes) instead of
+~1.85 GiB. It is not needed to develop the UE5 reboot.
 
 ### Mobile / low-bandwidth clone (recommended)
 
-Clone only `master` — this downloads a few megabytes, not the archive:
+With the archive branch gone, a plain clone already gets just `master`:
 
 ```bash
-git clone --filter=blob:none --branch master --single-branch <repo-url>
+git clone <repo-url>
 cd ColdWarSubSim
 git lfs install
 git lfs pull   # only if you need LFS-tracked binary assets
 ```
 
-If you later need a file from the archive, fetch just that branch:
-
-```bash
-git fetch origin archive/2015-legacy
-git archive origin/archive/2015-legacy <path> | tar -x
-```
+If you want an even leaner clone, use `--filter=blob:none --single-branch`.
 
 ### Packaged archive snapshot
 
 A compressed tarball of the archive branch working tree (no `.git`, no
 history) is saved at
 `$HOME/Documents/coldwar-archive-2015-legacy.tar.zst` (1.7 GB, zstd).
-This is a convenience for anyone who wants the legacy files without
-cloning the archive branch at all. It was created 2026-12-25 from
-`archive/2015-legacy-backup`.
+This is the canonical place to get the legacy files. It was created
+2026-12-25 from commit `2e5cfcd`.
 
-The backup branch `archive/2015-legacy-backup` exists locally as a safety
-net and tracks the original `origin/archive/2015-legacy` (`2e5cfcd`).
+### Safety net
+
+A local backup branch `archive/2015-legacy-backup` tracks the original
+`origin/archive/2015-legacy` (`2e5cfcd`) on this host only — do not push
+it. Restore legacy files from the tarball or this branch for reference
+reads only.
