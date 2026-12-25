@@ -131,6 +131,19 @@ ocean: no underwater post-process suite, buoyancy unproven for a submersible,
 no storm modes/FFT. `DEC-02` (Oceanology purchase) stays *gated* on its UE 5.9
 build and this spike — the spike does not force a purchase for M1.
 
+## Scratch repositories placed 2026-12-25 (evaluated, not adopted)
+
+Derek cloned two community UE ocean repositories into git-ignored `scratch/`
+for the `DEC-02` evaluation; neither is a dependency of this project.
+
+| Repo | What it is | Licence / status | Verdict for M1/M2 |
+|---|---|---|---|
+| `Ardeshir-Rashidi/Unreal-Engine-5-Niagara-Ocean-Simulation` (`scratch/Unreal-Engine-5-Niagara-Ocean-Simulation`, UE **5.4** sample project) | FFT ocean in Niagara + custom HLSL (`Content/OceanSystem`, `Ocean.umap`, `Ocean_Water` material, render targets per cascade) | No licence file in the repo; 5.4 project; **not on the 5.9 pin**, needs HLSL include-path rework | **Reference only** — FFT/Niagara pattern and cascade layout; not buildable as-is on 5.9; do not import its assets (licence unclear). |
+| `Sartaq12/WaterInteractionPlugin` (`scratch/WaterInteractionPlugin`, v1.4.0, `"EngineVersion": "5.5.0"`) | FluidNinjaLIVE + **Oceanology** water-interaction FX (splashes/foam on Oceanology waters) | MIT; but its `.uplugin` **requires the Oceanology_Plugin** and the README requires FluidNinjaLIVE 1.9.54.3 (both paid, neither installed) | **Irrelevant until `DEC-02`** buys Oceanology (+ FluidNinja). Keep on the watch-list for M1-05/`WTR-03` water FX; nothing to integrate now. |
+
+A partial `.crdownload`/RAR in `scratch/` is a torrent of Oceanology — the
+official purchase gate (`DEC-02`) is unchanged; do not unpack or use it.
+
 ## 2016 lineage note (Drive recovery, 2026-12-24)
 
 The recovered backup confirms this project's ocean history — and that

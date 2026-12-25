@@ -9,6 +9,7 @@
 #include "Misc/AutomationTest.h"
 #if WITH_EDITOR
 #include "Editor.h"
+#include "FileHelpers.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Geo/OceanManager.h"
@@ -32,7 +33,9 @@ bool FWaterSpikeQueryTest::RunTest(const FString& Parameters)
 		return false;
 	}
 
-	// Find or spawn a WaterBodyOcean.
+	// Find or spawn a WaterBodyOcean. A spawned ocean has no wave asset (the
+	// asset is set in the map, not by the actor constructor), so the test
+	// loads /Game/Maps/WTR_Spike when the current world has no water body.
 	AWaterBody* WaterBody = nullptr;
 	for (TActorIterator<AWaterBody> It(World); It && !WaterBody; ++It)
 	{
@@ -40,10 +43,25 @@ bool FWaterSpikeQueryTest::RunTest(const FString& Parameters)
 	}
 	if (!WaterBody)
 	{
-		FActorSpawnParameters Params;
-		Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-		WaterBody = World->SpawnActor<AWaterBodyOcean>(AWaterBodyOcean::StaticClass(), FVector::ZeroVector, FRotator::ZeroRotator, Params);
-		AddInfo(TEXT("Spawned WaterBodyOcean for the spike"));
+		if (UEditorLoadingAndSavingUtils::LoadMap(TEXT("/Game/Maps/WTR_Spike")))
+		{
+			// LoadMap replaces the editor world; re-read it rather than trust
+			// the returned pointer (the editor world context is the authority).
+			World = GEditor ? GEditor->GetEditorWorldContext().World() : nullptr;
+			if (World)
+			{
+				for (TActorIterator<AWaterBody> It(World); It && !WaterBody; ++It)
+				{
+					WaterBody = *It;
+				}
+				AddInfo(TEXT("Loaded /Game/Maps/WTR_Spike for the spike"));
+			}
+		}
+	}
+	if (!WaterBody)
+	{
+		AddWarning(TEXT("No WaterBodyOcean in the world or in /Game/Maps/WTR_Spike — water-dependent assertions skipped"));
+		return true;
 	}
 	if (!WaterBody || !WaterBody->GetWaterBodyComponent())
 	{

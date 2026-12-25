@@ -45,6 +45,7 @@ Reference/
 *.zip
 *.7z
 *.rar
+scratch/
 
 # Blender / Python working artefacts
 *.blend1

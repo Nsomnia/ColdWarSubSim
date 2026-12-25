@@ -127,22 +127,30 @@ warnings on the collision proxies which are never rendered). LOD1/LOD2 not impor
 map yet (M1-02). Reproducible path: re-run the import via `Tools/EditorPython/GenerateProject.py`
 once `M0-03` implements it.
 
-## Unreal assembly — first pass 2026-12-24 (`M1-02`, partial)
+## Unreal assembly — first pass 2026-12-24, hierarchy fixed 2026-12-25 (`M1-02`, partial)
 
-`/Game/Maps/M1_Nautilus.umap` (created in the live GUI editor via MCP): all 26
-`SM_Nautilus_*` parts spawned at the boat coordinate frame (the FBX parts are
-modelled in absolute boat coordinates, so actor origin = boat origin aligns
-them), 25 attached to `SM_Nautilus_Hull` (root), outliner folder `Nautilus`.
+`/Game/Maps/M1_Nautilus.umap` (live GUI editor via MCP): **`BP_Nautilus`**
+(`ANautilusPawn` → `ASubmarinePawn`, C++ movable `SceneComponent` root) sits at
+the boat coordinate frame; all 26 `SM_Nautilus_*` parts are **Movable children**
+of it at relative identity (the FBX parts are modelled in absolute boat
+coordinates, so relative (0,0,0) aligns them). `BP_HelmStation` and
+`BP_DiveStation` are children too (at (900, ±100, 250), boat frame + offset),
+so stations of one boat travel with it. Outliner folder `M1_Nautilus`.
 Overall bounds **9835 × 999 × 1873 cm** (hull 9805 long; planes give the beam,
 masts the height; keel z −626, mast top z +1247).
 
+The map also has a `WaterBodyOcean` + `WaterZone` at the origin (default
+`Water_Material_Ocean`, `GerstnerWaves_Ocean`), so PIE shows the boat riding
+the real wave surface and diving under it — see `Docs/16-Boat-Dive-Model.md`.
+No sky/light yet: the editor viewport renders black until the atmosphere is
+added (`M1-05`/environment pass).
+
 `Nautilus_Pivots.csv` records each part's pivot centre (actor bounds centre in
 the boat frame) and intended role (rudder yaw, bow/stern planes pitch, screws
-roll, masts raise). **Not done yet:** real rotational pivots — a
-`StaticMeshActor`'s static mesh component *is* the root, so actor location and
-mesh origin coincide; rotating around a hinge needs a scene-root child mesh
-(or `BP_Nautilus` hierarchy using the pivot CSV). The assembly map is a static
-verify shot only; no physics/PIE wiring yet.
+roll, masts raise). **Not done yet:** real rotational pivots — every part's
+mesh origin is the boat origin, so a hinge rotation needs a child scene
+component at the pivot (or a mesh-pivot re-import). The assembly moves and
+dives as one rigid body in PIE; no per-part animation yet.
 
 ## Unreal import notes (M1)
 

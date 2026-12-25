@@ -97,3 +97,23 @@ bool UOceanManager::IsUnderwater(FVector UnrealPosition)
 	}
 	return UnrealPosition.Z < Surface.Z;
 }
+
+bool UOceanManager::SampleBoatWaveHeight(FVector BoatOriginCm, float YawDeg, float HalfLengthCm,
+	float& OutBowWaveHeightCm, float& OutSternWaveHeightCm)
+{
+	OutBowWaveHeightCm = 0.0f;
+	OutSternWaveHeightCm = 0.0f;
+
+	// Bow is +X in the boat frame (the hull is modelled with +X bow), so the
+	// bow offset is HalfLengthCm along the heading, the stern the opposite.
+	const float YawRad = FMath::DegreesToRadians(YawDeg);
+	const FVector Forward(FMath::Cos(YawRad), FMath::Sin(YawRad), 0.0);
+	const float HalfLen = FMath::Max(0.0f, HalfLengthCm);
+	FVector Surface;
+	float Depth = 0.0f;
+	const bool bBow = QueryWaterAt(FVector(BoatOriginCm.X, BoatOriginCm.Y, 0.0) + Forward * HalfLen,
+		Surface, OutBowWaveHeightCm, Depth);
+	const bool bStern = QueryWaterAt(FVector(BoatOriginCm.X, BoatOriginCm.Y, 0.0) - Forward * HalfLen,
+		Surface, OutSternWaveHeightCm, Depth);
+	return bBow && bStern;
+}

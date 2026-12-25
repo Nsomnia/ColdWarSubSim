@@ -40,6 +40,14 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")
 	bool QueryWaterAt(FVector UnrealPosition, FVector& OutSurfaceLocation, float& OutWaveHeightCm, float& OutDepthCm);
 
+	// Wave height at a boat's bow and stern (WTR-02). The boat is at
+	// BoatOriginCm heading YawDeg with HalfLengthCm from origin to bow/stern;
+	// the queries sample the wave field at the bow and stern points on the
+	// surface plane. Returns false when no water body covers the boat.
+	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")
+	bool SampleBoatWaveHeight(FVector BoatOriginCm, float YawDeg, float HalfLengthCm,
+		float& OutBowWaveHeightCm, float& OutSternWaveHeightCm);
+
 private:
 	// First UWaterBodyComponent in the world matching a position (built-in Water plugin).
 	class UWaterBodyComponent* FindWaterBodyAt(const FVector& UnrealPosition) const;
