@@ -18,6 +18,31 @@
 - **Night:** red lighting at action stations, as it was. The periscope
   night scope (Type 8B) is a different, grainier world.
 
+## Title screen (M1 — code only, not yet compiled or run)
+
+The main menu is drawn entirely on the HUD canvas — no widget,
+texture or font assets (`UI/MainMenuHUD.cpp`, `AMainMenuGameMode`):
+
+- **Backdrop:** procedural night North Atlantic — gradient sky and sea,
+  twinkling stars, moon with a shimmering light path, drifting cloud
+  bands, 22 swell lines whose amplitude follows the selected sea state,
+  USS Nautilus running surfaced with wake and a periodic sonar ping,
+  and a patrol aircraft crossing with a blinking beacon.
+- **Look:** vignette, letterbox bars, CRT scanlines and frame grain
+  (toggle in Settings); an embedded 5x7 bitmap font keeps the title
+  crisp at any resolution.
+- **Flow:** Main (New Campaign, Continue, Settings, Credits, Quit),
+  Settings (side US / USSR, sea state 0–6, CRT filter), Credits.
+  Keyboard (arrows or WASD, Enter/Space, Esc) and mouse hover/click.
+  Choices are stored on `UColdWarGameInstance`; New Campaign opens
+  `/Game/Maps/GrotonHarbour` when the generator has created it.
+- **Accent colour:** amber for the US side, red for the Soviet side.
+- **Probe support:** `Written` lists every string drawn this frame;
+  `CurrentScreen` and `SelectedIndex` expose the menu state.
+
+Title-screen music and ambience are not wired yet; the menu is silent
+until the audio milestone.
+
 ## Sonar displays
 
 Sonar is the game's second screen: broadband waterfall, narrowband

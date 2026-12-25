@@ -1,7 +1,33 @@
 # ColdWarSubSim — AI Agent TODO / Status
 
 > Maintained by agents. Keep this file short, factual, and current.
-> Last updated: 2026-12-23 (after legacy cleanup, harness setup, first Linux headless build).
+> Last updated: 2026-12 (title screen + generator on branch `m1/title-screen`).
+
+## Added on branch `m1/title-screen` — WRITTEN, NOT YET BUILT OR RUN
+
+Verify these on the Linux host before ticking any M0/M1 box below:
+
+- `UI/MainMenuHUD` + `Core/MainMenuGameMode`: asset-free procedural title
+  screen (animated North Atlantic backdrop, 5x7 bitmap font, Main / Settings /
+  Credits screens, keyboard + mouse input, `Written` probe string).
+  `Config/DefaultEngine.ini` now sets `GlobalDefaultGameMode=MainMenuGameMode`,
+  `GameInstanceClass=ColdWarGameInstance`, and startup maps `/Game/Maps/MainMenu`
+  and `/Game/Maps/Transition`.
+- `UColdWarGameInstance` stores the title-screen choices (`CampaignSide`,
+  `StartingBoatId`, `MenuSeaState`); `StartNewCampaign` sets the save slot and logs.
+- `Geo/OceanManager`: plugin-free swell model — four deep-water cosine trains
+  with Beaufort significant-wave-height table, `GetWaveHeightAt`, `SetSeaState`,
+  `IsUnderwater`. Stand-in until Oceanology is installed.
+- `Campaign/ColdWarDataRows.h` + `Tools/EditorPython/GenerateProject.py`:
+  row structs matching the CSV headers; generator creates /Game folders,
+  CSV DataTables, stub Blueprints and empty map shells. Not run yet.
+
+Suggested order on the host:
+1. Build `ColdWarSubSimEditor` (should compile the new files; fix any errors).
+2. Run `GenerateProject.py` headless; read every `GenerateProject:` log line.
+3. Open the editor, press Play: title screen appears; check Settings toggles,
+   New Campaign status line, and Play from `/Game/Maps/MainMenu`.
+4. Record results here and tick M0/M1 items in `Docs/12-Roadmap.md`.
 
 ## Current state (verified vs. unverified)
 
@@ -56,8 +82,9 @@
 ### M0 — Desktop verification (finish)
 - [ ] Open `ColdWarSubSim/ColdWarSubSim.uproject` in the UE 5.9 editor (Linux here, or Windows if preferred).
       Record exact engine version + every first-open warning in `Docs/13-Setup-Guide.md`.
-- [ ] Fix `DefaultEngine.ini` startup maps (currently point at `/Game/Maps/GrotonHarbour` which does not exist).
-      Create a minimal `/Game/Maps/Transition` or temporary empty map in the editor, save, commit via LFS.
+- [ ] Run `Tools/EditorPython/GenerateProject.py` once so the map paths in `DefaultEngine.ini`
+      (`/Game/Maps/MainMenu`, `/Game/Maps/Transition`, `/Game/Maps/GrotonHarbour`) exist; if map creation
+      fails headless, create the three empty levels in the editor (save via LFS, commit the `.umap`s).
 - [ ] Enable Unreal MCP auto-start and verify `list_toolsets` / `execute_python` from OpenCode (or run the editor
       with `-ModelContextProtocolStartServer`). Keep port 8000 loopback-only.
 - [ ] Enable the Blender addon (`Interface: MCP for Blender`) once; verify `get_scene_info` works.

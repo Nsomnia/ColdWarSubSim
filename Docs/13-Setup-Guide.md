@@ -68,24 +68,40 @@ Treat MCP as an interactive aid; the headless Python scripts in
 
 ## 5. Open the project
 
-```bash
-cd ColdWarSubSim
-# Double-click ColdWarSubSim.uproject, or on Linux:
-/opt/unreal-engine/Engine/Binaries/Linux/UnrealEditor ColdWarSubSim.uproject
-```
+1. Build the editor target, then run the generator once. It creates the
+   `/Game/Maps`, `/Game/Blueprints` and `/Game/Data` assets: folders, the
+   CSV DataTables, stub Blueprints and empty `MainMenu`, `Transition` and
+   `GrotonHarbour` map shells. Every step logs ok / skip / error and
+   continues on failure; map creation needs `LevelEditorSubsystem` and may
+   not work in a `-nullrhi` commandlet — if it fails, create the three
+   empty levels under `/Game/Maps` by hand.
 
-Headless build/run commands (verified on Linux, 2026-12-23):
-```bash
-/opt/unreal-engine/Engine/Build/BatchFiles/Linux/Build.sh ColdWarSubSimEditor Linux Development \
-  -Project="$PWD/ColdWarSubSim/ColdWarSubSim.uproject" -WaitMutex
-/opt/unreal-engine/Engine/Binaries/Linux/UnrealEditor-Cmd "$PWD/ColdWarSubSim/ColdWarSubSim.uproject" \
-  -run=pythonscript -script="$PWD/Tools/EditorPython/GenerateProject.py" -unattended -nullrhi -AgentMode
-```
+   ```bash
+   /opt/unreal-engine/Engine/Build/BatchFiles/Linux/Build.sh ColdWarSubSimEditor Linux Development \
+     -Project="$PWD/ColdWarSubSim/ColdWarSubSim.uproject" -WaitMutex
+   /opt/unreal-engine/Engine/Binaries/Linux/UnrealEditor-Cmd "$PWD/ColdWarSubSim/ColdWarSubSim.uproject" \
+     -run=pythonscript -script="$PWD/Tools/EditorPython/GenerateProject.py" \
+     -unattended -nullrhi -AgentMode
+   ```
+2. Open the project in the editor and press Play. `DefaultEngine.ini` sets
+   `GlobalDefaultGameMode=/Script/ColdWarSubSim.MainMenuGameMode` and
+   `EditorStartupMap` / `GameDefaultMap` to `/Game/Maps/MainMenu`, so the
+   title screen should appear (drawn on the HUD, no assets needed):
 
-Expect first-open warnings: the skeleton references map paths that do
-not exist yet (`/Game/Maps/...` in `DefaultEngine.ini`) and classes
-with stub implementations. That is normal for M0 — record each warning
-and fix or file it before moving to M1. Run `git lfs install` once per clone.
+   ```bash
+   cd ColdWarSubSim
+   /opt/unreal-engine/Engine/Binaries/Linux/UnrealEditor ColdWarSubSim.uproject
+   ```
+
+   Title screen controls: Up/Down or W/S move, Enter/Space select,
+   Left/Right or A/D change a setting, Escape back; mouse hover and click
+   also work. Settings: side (US Navy / Soviet Navy), sea state 0–6, CRT
+   filter. New Campaign logs `ColdWarGameInstance: new campaign ...` and
+   opens `/Game/Maps/GrotonHarbour` when that map exists.
+
+Expect first-open warnings until the generator has run: the maps in
+`DefaultEngine.ini` do not exist before it. Record each warning and fix
+or file it before moving to M1. Run `git lfs install` once per clone.
 
 ## 6. Geo-data tools (optional, M2)
 

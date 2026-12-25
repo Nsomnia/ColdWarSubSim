@@ -23,8 +23,12 @@ global ocean with time compression for thousand-kilometre voyages.
 boilerplate classes, data tables and pipeline notes exist. The C++ editor
 target builds on the Linux host with UE 5.9.0 (`/opt/unreal-engine`) and
 loads headless via the Python commandlet; the GUI editor has not yet been
-opened on a desktop and nothing is playable. See `TODO.md` for the exact
-verified/unverified state.
+opened on a desktop and nothing is playable. On branch `m1/title-screen`
+the title screen (`UI/MainMenuHUD.cpp`, `AMainMenuGameMode`), a plugin-free
+swell model in `UOceanManager`, CSV row structs and a real
+`Tools/EditorPython/GenerateProject.py` were added — **not yet compiled or
+run**; verify them on the Linux host before relying on them. See `TODO.md`
+for the exact verified/unverified state.
 
 ## Layout
 

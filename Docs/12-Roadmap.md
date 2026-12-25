@@ -24,6 +24,10 @@ is marked accordingly.
 
 ## M1 — Harbour vertical slice
 
+- [ ] Verify `m1/title-screen` on the Linux host: build, run
+      `Tools/EditorPython/GenerateProject.py` (folders, DataTables, stub
+      Blueprints, map shells) and confirm the procedural main menu
+      (`AMainMenuHUD`) appears on Play — written, not yet built or run
 - [ ] UE 5.9 + Oceanology + NWH DWP2 installed and verified (spike:
       Cesium origin shifting vs Oceanology vs Chaos)
 - [ ] Groton theatre level: pen, docks, coastline from Natural Earth,
