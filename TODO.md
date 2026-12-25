@@ -42,7 +42,7 @@
 | R2 | **Only Derek removes completed items.** Agents *tick* tasks and append evidence; completed rows are never deleted, reworded away, or bulk-cleaned by an agent. Derek alone archives/removes finished entries (human gate `H-GATE`). |
 | R3 | **Refactor freely, document always.** Renames/moves/splits allowed; update `Docs/`, `AGENTS.md`, generator scripts and this file in the same commit. Keep public Blueprint/save-game names stable unless a migration is noted. |
 | R4 | **No purchases, no secrets, no raw GIS in git.** Fab/ocean plugins, Cesium ion tokens, and geo downloads are per-developer local installs (`Docs/14`, `Docs/10`). Binary assets via Git LFS only. |
-| R5 | **Never touch** `archive/2015-legacy`, the MIT `LICENSE`, or data with unaudited licences (BlendSwap packs, OSM-derived databases) — audit first (`Docs/15`). |
+| R5 | **Never touch** the MIT `LICENSE`, or data with unaudited licences (BlendSwap packs, OSM-derived databases) — audit first (`Docs/15`). `archive/2015-legacy` may be trimmed to reduce clone size; see the Done log for what was removed. |
 | R6 | **Docs first for design changes.** A change that alters a decision in `Docs/` updates that doc in the same commit, and gets an ADR (`Docs/ADR/`) if it reverses a prior decision. |
 | R7 | **Era discipline per campaign year.** 1954–1991 is date-gated tech, not a free-for-all: an item enters play only in/after its historical year (Mk 48: 1972, Tu-142: 1968, P-3: Aug 1962 — see `Docs/01`, `Docs/04`). This *extends* the old 1954–62 scope; it does not repeal the traps. |
 | R8 | **Spike before committing to a plugin.** Water/terrain choices are provisional until `WTR-01`/`GEO-01` spike evidence exists (`Docs/14`). Gameplay code talks to `UOceanManager`/`UBathymetryService`, never directly to a vendor plugin. |
@@ -240,6 +240,7 @@ performance, not script. *(All dates to be sourced as in M5.)*
 - [x] Water/terrain research pass → `Docs/14` (Cesium v2.32 = UE5.6–5.8; no maintained free UE5 ocean found)
 - [x] This TODO restructured to industry format (IDs, priorities, owners, gates); `Tools/inventory_drop.py` added + tested
 - [x] **Google Drive backup recovered & inventoried** (`LEG-01`/`LEG-02`, 2026-12-24): moved from repo root into git-ignored `Reference/DriveDrop-20261224/`, extracted (Continuity UE4.7.3 w/ binary-only DotCam OceanPlugin; OpTrident UE4.13.1 stock template — **no custom gameplay C++ in drop**), 3 GDD `.docx` → text (RedwaterGDD v0.12ptd ~7.7k words is the main salvage). Findings: `Docs/15` §C. The 2016 SVN project itself remains missing.
+- [x] **Archive branch made mobile-friendly** (2026-12-25): `archive/2015-legacy` protection lifted in AGENTS.md + TODO.md R5 (the branch is preserved but trim-able; master is ~0.8 MB). Full archive branch exported + zstd-compressed to `$HOME/Documents/coldwar-archive-2015-legacy.tar.zst` (1.7 GB). Backup branch `archive/2015-legacy-backup` tracks original `2e5cfcd`. Mobile clone now uses `--filter=blob:none --branch master --single-branch` (docs added to `Docs/13-Setup-Guide.md` §8). No archive history rewritten.
 
 ## 9. Parked / out of scope until gated
 

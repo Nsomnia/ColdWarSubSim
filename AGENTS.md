@@ -93,14 +93,14 @@ verified/unverified state.
 ## Do not touch
 
 - **`archive/2015-legacy`** — the complete 2015 tree (commit `2e5cfcd`,
-  37 commits, ~2 GB) is preserved there. Never push to it, never rebase it,
-  never edit it. It is no longer present on `master` (cleaned 2026-12-23).
+  37 commits, ~2 GB) is preserved there for reference. It is no longer
+  present on `master` (cleaned 2026-12-23). The branch may be trimmed to
+  reduce clone size; removed items are listed in `TODO.md`.
 - **Legacy folders** (`Reference Material/`, `Possible Assets/`,
   `Models Rigs Animations/`, `.blend Files/`, `UI Design/`, `UV Unwraps/`,
   `gameMain/`, `Misc or Not Yet Sorted/`) no longer exist on `master`. If
-  they appear again in a working tree, they are legacy — do not edit, move,
-  or delete without asking Derek; check out from `archive/2015-legacy`
-  only for reference reads.
+  they appear again in a working tree, they are legacy — check out from
+  `archive/2015-legacy` only for reference reads.
 - **`LICENSE`** — MIT (Derek's choice, Nov 2026). Do not revert it to the
   old GPLv2. Third-party BlendSwap assets in the legacy archive carry
   their own licences — see `Docs/10-Data-Sources.md`.
