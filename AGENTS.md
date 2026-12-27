@@ -27,20 +27,30 @@ the water/terrain evidence and `TODO.md` for the task queue.
 boilerplate classes, data tables and pipeline notes exist. The C++ editor
 target builds on the Linux host with UE 5.9.0 (`/opt/unreal-engine`) and
 loads headless via the Python commandlet; the GUI editor has not yet been
-opened on a desktop and nothing is playable. See `TODO.md` for the exact
+opened on a desktop and nothing is playable. Verified headless/editor so far:
+geodetic math (`UGeoCoordinateSubsystem`), the `GenerateProject.py` skeleton,
+the Nautilus FBX import, `UOceanManager` on the built-in Water plugin, the dive
+model and the operable helm/dive stations. Merged into `master` on 2026-12-27
+and **written, not yet compiled or run**: the procedural title screen
+(`UI/MainMenuHUD`, `AMainMenuGameMode`), the `UColdWarGameInstance` menu
+choices and the plugin-free swell fallback in `UOceanManager`. Verify them on
+the Linux host before relying on them — `TODO.md` §0 lists the exact
 verified/unverified state.
 
 ## Layout
 
 - `Docs/` — the design. Start with `00-Vision.md`, then `12-Roadmap.md`
-  (milestones M0–M4, gated on desktop verification) and `13-Setup-Guide.md`.
-  `09-Tech-Stack.md` holds the ranked engine/plugin decisions.
+  (milestones M0–M6, gated on desktop verification) and `13-Setup-Guide.md`.
+  `09-Tech-Stack.md` holds the ranked engine/plugin decisions; `14`–`16`
+  hold the water/terrain research, legacy intake and dive model.
 - `ColdWarSubSim/` — the UE project. `.uproject` (EngineAssociation 5.9 on
   this host; originally authored for 5.8 — see `TODO.md` open decisions;
   Water, PythonScriptPlugin, EditorScriptingUtilities, ModelContextProtocol
-  and AllToolsets enabled), `Config/`, `Source/ColdWarSubSim/` (module + 49
-  boilerplate classes: Core, Geo, Time, Submarine, Stations, Weapons, AI,
-  Campaign, UI, Audio), `Content/` (README stubs + CSV data tables).
+  and AllToolsets enabled), `Config/`, `Source/ColdWarSubSim/` (module + C++
+  classes under Core, Geo, Time, Submarine, Stations, Weapons, AI, Campaign,
+  UI, Audio — now including the dive model, main-menu game mode/HUD, and
+  `Core/DataTableRows.h`), `Content/` (some editor-made maps, Blueprints,
+  meshes and DataTables through LFS, plus the CSV data tables).
 - `ColdWarSubSim/Content/` — mostly **README stubs only.** Real `.umap`,
   `.uasset`, `.fbx`, `.blend` files are created through the editor/Blender
   and go through Git LFS (`.gitattributes`). Never hand-write binary files.
@@ -120,28 +130,33 @@ verified/unverified state.
 
 First-pass procedural Nautilus exterior exists under
 `SourceAssets/Boats/USS_Nautilus_SSN571/` (hero asset, 26 parts).  Pipeline:
-`./Tools/nautilus.sh {textures,build,renders,export,check,all}`.  Next for
-the asset: UE 5.9 import test + texture/UV + animation pivots (see `TODO.md`).
+`./Tools/nautilus.sh {textures,build,renders,export,check,all}`.  Imported into
+UE 5.9 headless/live-editor at the correct scale (`M0-05`, `Content/Meshes/Nautilus/`).
+Next for the asset: texture/UV pass, real per-part pivots and masts (see `TODO.md`).
 
 ## First tasks (M0 verification, in order)
 
 1. Read `TODO.md` and `Docs/12-Roadmap.md`; check `git log` is clean
-   (`master` history starts at `41b5a47` skeleton on clean history);
-   `git log --oneline -1 archive/2015-legacy` is `2e5cfcd`.
+   (`master` history starts at `41b5a47` skeleton on clean history, plus the
+   2026-12-27 merges). The 2015 archive branch is gone from the remote — use
+   the tarball or the local `archive/2015-legacy-backup` for reference reads.
 2. Confirm the engine version (`/opt/unreal-engine/Engine/Build/Build.version`
    = UE 5.9.0 on this host; record exact version in `Docs/13-Setup-Guide.md`).
    Decide whether to stay on 5.9 or install 5.8.3 (see `TODO.md`).
 3. Build the `ColdWarSubSimEditor` target with
    `/opt/unreal-engine/Engine/Build/BatchFiles/Linux/Build.sh ...`.
 4. Open `ColdWarSubSim/ColdWarSubSim.uproject` in the GUI editor on a
-   desktop; record every first-open warning (known: `DefaultEngine.ini`
-   points at `/Game/Maps/GrotonHarbour`, which does not exist yet) and fix
-   or file each before M1.
+   desktop (or `./Tools/launch_ue.sh`); record every first-open warning. The
+   startup map is the existing empty `/Game/Maps/Transition`; `MainMenu` and
+   `GrotonHarbour` only exist after the generator runs. Fix or file each
+   warning before M1.
 5. Start the editor with Unreal MCP running; verify `list_toolsets` and a
    read-only `execute_python` call. Enable Blender addon and verify
    `get_scene_info`. Record results in `TODO.md`.
-6. Implement `Tools/EditorPython/GenerateProject.py` against the real 5.9
-   `unreal` Python API; run headless; create maps/DataTables/Blueprints.
+6. Run `Tools/EditorPython/GenerateProject.py` headless; it is implemented and
+   verified for folders/DataTables/Blueprints plus the `OpenOcean` map. The
+   `MainMenu`/`GrotonHarbour` shells and the two menu Blueprints added by the
+   m1 merge have not been run yet — re-run and read `Saved/GenerateProjectResult.json`.
 7. Run the checks in `Tests/` as they are implemented. Record results in
    `Docs/12-Roadmap.md` by ticking M0 boxes only when verified.
 8. Commit early and small, one concern per commit, on a branch — never
@@ -163,7 +178,7 @@ bind every agent:
   (TODO R2). Derek alone archives/removes finished entries.
 - **Done means verified** (TODO R1): engine version, exit code, log/test
   result — and say GUI-editor vs headless. Never present a plan or a
-  file listing as a verified build, and never tick M0–M4 roadmap boxes
+  file listing as a verified build, and never tick M0–M6 roadmap boxes
   that were not actually exercised.
 - **Human gates** (never bypass): plugin purchases (`DEC-02/03`), engine
   pin (`DEC-01`), merges to `master`, secret/token handling, removing

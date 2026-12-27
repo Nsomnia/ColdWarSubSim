@@ -9,12 +9,40 @@
 |---|---|
 | Project | ColdWarSubSim — Cold War submarine simulator, UE5 (Tek Game Studio) |
 | Engine | Unreal Engine **5.9.0** at `/opt/unreal-engine` (CL 61469031) — pin pending `DEC-01` |
-| Branch | `master` (clean UE5 tree; 2015 work preserved on `origin/archive/2015-legacy`) |
-| Last updated | 2026-12-25 |
+| Branch | `master` (clean UE5 tree; `chore/ue-launch-script`, `feat/nautilus-exterior-first-pass` and `m1/title-screen` merged 2026-12-27) |
+| Last updated | 2026-12-27 (chore + feat + m1 merged into `master`) |
 | Current milestone | **M0 — Verification & decisions** (skeleton builds headless; GUI editor not yet opened) |
 | Campaign horizon | **1954–1991, phased** — baseline (M1–M4) 1954–1962; extended eras M5 (1963–79), M6 (1980–91) |
 | **▶ NEXT ACTION (human)** | `DEC-01` Engine pin (5.9 vs 5.8) — evidence in `Docs/14-Water-Terrain-Research.md` |
 | **▶ NEXT ACTION (LLM, no human needed)** | `M1-03` Walkable control room + attack centre greybox — the boat is assembled and dives (M1-02/M1-04 partial, `Docs/16`) |
+
+## 0. Merged 2026-12-27 — title screen and swell fallback (WRITTEN, NOT YET BUILT OR RUN)
+
+`m1/title-screen` was merged into `master` on 2026-12-27. Verify on the Linux
+host before ticking any M0/M1 box below:
+
+- `UI/MainMenuHUD` + `Core/MainMenuGameMode`: asset-free procedural title screen
+  (night North Atlantic backdrop, 5x7 bitmap font, Main / Settings / Credits,
+  keyboard + mouse input, `Written` probe string). `DefaultEngine.ini` sets
+  `GlobalDefaultGameMode=MainMenuGameMode` and
+  `GameInstanceClass=ColdWarGameInstance`; the startup map stays
+  `/Game/Maps/Transition` (the shell that exists), not `/Game/Maps/MainMenu`.
+- `UColdWarGameInstance` stores the title-screen choices (`CampaignSide`,
+  `StartingBoatId`, `MenuSeaState`); `StartNewCampaign` sets the save slot and logs.
+- `Geo/OceanManager`: the verified Water-plugin backend now falls back to a
+  plugin-free swell field (four deep-water trains, WMO significant-wave-height
+  table) when the world has no water body. The fallback is **unverified**; the
+  plugin path and its automation tests are unchanged.
+- `Tools/EditorPython/GenerateProject.py`: gained `BP_MainMenuHUD`,
+  `BP_MainMenuGameMode` and the `MainMenu`/`GrotonHarbour` map shells on top of
+  the verified M0-03 script. Not re-run since.
+- `Campaign/ColdWarDataRows.h` was **dropped in the merge**: its typed row structs
+  duplicate the verified `Core/DataTableRows.h` (`FTableRowBase` structs that the
+  working generator fills) and do not derive from `FTableRowBase`.
+
+Order to verify: build `ColdWarSubSimEditor` → run `GenerateProject.py` headless
+→ open the editor and press Play (title screen, Settings toggles, New Campaign
+status line) → record results here and tick `M1-06` / `Docs/12-Roadmap.md`.
 
 ---
 
@@ -129,6 +157,7 @@ no placeholder art claimed as final. *(Mirrors `Docs/12-Roadmap.md` M1.)*
 - [ ] `M1-03` Walkable control room + attack centre greybox (salvage layouts per `Docs/15` §A) — P0 LLM L
 - [ ] `M1-04` Helm + Dive stations operable in first person; dive/surface/depth-keep — P0 LLM M — *Depends M1-02/03* — **PARTIAL 2026-12-25 (headless + live PIE, UE 5.9.0):** the dive/surface/depth-keep loop works end-to-end through the stations: `FSubmarineDynamics` (2.5D model: speed, rudder, planes with speed authority, depth-keep, ballast, surface riding, floor clamp), `ASubmarinePawn`/`ANautilusPawn` tick it against `UOceanManager`, `AHelmStation` (`SetRudder/SetSpeed/SetCourse`) and `ADiveStation` (`OrderDepth/OrderPeriscopeDepth/OrderSurfaced`) forward orders to the boat. Tests `ColdWarSubSim.Dive.*` (4, Success) + `ColdWarSubSim.Boat.StationOrders` (Success, 11/11 total, commandlet exit 0). Live PIE on `/Game/Maps/M1_Nautilus`: 12 kn + course 45 → periscope depth 13.27 m in 10 s → 30 m → surfaced, all 28 child actors moving with the boat, log 0 errors. **Remaining for first person:** walkable interior/first-person camera + `InteractWithStation` (M1-03 / player controller), manual ballast & plane panels, mesh pitch/roll. Design: `Docs/16-Boat-Dive-Model.md`.
 - [ ] `M1-05` Underwater look: fog/depth colour/god-ray post-process behind `UOceanManager` — P1 LLM M
+- [ ] `M1-06` Title screen + swell fallback (merged from `m1/title-screen` 2026-12-27) verified — P1 LLM S — *Accept:* editor build exit 0; `AMainMenuHUD` appears on Play from `/Game/Maps/Transition`; `Written` lists the menu strings; `GetWaveHeightAt` returns the swell field in a world without water bodies
 - [ ] `DEC-02` (see §4) Oceanology purchase gate — P0 HUMAN S — *Depends WTR-01*
 
 ### M2 — Transit & planet (the killer feature)
@@ -225,6 +254,10 @@ performance, not script. *(All dates to be sourced as in M5.)*
 | GUI-only verification (M1 exit) | A desktop with display + GPU | Human machine (`DEC-06`) |
 
 ## 8. Done log (agents append — **only Derek removes**, R2)
+
+**Merge 2026-12-27:** `chore/ue-launch-script`, `feat/nautilus-exterior-first-pass` (already contained in chore) and `m1/title-screen` merged into `master` by an agent on Derek's instruction.
+- [x] Conflict resolutions: `UOceanManager` keeps the verified Water-plugin backend and gains the plugin-free swell fallback; `DefaultEngine.ini` keeps the verified `Transition` startup map and adds `GlobalDefaultGameMode`/`GameInstanceClass`; `GenerateProject.py` keeps the verified M0-03 script and gains the MainMenu blueprints + map shells; `TODO.md`/`AGENTS.md`/`Docs/09`, `12`, `13` merged by hand; `m1/title-screen`'s duplicate `Campaign/ColdWarDataRows.h` dropped in favour of `Core/DataTableRows.h`.
+- [x] **Not verified:** no engine on the merge host (`/opt/unreal-engine` absent), so no build, commandlet or editor run was performed for this merge. The m1 code remains written-not-compiled; see §0.
 
 **Verified on this Linux host, 2026-12-23** (engine UE 5.9.0, `/opt/unreal-engine`):
 - [x] `master` clean UE5-only tree; 2015 tree preserved on `origin/archive/2015-legacy` (`2e5cfcd`)

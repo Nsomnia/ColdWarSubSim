@@ -108,17 +108,38 @@ cd ColdWarSubSim
 /opt/unreal-engine/Engine/Binaries/Linux/UnrealEditor ColdWarSubSim.uproject
 ```
 
-Headless build/run commands (verified on Linux, 2026-12-23):
+Before the first open, build the editor target and run the generator once.
+It creates the `/Game/Maps`, `/Game/Blueprints` and `/Game/Data` assets:
+folders, the CSV DataTables, stub Blueprints and empty `MainMenu`, `OpenOcean`
+and `GrotonHarbour` map shells (`Transition` and `OpenOcean` already exist and
+are left alone). Every step logs ok / skip / error and continues on failure;
+map creation needs `LevelEditorSubsystem` and may not work in a `-nullrhi`
+commandlet — if it fails, create the empty levels under `/Game/Maps` by hand.
+
 ```bash
 /opt/unreal-engine/Engine/Build/BatchFiles/Linux/Build.sh ColdWarSubSimEditor Linux Development \
   -Project="$PWD/ColdWarSubSim/ColdWarSubSim.uproject" -WaitMutex
 /opt/unreal-engine/Engine/Binaries/Linux/UnrealEditor-Cmd "$PWD/ColdWarSubSim/ColdWarSubSim.uproject" \
-  -run=pythonscript -script="$PWD/Tools/EditorPython/GenerateProject.py" -unattended -nullrhi -AgentMode
+  -run=pythonscript -script="$PWD/Tools/EditorPython/GenerateProject.py" \
+  -unattended -nullrhi -AgentMode
 ```
 
-Expect first-open warnings: the skeleton references map paths that do
-not exist yet (`/Game/Maps/...` in `DefaultEngine.ini`) and classes
-with stub implementations. That is normal for M0 — record each warning
+`DefaultEngine.ini` sets `GlobalDefaultGameMode=/Script/ColdWarSubSim.MainMenuGameMode`
+and `GameInstanceClass=/Script/ColdWarSubSim.ColdWarGameInstance`; the startup map
+stays `/Game/Maps/Transition` (the empty shell that exists), so pressing Play draws
+the title screen even on a bare map. Point `EditorStartupMap`/`GameDefaultMap` at
+`/Game/Maps/MainMenu` once the generator has created it.
+
+The title screen (`UI/MainMenuHUD`, `AMainMenuGameMode`) is **written, not yet
+compiled or run** — verify it on this host before relying on it. Controls:
+Up/Down or W/S move, Enter/Space select, Left/Right or A/D change a setting,
+Escape back; mouse hover and click also work. Settings: side (US Navy / Soviet
+Navy), sea state 0–6, CRT filter. New Campaign logs
+`ColdWarGameInstance: new campaign ...` and opens `/Game/Maps/GrotonHarbour`
+when that map exists.
+
+Expect first-open warnings until the generator has run: any map named in
+`DefaultEngine.ini` that does not exist yet is reported. Record each warning
 and fix or file it before moving to M1. Run `git lfs install` once per clone.
 
 ## 6. Geo-data tools (optional, M2)
