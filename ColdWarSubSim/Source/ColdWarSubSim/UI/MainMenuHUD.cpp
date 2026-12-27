@@ -94,7 +94,7 @@ namespace
 	const TCHAR* GSettingLabels[4] = { TEXT("SIDE"), TEXT("SEA STATE"), TEXT("CRT FILTER"), TEXT("BACK") };
 	const TCHAR* GCreditLines[6] =
 	{
-		TEXT("A COLD WAR SUBMARINE SIMULATOR  1954 - 1962"),
+		TEXT("A COLD WAR SUBMARINE SIMULATOR  1954 - 1991"),
 		TEXT("DESIGN AND CODE  DEREK / TEK GAME STUDIO"),
 		TEXT("ENGINE  UNREAL ENGINE 5.9"),
 		TEXT("STARRING  USS NAUTILUS SSN-571"),
@@ -755,7 +755,7 @@ void AMainMenuHUD::DrawMenuScreen(float W, float H, float U, float Time, const F
 	const float SubPx = SnapPixel(3.2f * U);
 	const float SubY = Line2Y + 8.6f * TitlePx + H * 0.018f;
 	DrawPixelText(TEXT("USS NAUTILUS  SSN-571"), MarginX, SubY, SubPx, FLinearColor(0.72f, 0.80f, 0.82f, 1.0f));
-	DrawPixelText(bSoviet ? TEXT("SOVIET NAVY  1954 - 1962") : TEXT("US NAVY  1954 - 1962  ALTERNATE HISTORY"),
+	DrawPixelText(bSoviet ? TEXT("SOVIET NAVY  1954 - 1991") : TEXT("US NAVY  1954 - 1991  ALTERNATE HISTORY"),
 		MarginX, SubY + 9.5f * SubPx, SnapPixel(2.3f * U), Dim);
 
 	// Divider above the menu.
