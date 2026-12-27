@@ -8,8 +8,13 @@ description: "Project-specific development workflow for ColdWarSubSim: Linux UE 
 ## Ground rules
 
 - Read `AGENTS.md` and `TODO.md` first; the design lives in `Docs/`.
-- `master` is a clean UE5-only tree. The 2015 content lives only on
-  `archive/2015-legacy` (`2e5cfcd`) — never edit or push that branch.
+- `master` is a clean UE5-only tree. The 2015 archive branch (`2e5cfcd`)
+  has been removed from the remote to keep clones small; the reference copy
+  is the local tarball / `archive/2015-legacy-backup` branch — never push it.
+- `master` includes the 2026-12-27 merges of `chore/ue-launch-script`,
+  `feat/nautilus-exterior-first-pass` and `m1/title-screen`. The title screen
+  (`AMainMenuHUD`/`AMainMenuGameMode`) and the plugin-free swell fallback in
+  `UOceanManager` are written but not yet compiled — see `TODO.md` §0.
 - Do not commit binaries you did not create in the editor, raw GIS data,
   purchased marketplace assets, or credentials. Binary assets (`.uasset`,
   `.umap`, `.fbx`, `.blend`, images, audio, ...) go through Git LFS —
@@ -72,4 +77,5 @@ python3 /opt/unreal-engine/Engine/Extras/AgentTools/ue_log_digest.py ColdWarSubS
   5.3.1).  Build/verify with `./Tools/nautilus.sh {all,check}`; outputs in
   `Export/` (LOD0 blend, 26 FBX, LOD1/2, collision OBJ) and `Renders/`.
   Reference images live in git-ignored `Reference/OperationTrident/`.
-  Verified headless only — UE 5.9 import is still a TODO.
+  Imported into UE 5.9 at the correct scale (`M0-05`); texture/UV and
+  per-part pivots are still TODO.
