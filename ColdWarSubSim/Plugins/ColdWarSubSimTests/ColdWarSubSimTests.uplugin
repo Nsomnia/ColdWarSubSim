@@ -1,0 +1,19 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "ColdWarSubSim Tests",
+	"Description": "Automation tests for ColdWarSubSim (geo round-trip, dead reckoning, ballast, TDC, detection)",
+	"Category": "Testing",
+	"CreatedBy": "ColdWarSubSim",
+	"CanContainContent": false,
+	"IsBetaVersion": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "ColdWarSubSimTests",
+			"Type": "DeveloperTool",
+			"LoadingPhase": "Default"
+		}
+	]
+}

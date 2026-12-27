@@ -34,6 +34,10 @@
 		{
 			"Name": "AndroidFileServer",
 			"Enabled": false
+		},
+		{
+			"Name": "ColdWarSubSimTests",
+			"Enabled": true
 		}
 	],
 	"TargetPlatforms": [

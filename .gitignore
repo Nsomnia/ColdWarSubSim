@@ -17,7 +17,9 @@ ColdWarSubSim/*.xcworkspace
 .vs/
 .idea/
 # Local third-party editor plugins (e.g. EngineWire) are installed per developer.
-ColdWarSubSim/Plugins/
+# Our own ColdWarSubSimTests plugin is tracked (see ColdWarSubSim/Plugins/).
+ColdWarSubSim/Plugins/*
+!ColdWarSubSim/Plugins/ColdWarSubSimTests/
 # Purchased marketplace content is never committed.
 ColdWarSubSim/Content/Oceanology/
 ColdWarSubSim/Content/NWH/
@@ -33,3 +35,28 @@ Desktop.ini
 # Editor backups
 *.bak
 *~
+
+# Local reference collection (blueprints, photos, saved web pages) — kept on
+# disk for modelling reference only, never committed (licences vary; some are
+# third-party web captures).  See Docs/10-Data-Sources.md.
+Reference/
+
+# Dropped-in archives / scratch downloads
+*.zip
+*.7z
+*.rar
+scratch/
+
+# Blender / Python working artefacts
+*.blend1
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+.venv/
+venv/
+node_modules/
+
+# Local tool logs / temp captures
+*.tmp
+*.log

@@ -1,22 +1,26 @@
-// USubmarineMovementComponent — stub implementation (skeleton, UE 5.8).
+// USubmarineMovementComponent — M1 helm-order carrier (see header).
 #include "SubmarineMovementComponent.h"
+#include "SubmarinePawn.h"
 
 USubmarineMovementComponent::USubmarineMovementComponent()
 {
 	PrimaryComponentTick.bCanEverTick = true;
 }
 
-void USubmarineMovementComponent::ApplyRudder(float RudderAngle)
+void USubmarineMovementComponent::ApplyRudder(float NewRudderAngle)
 {
-	UE_LOG(LogTemp, Warning, TEXT("TODO: USubmarineMovementComponent::ApplyRudder not implemented."));
+	RudderAngle = FMath::Clamp(NewRudderAngle, -35.0f, 35.0f);
 }
 
 void USubmarineMovementComponent::ApplyPlanes(float BowAngle, float SternAngle)
 {
-	UE_LOG(LogTemp, Warning, TEXT("TODO: USubmarineMovementComponent::ApplyPlanes not implemented."));
+	BowPlaneAngle = FMath::Clamp(BowAngle, -20.0f, 20.0f);
+	SternPlaneAngle = FMath::Clamp(SternAngle, -20.0f, 20.0f);
 }
 
 void USubmarineMovementComponent::UpdateMovement(float DeltaTime)
 {
-	UE_LOG(LogTemp, Warning, TEXT("TODO: USubmarineMovementComponent::UpdateMovement not implemented."));
+	// The pawn's tick calls TickDiveModel() with the ocean wave height at the
+	// boat; there is nothing to integrate separately here in the M1 slice.
+	TurnRateDegrees = 0.0f;
 }

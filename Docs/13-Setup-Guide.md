@@ -18,10 +18,19 @@
 
 ## 2. Install Blender
 
-- **Blender 5.3.1** installed on this host for the Nautilus re-export
-  pipeline in `Blender/README.md`.
+- **Blender 5.3.1** installed on this host for the Nautilus pipeline in
+  `Blender/README.md` and `SourceAssets/Boats/USS_Nautilus_SSN571/README.md`.
 - Install the FBX export defaults documented there; do not improvise
   scale (Blender metres → UE centimetres is the classic trap).
+- Verified headless scripts (Blender 5.3.1, 2026-12-24, exit 0):
+  ```bash
+  ./Tools/nautilus.sh all     # textures -> build -> renders -> export
+  ./Tools/nautilus.sh check   # deliverables exist; 26 FBX, 9 renders
+  ```
+  Outputs under `SourceAssets/Boats/USS_Nautilus_SSN571/Export/`: LOD0 blend
+  (26 meshes, 25,586 tris), 26 per-part FBX, LOD1 11,493 / LOD2 4,581 tris,
+  13 convex `UCX_*` collision proxies.  `gen_textures.py` needs ImageMagick 7
+  (`magick`); previews use EEVEE.  UE import is still unverified (M1 task).
 
 ## 3. Plugins (verify each 5.9 build before buying)
 
@@ -60,6 +69,11 @@ for Claude Code).
 1. The addon is installed at `~/.config/blender/5.3/scripts/addons/blender_mcp.py`.
 2. Open Blender → Preferences → Add-ons → enable **Interface: MCP for Blender**.
    The addon listens on `localhost:9876` (no auth — loopback only).
+   Verified live 2026-12-24 against Blender 5.3.1: `get_addon_status`,
+   `get_scene_info`, `look`, `execute_blender_code` all worked on the built
+   Nautilus scene.  Note Blender's `surface_render_method` only accepts
+   `DITHERED`/`BLENDED` (materials stay opaque at Alpha=1); `execute_blender_code`
+   snippets do not share imports — import `bpy`/`math` inside each snippet.
 3. The MCP server command (`/usr/bin/uvx --python 3.11 mcp-for-blender`) is
    already configured for OpenCode/Claude/Codex/Antigravity/Kiro.
 
@@ -68,9 +82,29 @@ Treat MCP as an interactive aid; the headless Python scripts in
 
 ## 5. Open the project
 
+On this Linux host the easiest way is the project launcher helper:
+
+```bash
+./Tools/launch_ue.sh                 # open UE5 GUI editor with ColdWarSubSim.uproject
+./Tools/launch_ue.sh --mcp           # same + built-in Unreal MCP on 127.0.0.1:8000
+./Tools/launch_ue.sh --headless      # nullrhi/offscreen/AgentMode, no window
+./Tools/launch_ue.sh --dry-run       # print engine version + command only
+```
+
+It auto-detects the engine at `/opt/unreal-engine` (override with
+`UE_ROOT=/path/to/UnrealEngine`, pointed at either the engine root or its
+`Engine/` directory), checks `EngineAssociation` against the engine version,
+and forwards any extra arguments to `UnrealEditor`.  Notes for anyone coming
+from UE4/Windows: on Linux there is no Epic Launcher project dialog — the
+engine is a compiled install containing `Engine/Binaries/Linux/UnrealEditor`,
+and Unreal refuses to run as root.  Quitting the GUI editor rewrites
+`Config/DefaultInput.ini` with engine defaults; revert it with
+`git checkout -- ColdWarSubSim/Config/DefaultInput.ini`.
+
+Manual equivalent:
+
 ```bash
 cd ColdWarSubSim
-# Double-click ColdWarSubSim.uproject, or on Linux:
 /opt/unreal-engine/Engine/Binaries/Linux/UnrealEditor ColdWarSubSim.uproject
 ```
 
@@ -100,3 +134,39 @@ and fix or file it before moving to M1. Run `git lfs install` once per clone.
 The 2015 setup used Photoshop, GIMP, Krita, Audacity, ManicTime and
 others. For the reboot, the required set is UE 5.9 + Blender + the
 plugins above. Everything else is optional and per-contributor.
+
+## 8. Archive branch and mobile/cloned-device setup
+
+The `archive/2015-legacy` branch (37 commits, ~2 GB of mostly multimedia:
+reference photos, Photoshop sources, BlendSwap model zips, Triton SDK
+binaries, Unity packages) has been **removed from the remote** so that a
+plain `git clone` downloads only `master` (~a few megabytes) instead of
+~1.85 GiB. It is not needed to develop the UE5 reboot.
+
+### Mobile / low-bandwidth clone (recommended)
+
+With the archive branch gone, a plain clone already gets just `master`:
+
+```bash
+git clone <repo-url>
+cd ColdWarSubSim
+git lfs install
+git lfs pull   # only if you need LFS-tracked binary assets
+```
+
+If you want an even leaner clone, use `--filter=blob:none --single-branch`.
+
+### Packaged archive snapshot
+
+A compressed tarball of the archive branch working tree (no `.git`, no
+history) is saved at
+`$HOME/Documents/coldwar-archive-2015-legacy.tar.zst` (1.7 GB, zstd).
+This is the canonical place to get the legacy files. It was created
+2026-12-25 from commit `2e5cfcd`.
+
+### Safety net
+
+A local backup branch `archive/2015-legacy-backup` tracks the original
+`origin/archive/2015-legacy` (`2e5cfcd`) on this host only — do not push
+it. Restore legacy files from the tarball or this branch for reference
+reads only.

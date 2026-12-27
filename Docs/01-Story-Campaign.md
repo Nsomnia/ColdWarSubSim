@@ -50,6 +50,17 @@ boats sent to stop them.
   Danish boats were named in the 2016 restart as later additions, not
   launch content.
 
+## Horizon extension — 1954–1991, phased (adopted 2026-12-24, `DEC-05`)
+
+The baseline scope above (1954–1962, M1–M4) is unchanged as the first
+shippable game. Past it, the campaign clock continues: **M5 (1963–1979)**
+adds later US/Soviet classes and by-date threats (P-3 Orion 1962,
+Tu-142 1968 AI-only, Mk 48 1972…), and **M6 (1980–1991)** plays the
+endgame to a performance-driven war termination. Nothing in the
+extension repeals era discipline: each year only contains what
+historically existed in that year (see `Docs/04-Ships-Submarines.md`
+for traps, and `TODO.md` M5/M6 for task IDs).
+
 ## Tech gating — date-gated, like Silent Hunter 5
 
 Technology unlocks by campaign date, not by player level — the model
@@ -118,6 +129,21 @@ paypal.me/OpTrident with a credit mention — that is Derek's own
 solicitation, not a SubSim donation to the project. See
 `Docs/11-History-Legacy.md` for the full, sourced history and the
 unverified-donation note.
+
+## Appendix — 2016 predecessor variant (proposal, pending `LEG-06`)
+
+The recovered 2016 *Redwater* GDD (v0.12ptd; summarised in
+`Docs/15` §C.2, full text in git-ignored
+`Reference/DriveDrop-20261224/docx-text/`) told the opening
+differently: start ~1946–48 in the first **Tang-class** boat, three
+scripted missions (tutorial → "War Looming" → "War Declared" with a
+Sequencer cutscene) into a dynamic **1946–49** free-play phase, with
+Nautilus as the early nuclear goal; plus a fully scripted opening
+cutscene (fleet boat vs Soviet boat torpedo duel, §6 of the GDD) and
+a "Thresher deep-diving rescue" side mission. This is **not adopted**
+— the current GUPPY/Pampanito prologue stands — but Tang-start vs
+GUPPY-start is an open decision for Derek (`LEG-06` in `TODO.md`).
+Any cutscene/design reuse goes through `LEG-07` as labelled proposals.
 
 ## Tone
 

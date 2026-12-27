@@ -1,12 +1,34 @@
 # Unreal & Blender MCP — agent-assisted editing
 
-Status as of 2026-12-23: harness files are configured in the repo root
+Status as of 2026-12-24: harness files are configured in the repo root
 (`opencode.json`, `.mcp.json`, `.agents/mcp_config.json`, `.codex/config.toml`,
 `.kiro/settings/mcp.json`) and skills are in `.agents/skills/` (mirrored to
-`.claude/skills` and `.opencode/skills`). The Blender addon is installed;
-the Unreal MCP server is enabled in the `.uproject` but has only been
-verified headless (commandlet) so far — live GUI editor connection is a
-desktop/next-session task (see `TODO.md`).
+`.claude/skills` for Claude Code). The Blender addon is installed and was
+verified live on 2026-12-24 (Blender 5.3.1, addon socket `localhost:9876`):
+`get_addon_status`, `get_scene_info`, `look` and `execute_blender_code` all
+worked against the built Nautilus exterior.
+
+**Live Unreal MCP verified 2026-12-24 (`M0-04`)** against the running GUI
+editor on this host — UE `5.9.0-61469031+++UE5+Release-5.9`, project
+`ColdWarSubSim`, PID 1773961 (instance `01a2a8a3-5e93-72e6-ab14-3c843f5b22f3`):
+- `list_toolsets` → 92 toolsets (EditorToolset, BlueprintToolsets, Python
+  scripting, Sequencer, UMG, Niagara, Input, Slate, AutomationTest, etc.).
+- Read-only `PythonScriptingTools.execute_python`: empty `/Game` asset
+  registry (0 assets), editor world `/Temp/Untitled_0.Untitled`, 0 actors;
+  C++ module classes visible in the live editor's `unreal` module
+  (`GeoCoordinateSubsystem`, `GeodeticPosition`, `OceanManager`,
+  `WorldOriginManager`, `BathymetryService`, `SubmarinePawn`,
+  `NautilusPawn`, `HelmStation`, `DiveStation`, `DetectionModel`, …).
+- Harmless mutation: spawned `TargetPoint` `MCP_SmokeTest_Marker` at
+  (0, 0, 100); created and deleted `/Game/MCP_SmokeTest` via
+  `EditorAssetLibrary` (returned True); destroyed the actor — 0 actors left.
+- Log digest of `ColdWarSubSim/Saved/Logs/ColdWarSubSim.log`: 1 error
+  (`LogObj: import failed for ProjectID` in `GeneralProjectSettings`) and
+  the known missing map warning (`Content/Maps/GrotonHarbour.umap`) — see
+  `M0-02`; no MCP/toolset errors.
+- Note: `execute_python` takes a code block object
+  (`{"script": {"language": "Python", "content": "..."}}`) and uses a bare
+  final expression for its return value (not `return`).
 
 ## Epic's first-party Unreal MCP (UE 5.8+, experimental; local engine is 5.9.0)
 
@@ -81,6 +103,18 @@ desktop/next-session task (see `TODO.md`).
   (viewport/camera renders), asset search/import, generation services;
   FBX export is done via `bpy.ops.export_scene.fbx` in `execute_blender_code`.
   `look`/render needs GUI Blender.
+- Verified live 2026-12-24 (Blender 5.3.1): `get_addon_status` /
+  `get_scene_info` / `look` / `execute_blender_code` worked on the Nautilus
+  exterior scene (29 objects, 25 meshes before the CasingPorts addition).
+  Practical notes: `look` images can lag ~1–2 s; each
+  `execute_blender_code` snippet runs standalone — import `bpy`/`math`
+  inside it; Blender 5.3 `surface_render_method` accepts only
+  `DITHERED`/`BLENDED`; `get_scene_info` `fields` accepts `location,
+  rotation, scale, size, ground, parent, details, materials, modifiers,
+  animation, hidden, children, topology, weights, settings`.
+- Reproducible (non-MCP) path for the Nautilus asset:
+  `./Tools/nautilus.sh all` (headless Blender 5.3.1 scripts in
+  `SourceAssets/Boats/USS_Nautilus_SSN571/Blender/`).
 - Security: `BLENDER_MCP_SAFE_MODE=1` blocks file/network/subprocess code
   (use only if desired; it restricts FBX export).
 - Alternatives (metadata checked Dec 2026, not vetted end-to-end):

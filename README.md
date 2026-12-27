@@ -17,7 +17,7 @@
 
 ## 🚢 What is this thing?
 
-*Silent Hunter* rebuilt for the Cold War. You are the captain of a nuclear submarine in an alternate 1954–1962 where the Cold War turns hot. You can walk your boat, work every station, and fight a dynamic campaign across a whole ocean.
+*Silent Hunter* rebuilt for the Cold War. You are the captain of a nuclear submarine in an alternate Cold War that turns hot — campaign horizon **1954–1991, phased** (baseline 1954–1962; later eras unlock by historical date). You can walk your boat, work every station, and fight a dynamic campaign across a whole ocean.
 
 Five ideas hold the whole game up:
 
@@ -105,7 +105,7 @@ Project lead: **Derek Vanee (Nsomnia), Tek Game Studio.** Design discussion live
 ## 📜 History — the short, true version
 
 - **2015 — the first dive.** Derek starts the project in February, under Tek Game Studio: Blender and UE4, mostly Blueprint and some C++. Five weeks, 37 commits: the Nautilus exterior hull, six compartment files, a modelled and textured Mk 14 torpedo, SSN-571 blueprints, NavSource photos. He emailed 126 Nautilus crew members and got hi-res drawings of the forward compartments from a veteran. The design thread opens on SubSim, 2 February 2015.
-- **2016 — Operation Trident.** Restarted in January under the name **Operation Trident** (working title **Project RedWater**). Seven pre-tech demos, v0.05–v0.11, land on ModDB between 10 February and 28 March 2016 — v0.06 adds bubble FX, v0.07 the Mk 14 (fired with the `U` key), v0.11 the depth-gauge and bearing shaders. A June 2016 forum post says the code lives in SVN on Derek's own hosting, moving to Perforce on 1 July 2016. Then the project goes quiet — for ten years.
+- **2016 — Operation Trident.** Restarted in January under the name **Operation Trident** (working title **Project RedWater**). Seven pre-tech demos, v0.05–v0.11, land on ModDB between 10 February and 28 March 2016 — v0.06 adds bubble FX, v0.07 the Mk 14 (fired with the `U` key), v0.11 the depth-gauge and bearing shaders. A June 2016 forum post says the code lives in SVN on Derek's own hosting, moving to Perforce on 1 July 2016. Then the project goes quiet — for ten years. *(Update 2026-12-24: Derek recovered his Google Drive backup — 2016 GDDs and UE4-era projects inventoried in [`Docs/15-Legacy-and-Drive-Intake.md`](Docs/15-Legacy-and-Drive-Intake.md); the GDDs are the main salvage, the lost SVN project itself was not in the drop.)*
 - **2026 — the reboot.** The 2015 tree is preserved byte-for-byte on branch **`archive/2015-legacy`** (commit `2e5cfcd`, 14 March 2015; 1,233 files, ~2 GB). This tree is the UE5 reboot: fresh design docs, a UE 5.9 project, C++ boilerplate, data tables, and the granular Content stubs you see above. The hunt for the 2016 files continues — if they surface, they get their own archive branch before anything is built on them.
 
 One old claim needs care: a story about a SubSim donation to this project is **unverified**. A full read of both SubSim threads found no donation to the project — the only donation mechanism found is Derek's own `paypal.me/OpTrident` solicitation from the restart era, and SubSim's documented funding went to *Projekt Messerwetzer* (2002) and *Wolfpack* (Neal Stevens funded and produced it from 21 June 2016). Do not repeat the donation claim as fact. Full sourcing in [`Docs/11-History-Legacy.md`](Docs/11-History-Legacy.md).

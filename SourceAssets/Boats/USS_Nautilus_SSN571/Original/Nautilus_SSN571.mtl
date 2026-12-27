@@ -1,0 +1,6 @@
+newmtl HullBlack
+Kd 0.04 0.045 0.05
+newmtl Metal
+Kd 0.3 0.32 0.34
+newmtl Bronze
+Kd 0.55 0.38 0.15

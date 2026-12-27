@@ -1,6 +1,9 @@
 // AHelmStation — Helm station: rudder, engine telegraph, course and speed orders.
-// (Skeleton, UE 5.8 — boilerplate only, not verified in the editor.
-//  Where the boat is driven. Rudder angle, engine telegraph / shaft RPM, course and speed orders — given by the player or the watch officer. The helm repeater shows course, speed and rudder angle.
+// (M1-04 — an operable station: the orders it receives are forwarded to the
+//  player's ASubmarinePawn (the boat the station is aboard, or the first boat
+//  in the world). SetRudder -> boat rudder, SetSpeed -> boat ordered speed,
+//  SetCourse -> boat course order. A station not aboard a boat logs a warning
+//  and keeps its own order values, so Blueprint defaults still show.)
 #pragma once
 
 #include "CoreMinimal.h"
@@ -16,19 +19,31 @@ public:
 	AHelmStation();
 
 	// Ordered rudder angle, -35 to +35 degrees.
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim|Helm")
 	float RudderAngle = 0.0f;
 
 	// Ordered speed in knots.
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim|Helm")
 	float OrderedSpeedKnots = 0.0f;
 
-	// Order a rudder angle.
-	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")
+	// Ordered course in degrees (0-360); the boat turns toward it.
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim|Helm")
+	float OrderedCourseDegrees = 0.0f;
+
+	// Order a rudder angle, -35 to +35 degrees.
+	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim|Helm")
 	void SetRudder(float Angle);
 
-	// Order a speed via the telegraph.
-	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")
+	// Order a speed via the telegraph (knots).
+	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim|Helm")
 	void SetSpeed(float Knots);
 
+	// Order a course, degrees (0-360).
+	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim|Helm")
+	void SetCourse(float Degrees);
+
+	// The boat this station controls (first ASubmarinePawn found in the
+	// world when not aboard a specific one).
+	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim|Helm")
+	class ASubmarinePawn* GetControlledBoat() const;
 };
