@@ -29,7 +29,7 @@ is marked accordingly.
 - [ ] Groton theatre level: pen, docks, coastline from Natural Earth,
       bathymetry from GEBCO, harbour detail from OSM (reference only)
 - [ ] Nautilus exterior re-exported from the 2015 `.blend` (see
-      `Blender/Nautilus/EXPORT-CHECKLIST.md`), floating on Oceanology
+      `Docs/Reference/Nautilus-Export-Checklist.md`), floating on Oceanology
       water, surfaced handling
 - [ ] Walkable control room + attack centre (one compartment, greybox)
 - [ ] Helm + dive stations operable; dive, surface, depth-keeping

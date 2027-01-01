@@ -16,7 +16,7 @@ Output:
               for the major solid volumes only (hull, sail, casing, control
               surfaces, screws/hubs), ready to become UCX_ collision in UE.
 
-Pipeline contract (see Blender/README.md):
+Pipeline contract (see Docs/Reference/Blender-UE5-Pipeline.md):
   units metres, +X bow, +Y port, +Z up, origin midships at the design
   waterline (z = 0).  Do NOT export the boat as one mesh -- gameplay streams
   and hides parts independently.

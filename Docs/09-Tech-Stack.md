@@ -19,7 +19,7 @@
 | Georeferencing | **Cesium for Unreal** (free, Apache-2.0) | Georeference math + origin shifting. Offline tiles only at runtime; do not stream Cesium ion content in the shipped game. Cesium + Oceanology + Chaos interplay is **unverified** — spike in M1 |
 | Coastline data | **Natural Earth** (public domain) | Global coastline vectors |
 | Bathymetry data | **GEBCO** (CC BY 4.0) | 15 arc-second global grid |
-| Modelling | **Blender** | Nautilus compartments from the 2015 archive re-exported via the pipeline in `Blender/README.md` |
+| Modelling | **Blender** | Nautilus compartments from the 2015 archive re-exported via the pipeline in `Docs/Reference/Blender-UE5-Pipeline.md` |
 | Automation | **Epic Unreal MCP (built-in UE 5.9, experimental)** + **headless Editor Python** + **Blender MCP (`mcp-for-blender`)** | See `Tools/MCP/README.md`, `TODO.md` and `Tools/EditorPython/` |
 | Source control | Git + Git LFS | Large assets (FBX, processed geo tiles) go through LFS. Never commit binaries without LFS |
 

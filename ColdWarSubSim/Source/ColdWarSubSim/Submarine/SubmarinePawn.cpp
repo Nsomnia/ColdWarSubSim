@@ -1,5 +1,5 @@
 // ASubmarinePawn — M1 boat: FSubmarineDynamics model driven by the stations
-// and UOceanManager (see header and Docs/16-Boat-Dive-Model.md).
+// and UOceanManager (see header and Docs/Design/16-Boat-Dive-Model.md).
 #include "SubmarinePawn.h"
 #include "Geo/OceanManager.h"
 #include "Components/SceneComponent.h"

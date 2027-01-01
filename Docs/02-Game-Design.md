@@ -8,7 +8,7 @@ level; the ocean is the world outside it. Compartments (Nautilus):
 sail/fin, control room / attack centre, torpedo room (bow), crew
 quarters and mess, galley, engine room, reactor compartment, stern /
 manoeuvring. The 2015 Blender work modelled these as separate
-compartment files — see `Blender/Nautilus/EXPORT-CHECKLIST.md`.
+compartment files — see `Docs/Reference/Nautilus-Export-Checklist.md`.
 
 ## Stations — every one operable (design proposal)
 

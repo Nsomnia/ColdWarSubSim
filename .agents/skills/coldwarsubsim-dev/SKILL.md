@@ -7,9 +7,15 @@ description: "Project-specific development workflow for ColdWarSubSim: Linux UE 
 
 ## Ground rules
 
-- Read `AGENTS.md` and `TODO.md` first; the design lives in `Docs/`.
+- Read `AGENTS.md` and `TODO.md` first, then `Docs/Agent/WORKFLOW.md` and
+  `Docs/Agent/TOOLCHAIN.md`; design lives in `Docs/`, map in
+  `Docs/Reference/REPO-MAP.md`.
+- Use `rtk` for token-efficient CLI output (`rtk tree`, `rtk git status`,
+  `rtk err`, `rtk log`, `rtk grep`). Sub-agents may run on free models from
+  `opencode models | grep -i free`. Removed files go to `Graveyard/`, and
+  user-testable completions get a card in `.review/` (AGENTS.md §§1–3).
 - `master` is a clean UE5-only tree. The 2015 content lives only on
-  `archive/2015-legacy` (`2e5cfcd`) — never edit or push that branch.
+  `archive/2015-legacy` (`2e5cfcd`) / local backup branch — never edit or push.
 - Do not commit binaries you did not create in the editor, raw GIS data,
   purchased marketplace assets, or credentials. Binary assets (`.uasset`,
   `.umap`, `.fbx`, `.blend`, images, audio, ...) go through Git LFS —
@@ -56,7 +62,7 @@ python3 /opt/unreal-engine/Engine/Extras/AgentTools/ue_log_digest.py ColdWarSubS
   in Blender preferences once. See `.agents/skills/unreal-5-9` and
   `Tools/MCP/README.md` for details.
 
-## Blender → UE5 contract (see `Blender/README.md`)
+## Blender → UE5 contract (see `Docs/Reference/Blender-UE5-Pipeline.md`)
 
 - Blender metres → Unreal centimetres: 1 m = 100 UE units. Verify a 1 m
   cube before exporting; Nautilus is 97.5 m long.
@@ -65,8 +71,8 @@ python3 /opt/unreal-engine/Engine/Extras/AgentTools/ue_log_digest.py ColdWarSubS
   station sockets `Socket_<Station>`; simple collision boxes in editor,
   not high-poly collision.
 - Source `.blend` files are on `archive/2015-legacy` under
-  `.blend Files/USS Nautilus/`; follow `Blender/Nautilus/EXPORT-CHECKLIST.md`.
-  Never edit the archive branch.
+  `.blend Files/USS Nautilus/`; follow
+  `Docs/Reference/Nautilus-Export-Checklist.md`. Never edit the archive branch.
 - Current hero exterior source asset:
   `SourceAssets/Boats/USS_Nautilus_SSN571/` (procedural, headless Blender
   5.3.1).  Build/verify with `./Tools/nautilus.sh {all,check}`; outputs in

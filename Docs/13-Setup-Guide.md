@@ -19,7 +19,7 @@
 ## 2. Install Blender
 
 - **Blender 5.3.1** installed on this host for the Nautilus pipeline in
-  `Blender/README.md` and `SourceAssets/Boats/USS_Nautilus_SSN571/README.md`.
+  `Docs/Reference/Blender-UE5-Pipeline.md` and `SourceAssets/Boats/USS_Nautilus_SSN571/README.md`.
 - Install the FBX export defaults documented there; do not improvise
   scale (Blender metres → UE centimetres is the classic trap).
 - Verified headless scripts (Blender 5.3.1, 2026-12-24, exit 0):

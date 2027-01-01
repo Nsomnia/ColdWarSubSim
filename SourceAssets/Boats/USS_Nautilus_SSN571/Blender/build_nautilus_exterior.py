@@ -14,13 +14,13 @@ are sculpted lumps and nothing is UV-unwrapped or smoothed.  This script replace
 with a watertight, smooth-shaded, UV-mapped, PBR-materialed exterior boat traced from
 the 2015 SSN-571 blueprints (hull side/top/bow views) and photos.
 
-Canonical conventions (Blender/README.md)
+Canonical conventions (Docs/Reference/Blender-UE5-Pipeline.md)
 -----------------------------------------
 * Blender metric, 1 unit = 1 m.  UE5 imports at x100 -> centimetres.
 * +X = bow (forward), +Z = up, +Y = port.  Origin at midships on the design waterline;
   the hull centreline sits 2.0 m above the origin (WL = 0 -> keel ~ -4.2, deck ~ +0.4).
 * Every exterior part is its own object, named SM_Nautilus_<Part> per the naming
-  contract in Blender/README.md so the editor import / Blueprint sockets match.
+  contract in Docs/Reference/Blender-UE5-Pipeline.md so the editor import / Blueprint sockets match.
 
 Output (written by export step, see export_lods.py)
 ---------------------------------------------------

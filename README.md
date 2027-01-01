@@ -66,9 +66,13 @@ It is 1954. A shooting incident in the Barents Sea — a Soviet Whiskey and an A
 |---|---|
 | [`Docs/`](Docs/00-Vision.md) | 15 design docs: vision, story, game design, world/ocean, ships, AI, time, audio/visual, modding, tech stack, data sources, history, roadmap, setup, glossary |
 | [`ColdWarSubSim/`](ColdWarSubSim/README.md) | The UE 5.9 project: `.uproject`, `Config/`, `Source/` (C++ module + 49 boilerplate classes), `Content/` (data tables + granular stubs) |
-| [`Blender/`](Blender/README.md) | Blender → UE5 pipeline and the Nautilus re-export checklist |
+| [`SourceAssets/`](SourceAssets/) | Procedural Blender source assets (Nautilus exterior first) |
+| [`Docs/Reference/`](Docs/Reference/REPO-MAP.md) | Blender→UE5 pipeline, external-project research, repo map |
+| [`Docs/Agent/`](Docs/Agent/WORKFLOW.md) | LLM workflow, toolchain, skills index (start here for autonomous dev) |
 | [`Tools/`](Tools/GeoPipeline/README.md) | Geo-data pipeline, headless Editor Python generator, Unreal MCP notes |
 | [`Tests/`](Tests/Source/Tests/README.md) | Automation test plan |
+| [`.review/`](.review/README.md) | Completed tasks awaiting Derek's playtest |
+| [`Graveyard/`](Graveyard/README.md) | Retired files (quarantine, never silently deleted) |
 | [`MIGRATION.md`](MIGRATION.md) | How the 2015 tree was archived and cleaned off `master` |
 | [`TODO.md`](TODO.md) | Current verified/unverified status, next tasks, human installs |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Ground rules: no binaries, no purchased assets, facts need sources |

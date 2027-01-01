@@ -46,7 +46,7 @@ SourceAssets/Boats/USS_Nautilus_SSN571/
 └── Renders/     hero + 8 EEVEE proof renders
 ```
 
-## Model convention (matches `Blender/README.md`)
+## Model convention (matches `Docs/Reference/Blender-UE5-Pipeline.md`)
 
 - **Units:** Blender metric, 1 unit = 1 m → UE ×100 cm. Length 98.05 m
   overall (97.5 m design length), beam 8.40 m, keel-to-deck 9.16 m.
@@ -141,7 +141,7 @@ masts the height; keel z −626, mast top z +1247).
 
 The map also has a `WaterBodyOcean` + `WaterZone` at the origin (default
 `Water_Material_Ocean`, `GerstnerWaves_Ocean`), so PIE shows the boat riding
-the real wave surface and diving under it — see `Docs/16-Boat-Dive-Model.md`.
+the real wave surface and diving under it — see `Docs/Design/16-Boat-Dive-Model.md`.
 No sky/light yet: the editor viewport renders black until the atmosphere is
 added (`M1-05`/environment pass).
 

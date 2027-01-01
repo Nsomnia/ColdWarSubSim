@@ -89,7 +89,7 @@ abandon the attempt with nothing lost.
 
 ## What to salvage from the archive (later, on desktop)
 
-In priority order — see `Blender/Nautilus/EXPORT-CHECKLIST.md`:
+In priority order — see `Docs/Reference/Nautilus-Export-Checklist.md`:
 
 1. `.blend Files/USS Nautilus/Exterior/Boat_Main.blend` — hull reference.
 2. `.blend Files/USS Nautilus/Attack_Center_Control_Room_Compartment.blend`
