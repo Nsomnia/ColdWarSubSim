@@ -12,13 +12,16 @@
 #   2. DataTables in /Game/Data from Content/Data/DT_*.csv, using the
 #      FTableRowBase row structs in Source/ColdWarSubSim/Core/DataTableRows.h
 #   3. Stub Blueprints subclassing the C++ classes (naming map below)
-#   4. Empty map shells for the M1 theatre (GrotonHarbour is built in M1-01;
-#      only Transition exists today and is left alone if already present)
+#   4. Empty map shells for the M1 theatre: /Game/Maps/MainMenu (title screen),
+#      /Game/Maps/OpenOcean and /Game/Maps/GrotonHarbour (shell only; the real
+#      harbour is built in M1-01). Transition exists and is left alone.
 #   5. Writes Saved/GenerateProjectResult.json with a machine-readable report
 #      (exit code alone is not proof — the report names every asset created
 #      or skipped).
 #
 # Verified 2026-12-24 on UE 5.9.0 Linux, headless (nullrhi): see TODO.md M0-03.
+# Additions merged from m1/title-screen (BP_MainMenuGameMode, BP_MainMenuHUD and
+# the MainMenu/GrotonHarbour map shells) have NOT been run yet.
 
 import csv
 import json
@@ -59,6 +62,8 @@ STUB_BLUEPRINTS = [
     ("/Game/Blueprints/BP_PlayerController", "ColdWarPlayerController"),
     ("/Game/Blueprints/BP_GameMode", "ColdWarGameMode"),
     ("/Game/Blueprints/UI/BP_HUD", "ColdWarHUD"),
+    ("/Game/Blueprints/UI/BP_MainMenuHUD", "MainMenuHUD"),
+    ("/Game/Blueprints/BP_MainMenuGameMode", "MainMenuGameMode"),
     ("/Game/Blueprints/Stations/BP_HelmStation", "HelmStation"),
     ("/Game/Blueprints/Stations/BP_DiveStation", "DiveStation"),
     ("/Game/Blueprints/Stations/BP_SonarStation", "SonarStation"),
@@ -81,7 +86,9 @@ STUB_BLUEPRINTS = [
 # Empty map shells the project refers to. GrotonHarbour stays M1-01 territory
 # (it needs GEO-02 terrain); only create a shell if it does not exist yet.
 MAP_SHELLS = [
+    "/Game/Maps/MainMenu",
     "/Game/Maps/OpenOcean",
+    "/Game/Maps/GrotonHarbour",
 ]
 
 

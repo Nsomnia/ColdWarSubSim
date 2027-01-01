@@ -7,15 +7,6 @@ description: "Project-specific development workflow for ColdWarSubSim: Linux UE 
 
 ## Ground rules
 
-- Read `AGENTS.md` and `TODO.md` first, then `Docs/Agent/WORKFLOW.md` and
-  `Docs/Agent/TOOLCHAIN.md`; design lives in `Docs/`, map in
-  `Docs/Reference/REPO-MAP.md`.
-- Use `rtk` for token-efficient CLI output (`rtk tree`, `rtk git status`,
-  `rtk err`, `rtk log`, `rtk grep`). Sub-agents may run on free models from
-  `opencode models | grep -i free`. Removed files go to `Graveyard/`, and
-  user-testable completions get a card in `.review/` (AGENTS.md §§1–3).
-- `master` is a clean UE5-only tree. The 2015 content lives only on
-  `archive/2015-legacy` (`2e5cfcd`) / local backup branch — never edit or push.
 - Do not commit binaries you did not create in the editor, raw GIS data,
   purchased marketplace assets, or credentials. Binary assets (`.uasset`,
   `.umap`, `.fbx`, `.blend`, images, audio, ...) go through Git LFS —
@@ -78,4 +69,5 @@ python3 /opt/unreal-engine/Engine/Extras/AgentTools/ue_log_digest.py ColdWarSubS
   5.3.1).  Build/verify with `./Tools/nautilus.sh {all,check}`; outputs in
   `Export/` (LOD0 blend, 26 FBX, LOD1/2, collision OBJ) and `Renders/`.
   Reference images live in git-ignored `Reference/OperationTrident/`.
-  Verified headless only — UE 5.9 import is still a TODO.
+  Imported into UE 5.9 at the correct scale (`M0-05`); texture/UV and
+  per-part pivots are still TODO.

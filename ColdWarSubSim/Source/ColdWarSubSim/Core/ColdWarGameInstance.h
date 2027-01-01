@@ -23,9 +23,21 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
 	bool bIsNewCampaign = false;
 
+	// Side picked on the title screen: 'USA' or 'USSR'.
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
+	FString CampaignSide = TEXT("USA");
+
+	// Starting boat picked on the title screen (data-table ID: 'SSN571' or 'W613').
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
+	FString StartingBoatId = TEXT("SSN571");
+
+	// Sea state (Beaufort 0-6) picked on the title screen; seeds UOceanManager at patrol start.
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ColdWarSubSim")
+	int32 MenuSeaState = 3;
+
 	// Begin a new campaign for a side (USA/USSR) in a starting boat.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")
-	void StartNewCampaign(FString Side, FString StartingBoatId);
+	void StartNewCampaign(FString Side, FString InStartingBoatId);
 
 	// Load a campaign from a save slot.
 	UFUNCTION(BlueprintCallable, Category = "ColdWarSubSim")

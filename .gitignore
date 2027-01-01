@@ -60,3 +60,6 @@ node_modules/
 # Local tool logs / temp captures
 *.tmp
 *.log
+
+# Local agent session state (OpenHands memory, browser observations)
+.openhands/

@@ -12,8 +12,37 @@
 | Host / tools | Linux, Blender 5.3.1, Git LFS 3.8.1, `rtk` 1.4.0, UE MCP :8000, Blender MCP :9876 |
 | Last updated | 2027-01-01 (branch merge + agentic harness restructure) |
 | Campaign horizon | **1954–1991, phased** — baseline (M1–M4) 1954–1962; extended M5 (1963–79), M6 (1980–91) |
-| **▶ NEXT ACTION (LLM)** | `UI-01` **Main menu** — fastest end-to-end build/run/harness test (§3 #1) |
+| Branch | `master` (all cloud branches incl. `m1/title-screen` merged 2027-01-01) |
+| **▶ NEXT ACTION (LLM)** | `UI-01` **Verify + finish main menu** — compile/run the merged title screen, wire menu→game, add `.review/` card (§3 #1, §0) |
 | **▶ NEXT ACTION (human)** | `DEC-01` Engine pin (5.9 vs 5.8); `M0-01` GUI first-open warnings |
+
+## 0. Merged 2026-12-27 — title screen and swell fallback (WRITTEN, NOT YET BUILT OR RUN)
+
+`m1/title-screen` was merged into `master` on 2026-12-27. Verify on the Linux
+host before ticking any M0/M1 box below:
+
+- `UI/MainMenuHUD` + `Core/MainMenuGameMode`: asset-free procedural title screen
+  (night North Atlantic backdrop, 5x7 bitmap font, Main / Settings / Credits,
+  keyboard + mouse input, `Written` probe string). `DefaultEngine.ini` sets
+  `GlobalDefaultGameMode=MainMenuGameMode` and
+  `GameInstanceClass=ColdWarGameInstance`; the startup map stays
+  `/Game/Maps/Transition` (the shell that exists), not `/Game/Maps/MainMenu`.
+- `UColdWarGameInstance` stores the title-screen choices (`CampaignSide`,
+  `StartingBoatId`, `MenuSeaState`); `StartNewCampaign` sets the save slot and logs.
+- `Geo/OceanManager`: the verified Water-plugin backend now falls back to a
+  plugin-free swell field (four deep-water trains, WMO significant-wave-height
+  table) when the world has no water body. The fallback is **unverified**; the
+  plugin path and its automation tests are unchanged.
+- `Tools/EditorPython/GenerateProject.py`: gained `BP_MainMenuHUD`,
+  `BP_MainMenuGameMode` and the `MainMenu`/`GrotonHarbour` map shells on top of
+  the verified M0-03 script. Not re-run since.
+- `Campaign/ColdWarDataRows.h` was **dropped in the merge**: its typed row structs
+  duplicate the verified `Core/DataTableRows.h` (`FTableRowBase` structs that the
+  working generator fills) and do not derive from `FTableRowBase`.
+
+Order to verify: build `ColdWarSubSimEditor` → run `GenerateProject.py` headless
+→ open the editor and press Play (title screen, Settings toggles, New Campaign
+status line) → record results here and tick `M1-06` / `Docs/12-Roadmap.md`.
 
 ---
 
@@ -59,7 +88,7 @@
 
 | # | ID | Task | Pri | Owner | Size | Depends / accept |
 |---|---|---|---|---|---|
-| 1 | `UI-01` | **Main menu + harness smoke test:** `UI_MainMenu` map, `WBP_MainMenu` (New Campaign / Continue / Options / Quit), `ColdWarSubSimGameMode` default pawn → menu, wire to `/Game/Maps/Transition`; build + run + `.review/` card | P0 | LLM | S | **First task: proves compile, run, MCP/headless harness and `AGENTS.md` end-to-end.** Design `Docs/02` |
+| 1 | `UI-01` | **Main menu + harness smoke test:** build UE 5.9.0 with the merged `UI/MainMenuHUD` + `Core/MainMenuGameMode` (`§0`, `M1-06`), compile-verify the swell fallback, wire New Campaign/Continue/Options/Quit from menu → `M1_Nautilus`, run headless + PIE, add `.review/` card | P0 | LLM | S | **First task: proves compile, run, MCP/headless harness and `AGENTS.md` end-to-end.** Design `Docs/07` |
 | 2 | `UI-02` | Pause menu, options (graphics/audio/difficulty), settings save/load | P1 | LLM | S | `UI-01` |
 | 3 | `M1-03` | Walkable control room + attack centre greybox (salvage layouts `Docs/15` §A) | P0 | LLM | L | `M1-02` partial done; camera/collision |
 | 4 | `M1-04` | First-person interaction (`InteractWithStation`) + manual ballast/plane panels; dive loop already works (§5) | P0 | LLM | M | `M1-03` |
@@ -120,6 +149,7 @@ walkable control-room greybox, helm+dive operable, no placeholder art claimed fi
 - [ ] `M1-03` Walkable control room + attack centre greybox (`Docs/15` §A) — P0 LLM L
 - [ ] `M1-04` Helm + Dive stations operable in first person; dive/surface/depth-keep — P0 LLM M — **PARTIAL 2026-12-25 (headless + live PIE, UE 5.9.0):** `FSubmarineDynamics`, `ASubmarinePawn`/`ANautilusPawn`, `AHelmStation`/`ADiveStation` orders; `ColdWarSubSim.Dive.*` (4) + `Boat.StationOrders` Success, 11/11, exit 0; PIE 12 kn + course 45 → periscope depth 13.27 m → 30 m → surfaced, 0 errors. **Remaining:** first-person camera + `InteractWithStation` (M1-03), manual ballast/plane panels, mesh pitch/roll. Design: `Docs/Design/16-Boat-Dive-Model.md`.
 - [ ] `M1-05` Underwater look: fog/depth colour/god-ray post-process behind `UOceanManager` — P1 LLM M
+- [ ] `M1-06` Title screen + swell fallback (merged from `m1/title-screen` 2026-12-27) verified — **P0 LLM S (folded into `UI-01`)** — *Accept:* editor build exit 0; `AMainMenuHUD` appears on Play from `/Game/Maps/Transition`; `Written` lists the menu strings; `GetWaveHeightAt` returns the swell field in a world without water bodies
 - [ ] `DEC-02` (see §4) Oceanology purchase gate — P0 HUMAN S — *Depends WTR-01*
 
 ### M2 — Transit & planet (the killer feature)
@@ -220,6 +250,15 @@ arriving at correct geodetic position; origin rebase invisible.
 | GUI-only verification (M1 exit, `M0-01`, `M0-04`) | A desktop with display + GPU | Human (`DEC-06`) |
 
 ## 8. Done log (agents append — **only Derek removes**, R2)
+
+**Merge 2026-12-27→2027-01-01:** `chore/ue-launch-script`,
+`feat/nautilus-exterior-first-pass` and `m1/title-screen` merged into `master`.
+Conflict resolutions: verified Water-plugin backend + plugin-free swell
+fallback (`UOceanManager`), verified `Transition` startup map +
+`GlobalDefaultGameMode`/`GameInstanceClass`, verified `GenerateProject.py` +
+`MainMenu`/`GrotonHarbour` shells and menu BPs; duplicate
+`Campaign/ColdWarDataRows.h` dropped in favour of `Core/DataTableRows.h`.
+New m1 code is **written, not compiled or run** — see §0 / `UI-01`.
 
 **Verified on this Linux host, 2026-12-23** (UE 5.9.0, `/opt/unreal-engine`):
 - [x] `master` clean UE5-only tree; 2015 tree preserved on `origin/archive/2015-legacy` (`2e5cfcd`)

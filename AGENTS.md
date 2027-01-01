@@ -83,8 +83,14 @@ outside views, port/harbour, vehicle views, tactical map views), every
 station operable, dynamic campaign, global ocean with time compression for
 thousand-kilometre voyages.
 
-**Status:** pre-alpha vertical slice in progress (M0 mostly done; M1 boat
-assembled and dives; main menu + harness fast path in `TODO.md`).
+**Status:** pre-alpha vertical slice in progress. Verified on this Linux host
+with UE 5.9.0: geodetic math, `GenerateProject.py`, Nautilus FBX import and
+assembly, built-in Water plugin `UOceanManager`, dive model and operable
+helm/dive stations. **Written, not yet compiled or run** (merged from
+`m1/title-screen` 2026-12-27): procedural title screen
+(`UI/MainMenuHUD`, `Core/MainMenuGameMode`), `UColdWarGameInstance` menu
+choices, plugin-free swell fallback in `UOceanManager`, and the generator's
+`MainMenu`/`GrotonHarbour` shells — see `TODO.md` §0 / `M1-06`.
 Design: `Docs/00-Vision.md` → `Docs/12-Roadmap.md` → `Docs/13-Setup-Guide.md`;
 `Docs/14-Water-Terrain-Research.md` holds water/terrain evidence.
 

@@ -23,6 +23,13 @@
 | Automation | **Epic Unreal MCP (built-in UE 5.9, experimental)** + **headless Editor Python** + **Blender MCP (`mcp-for-blender`)** | See `Tools/MCP/README.md`, `TODO.md` and `Tools/EditorPython/` |
 | Source control | Git + Git LFS | Large assets (FBX, processed geo tiles) go through LFS. Never commit binaries without LFS |
 
+**Fallback in code (M1):** `UOceanManager` queries the built-in Water plugin
+when a water body exists (verified, `WTR-01`) and otherwise falls back to a
+plugin-free swell model (four deep-water cosine trains, WMO
+significant-wave-height table) so gameplay and the title screen still get wave
+heights in a bare world. The fallback is written, not yet compiled. Neither is
+a substitute for Oceanology's rendering, FFT appearance or underwater pass.
+
 ## What the engine does not give us
 
 - No built-in underwater rendering (god rays, fog, caustics below the
